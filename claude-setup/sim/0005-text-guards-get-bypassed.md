@@ -21,5 +21,5 @@ opened: 2026-11-29
 - predicted: round 4 finds no in-scope bypass of demo_guard. Any remaining repo-guard findings are narrow spellings, not new classes.
 - accepted: yes, by the user, 2026-11-29 ("Structural fix, then round 4").
 - provenance: claude-setup, lead, claude-opus-5-5; the fixers on PR #80, round-3 fixes.
-- observed: due at round 4.
+- observed (2026-11-29, round 4 on head 827058b): held. No demo_guard bypass was found. Its one finding was usability: the stop script was refused by absolute path. The repo guard got two narrow findings, as predicted: an argument ending in `/gh` hid a gh write, and `symbolic-ref HEAD refs/heads/main` reached local main. Round 4's important findings were otherwise ordinary bugs: stderr warnings misread as wiki changes, and stop-demo throwing when the demo had already exited.
 - status: current
