@@ -34,3 +34,15 @@ All on the recommended option unless noted.
 
 - **Name collision:** Matt's implement and implement-spec call a bare `code-review`, which would run Claude Code's review, not his. Hence the mapping rule.
 - **Grilling order:** Matt's setup, to-spec, to-tickets and implement-spec are `disable-model-invocation`. With the user's go, the lead followed their procedures from the files instead of making the user type four commands.
+
+## Later on 2026-11-29: SIM records
+
+- **The video.** The user asked about https://www.youtube.com/watch?v=YOsQULgqgNA, "Google cracks recursive self improvement" (AI Search, 2026-11-27). It covers arXiv 2611.18856, "Self-Improvement Memory Enables Continual Recursive Self-Improvement" (Yu et al., submitted 2026-11-13).
+- **What the paper reports.** It keeps one entry per root-cause problem, each with its attempts: the edit and its rationale, a predicted outcome written before evaluation, the observed outcome, and provenance. Full records beat problem-only memory in all six cross-dataset settings, by 0.20 to 6.06 points. They beat harness transfer from Opus 5.5 to Gemini 3.8 Flash in all four domains, by 3.60 to 11.33 points. No code or schema is published.
+- **Where the video is wrong.** It describes an "interlock gate"; the paper's real case is a completion gate. It also claims a shared-SIM result; the paper has no shared-SIM condition.
+- **What the user adopted.**
+  - Adapted SIM files: `<project>/sim/NNNN-<slug>.md` and `shared/sim/`, one per root cause. Frontmatter `id`, `name`, `opened`; attempts with what, why, predicted (written when offered), accepted, provenance (with model), observed (at the next retro) and status.
+  - Only the lead writes them. It reads at most about 3 matching files before any rule, hook, agent or skill change.
+  - A one-line why beside every gate and hook.
+  - The wiki is read before setup changes.
+- **Not adopted:** a proof-of-done hook for builders.
