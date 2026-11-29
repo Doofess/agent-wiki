@@ -7,13 +7,16 @@ On 2026-11-29 the user set the goal. Every project's main agent is a team lead o
 The user set it on 2026-11-29. Context is cleared between projects, and each project gets a fresh session opened in its own folder.
 
 1. **claude-setup:** the global layer (settings template, user-level rules file, chief-of-staff skill, this wiki) and its own 11-agent roster. Spec #75, tickets #76 to #79.
-1b. **Review with the new setup (claude-setup, 2026-11-29 request).** After spec #75 merges and `install.ps1` runs from main, the user restarts Claude Code in `C:\dev\claude-setup` and the new roster reviews its own work, five times. The lead proposed one angle per round:
-    1. Spec conformance: `/mattpocock-skills:code-review` against #75 and its tickets.
-    2. Correctness: Claude Code's `/code-review high` over the whole overhaul diff.
-    3. The live machine: machine-checker (install `-Check`, shell matrix, setup-check) and test-runner.
-    4. The live engine: engine-scout and live-checker probe every roster agent's model, effort, skills, hooks, MCP and language servers.
-    5. The workflow itself: one small real change through grill, to-spec, to-tickets, implement-spec and the merge.
-   Each round: parallel reviewers, the lead checks every finding against the code, fixes go to builders, and every setup change gets a SIM entry. The context is cleared before marshell.
+1b. **Review with the new setup (claude-setup).** On 2026-11-29 the user asked for five review rounds after the restart, then made each round a run of a saved workflow, `setup-review`, with one reviewer per factor:
+    1. context focus;
+    2. toolset load;
+    3. correctness;
+    4. reproducible on another PC;
+    5. Matt-workflow fidelity;
+    6. safety and guards;
+    7. speed and cost;
+    8. drift, docs and rollout.
+   Each reviewer is piped into its own adversarial verifier, about 16 agents per run. It runs after #80 merges, `install.ps1` runs from main, and the user restarts in `C:\dev\claude-setup`. Each run: the lead triages the confirmed findings, the roster fixes them, the next run reviews the fixes. It stops when a run comes back clean, at the latest after five. The workflow is installed globally, so marshell, omnichannel-platform and Inwire each end their setup with the same review. The context is cleared before marshell.
 2. **marshell.**
 3. **omnichannel-platform.** Normally worked on from the laptop; the desktop has a clone at `C:\dev\omnichannel-platform`. Push laptop work before its session. After this step, everything must be on GitHub main, so the laptop can clone claude-setup, run the installer, and continue omnichannel-platform there.
 4. **Inwire.**
