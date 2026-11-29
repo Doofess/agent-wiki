@@ -22,4 +22,14 @@ opened: 2026-11-29
 - accepted: yes, by the user, 2026-11-29 ("Structural fix, then round 4").
 - provenance: claude-setup, lead, claude-opus-5-5; the fixers on PR #80, round-3 fixes.
 - observed (2026-11-29, round 4 on head 827058b): held. No demo_guard bypass was found. Its one finding was usability: the stop script was refused by absolute path. The repo guard got two narrow findings, as predicted: an argument ending in `/gh` hid a gh write, and `symbolic-ref HEAD refs/heads/main` reached local main. Round 4's important findings were otherwise ordinary bugs: stderr warnings misread as wiki changes, and stop-demo throwing when the demo had already exited.
+- observed (2026-11-30, setup-review round 1 on Doofess/claude-setup@3d1d8a5): broke once. One in-scope bypass was found: `% Terminate` and `% CloseMainWindow`, PowerShell's member-name form, pass, because the stop-word list matches those two only as `.Terminate(` and `.CloseMainWindow(`, while `kill` is a bare word. One false refusal (`-Encoding` read as an encoded command) is #81 item 5's class. The allowlisted stop command itself held.
+- status: revised
+
+## Attempt 3 (2026-11-30)
+- what: match `terminate` and `closemainwindow` as bare words, as `kill` already is, with tests for the member-name forms (#85). This widens the word list inside attempt 2's design and adds no parsing.
+- why: attempt 2's observed result at setup-review round 1. `% CloseMainWindow` is a plausible next try after a Stop-Process refusal, and it closes the Windows Terminal window that hosts the user's own session.
+- predicted: setup-review round 2 finds no member-name or other in-scope way to stop a process past demo_guard. Any demo_guard finding is a false refusal (usability), not a bypass.
+- accepted: yes, by the user, 2026-11-30 ("file the 5 problems as issues through gh and send them to builders in parallel").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builder: skill-writer on #85, integration branch `setup-review-r1`.
+- observed:
 - status: current

@@ -49,3 +49,15 @@ Each fact names the engine version and date it was proven on. Re-probe after an 
 - **`omitClaudeMd`:** works.
 - **Worktrees:** `isolation: worktree` bases the worktree on the default branch, unless the project sets `worktree.baseRef: "head"`.
 - **An isolated agent's context:** it holds the lead checkout's CLAUDE.md and skills, not its own worktree's copies.
+
+## Mod surfaces (2.1.308 to 2.1.310, proven 2026-10-23 to 2026-10-26)
+
+Moved here on 2026-11-30 from the lead's auto-memory. What the project did with these: [session-cards mod](../claude-setup/session-cards-mod.md).
+
+- **Not a mod surface (2.1.308):** the background-agent list under the prompt (`● main / ( ) Explore …`) is not a `ui.render` surface, and `RenderComponent` has no entry for it. The Agent `ToolUse` row above it is the mod's.
+- **Slash-command echo (2.1.310):** a typed slash command raises `UserMessage` with `origin: composer`, but the engine draws its own grey echo row whatever the hook returns.
+- **`PromptHint` (2.1.310):** its `hint` leaves out the mode label drawn before it on the same row (`⏵⏵ bypass permissions on · `, 27 cells). With a background shell running, the hint is just `1 shell`. The mode is on no event. Measured label widths: default 0, acceptEdits 21, auto 18, bypass 27, dontAsk 18, plan 17. The status row and the hint row both start at screen column 2.
+- **`CommandOutput` (2.1.310, probed 2026-10-26 with a logging mod on a resumed transcript copy):** raised only for a `local_command` system row that carries `commandRun` and non-empty text.
+  - Picker (`local-jsx`) commands that close with the default display (`/model`, `/effort`, `/mcp`, `/plugin`, `/theme`, `/login`, `/advisor`) store their output as a plain user message with no `commandRun`. The engine draws its own `⎿` row and raises neither `CommandOutput` nor `UserMessage`. In the binary: `case"local-jsx"` → `w?.display==="system"`.
+  - `/clear` raises none (empty output), and skills none (no output row). `/context`, `/color`, `/usage`, `/memory`, `/skills` and `/reload-plugins` raise it.
+- **dev-mods hot load (October 2026):** a mod copied into `~/.claude/dev-mods/<session id>/<mod>/` makes the engine ask the user once; it loads at turn end and reloads on each save. The transcript JSONL carries `<mod>: This mod reloaded…` or `…didn't load` lines. A copy left behind makes a restart load the mod twice.

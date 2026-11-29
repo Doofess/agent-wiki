@@ -4,6 +4,7 @@ The user grilled these through the question dialog on 2026-11-29. Spec Doofess/c
 
 ## Before the spec
 
+- **The clean slate, 2026-11-28 (#72, #73):** every plugin, MCP server, language server, hook, agent and the global CLAUDE.md were removed, and `install.ps1` was made to run no plugin command (pinned by `tests/test_install.py:66`). The rebuild below started from there. On 2026-11-30 the user lifted the plugin rule for Matt's plugin: see [setup-review round 1](2026-11-30-setup-review-round-1.md).
 - **#74, merged 2026-11-29 as 3e89d39:** this repo's own toolset.
   - Playwright MCP in `.mcp.json` (the user picked it over Claude in Chrome: "its own browser").
   - 14 skills trimmed, claude.ai connectors off, the pre-merge gate as the only hook.
