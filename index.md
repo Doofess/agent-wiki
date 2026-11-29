@@ -17,3 +17,4 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0002 the model works around user-only phase skills](claude-setup/sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro.
 - [0003 the main session spawns too few subagents](claude-setup/sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism.
 - [0004 an agent's worktree starts on main](claude-setup/sim/0004-agent-worktree-starts-on-main.md): worktree.baseRef, builders.
+- [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, branch protection.
