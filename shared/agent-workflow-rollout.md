@@ -31,3 +31,9 @@ From the claude-setup grilling on 2026-11-29:
 - **Roster:** the agents live in the project's `.claude/agents/`, with no user-level agents. Each roster is sized from that project's merged-PR history, "bigger for bigger variety". Every agent's toolset (tools, skills, MCP servers, language servers, hooks, permission mode, memory, isolation, model, effort) is designed lever by lever and proven live, and the user grills the design before it is built.
 - **Built-in agents:** Explore, Plan and general-purpose stay.
 - **Merging:** each PR merges once reviewed (the pre-merge-review skill), so later sessions run on the installed global layer.
+
+## Guards and GitHub protection (decided 2026-11-29)
+
+- **What guards promise.** Two review rounds on claude-setup#80 found new ways around the text-reading guard hooks. The user settled what a guard promises: it catches honest mistakes and plausible wrong commands, including the obvious workaround after a refusal. It is not a security boundary.
+- **The hard barrier.** GitHub branch protection on each project's main: pull requests only, 0 required approvals (one person), no force-push, no deletion, admins included.
+- **Rollout.** claude-setup's main has been protected since 2026-11-29. Do the same for marshell, omnichannel-platform and Inwire in their sessions. A private repo on GitHub's free plan may not get branch protection; check, and record what applies.
