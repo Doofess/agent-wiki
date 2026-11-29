@@ -52,3 +52,14 @@ All on the recommended option unless noted.
 - **What T1 found.** In 2.1.332 the Skill tool refuses `disable-model-invocation` skills (to-spec, to-tickets, implement-spec, retro and Matt's setup skill), and tells the model not to recreate them by other means.
 - **What the lead did earlier that day.** It followed to-spec and to-tickets by reading their files, with the user's go and without having seen that refusal. That went around the guard.
 - **The user's decision:** they type these commands themselves. The lead gets the context ready and tells them exactly which command to type, and why now. Retro too: the lead proposes it, the user starts it.
+
+## Merged and installed (2026-11-29)
+
+- **The merge.** #80 squash-merged as Doofess/claude-setup@3d1d8a5 after five pre-merge review rounds: 10, 8, 9, 8 and 7 findings, with 4, 4, 6, 4 and 1 important. Rounds 1 to 4 were fixed. After rounds 3, 4 and 5 the user was asked how to go on: round 3 brought the structural guard fix (sim 0005); round 5's seven findings became the roster's first ticket, #81.
+- **The install.** `install.ps1` from main passed every check on the desktop:
+  - the global rules file is installed;
+  - `setup-review.js` is in `~/.claude/workflows`;
+  - agent-wiki is cloned clean at `C:\dev\agent-wiki`;
+  - ruff 0.17.1 and Biome 2.6.3 are present;
+  - the template carries `effortLevel: xhigh` and the 11 skill overrides.
+- **Next.** The user restarts Claude Code in `C:\dev\claude-setup` and runs `/setup-review` as the review rounds; #81 goes to the roster. Then context is cleared before marshell.
