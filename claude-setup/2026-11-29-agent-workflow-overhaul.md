@@ -46,3 +46,9 @@ All on the recommended option unless noted.
   - A one-line why beside every gate and hook.
   - The wiki is read before setup changes.
 - **Not adopted:** a proof-of-done hook for builders.
+
+## Later on 2026-11-29: Matt's phase skills are the user's to type
+
+- **What T1 found.** In 2.1.332 the Skill tool refuses `disable-model-invocation` skills (to-spec, to-tickets, implement-spec, retro and Matt's setup skill), and tells the model not to recreate them by other means.
+- **What the lead did earlier that day.** It followed to-spec and to-tickets by reading their files, with the user's go and without having seen that refusal. That went around the guard.
+- **The user's decision:** they type these commands themselves. The lead gets the context ready and tells them exactly which command to type, and why now. Retro too: the lead proposes it, the user starts it.
