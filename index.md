@@ -8,6 +8,10 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [Claude Code engine facts](shared/claude-code-engine-facts.md): engine behaviour proven by probes, with version and date (subagents, skills, project config, mod surfaces).
 - [Desktop health baseline](shared/desktop-health-2026-10.md): the desktop PC's 2026-10-09 health pass, its open items and what was changed.
 
+## marshell
+
+- [2026-11-30 agent workflow rollout](marshell/2026-11-30-agent-workflow-rollout.md): step 2 of the rollout. Covers the starting state at f3d163f2 and the user's ruling that marshell keeps its setup committed while claude-setup stays generic.
+
 ## claude-setup
 
 - [2026-11-29 agent workflow overhaul](claude-setup/2026-11-29-agent-workflow-overhaul.md): the clean slate, then the grilling decisions behind spec #75 and its four tickets.
