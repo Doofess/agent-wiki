@@ -215,3 +215,20 @@ On 2026-11-30 the user asked which tools each agent gets. The lead's draft follo
 
 - **The #234 bait comment was deleted** on 2026-11-30, at the user's call. Blocking the account failed: `gh` lacks the `user` scope.
 - **PR #235's leftovers were removed** at the user's OK: the `setup-matt-plugin` worktree, its branch, the leftover `node_modules` (642 junctions, all pointing inside it) and the worker's scratch folder.
+
+## Third message from the claude-setup lead (2026-11-30)
+
+- **Merged:** Doofess/claude-setup PR #123, main at `557b7f6`. Two global changes reach marshell on the next install:
+  - the Plans agent line now sits above the end-of-plan line;
+  - roster-routing.md: a finding in a file the roster doesn't cover goes to the lead, and a glossary or licence change always goes to the user.
+- **claude-setup's own Ticket routing, a model for marshell's:**
+  - the live-check sentence was dropped by the user's decision;
+  - research is no ticket: the lead has it done (a scout for engine or Windows facts, Explore for the codebase, web tools for the web) and files what lasts in the wiki.
+- **The user's live-check decisions for claude-setup** (#124, being built), to raise in marshell's grilling:
+  1. A live check runs on the builder's worktree before the merger when the worktree can show it; otherwise after the merge and the install from main.
+  2. A PR whose check is still pending says "Refs #N", and the lead closes the ticket after the check passes.
+  3. A failed check goes to a fresh builder of that area on the same ticket.
+  4. Builders mark such criteria "needs a live check" and name their worktree.
+
+  Marshell differs: its live checks share the user's desktop, and `CLAUDE.md:161` keeps them in the lead.
+- **Their lesson from three review rounds per PR:** in a fix round on prose rules, point at existing material or remove text rather than adding clauses, because each added clause drew new findings.
