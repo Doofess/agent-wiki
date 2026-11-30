@@ -26,3 +26,4 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0007 text guards refuse ordinary commands](claude-setup/sim/0007-text-guards-refuse-ordinary-commands.md): git_guard, demo_guard, false refusals, builder friction.
 - [0008 the whole suite is too slow for the ticket loop](claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding.
 - [0009 a guard misses agents or failure modes](claude-setup/sim/0009-guard-reach-has-gaps.md): demo_guard wiring, fail-closed hooks.
+- [0010 read-only scouts can't build probe fixtures](claude-setup/sim/0010-scouts-cannot-build-probe-fixtures.md): git_guard scout, scratch repos, engine probes.
