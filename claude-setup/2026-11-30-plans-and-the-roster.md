@@ -47,3 +47,14 @@ The user accepted this lesson as [sim 0016](sim/0016-prose-review-rounds-do-not-
 ## Marshell
 
 The marshell lead session got the findings and both merges by message on 2026-11-30. On 2026-11-30 it reported that 90 of marshell's 150 merged PRs touch both the frontend and crates/core, so it will likely draw builder areas by product area. See [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
+
+## Retro (2026-11-30)
+
+The user ran `/mattpocock-skills:retro` on this session. The lead offered four environment fixes; the user chose the first.
+
+1. Accepted: review fixes resume the ticket's own builder instead of a fresh spawn ([sim 0017](sim/0017-fix-rounds-respawn-builders-from-scratch.md)).
+2. Declined: a repeated review finding keeps its earlier verdict ([sim 0016](sim/0016-prose-review-rounds-do-not-converge.md), attempt 2).
+3. Declined: move CLAUDE.md's lead-only sections out of builders' context. As of Doofess/claude-setup@9a522b4, CLAUDE.md was 16.5 KB, with `## Agents` 9.0 KB and `## Flow` 1.8 KB, and all five builders load it.
+4. Declined: a CLAUDE.md line naming where Matt's installed skills live (`~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/<version>/skills/`).
+
+A fifth, the user's own: give each project's lead session a stable name, because the marshell lead's address changed at a restart.

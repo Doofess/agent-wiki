@@ -22,3 +22,12 @@ opened: 2026-11-30
   That matches the prediction, but it is the change's own PR, so it is early evidence only.
 - observed: due at the next prose PR after the line is installed.
 - status: current
+
+## Attempt 2 (2026-11-30)
+- what: in `pre-merge-review` step 4, a finding that repeats one judged in an earlier round keeps that verdict, citing the round, with no re-check unless the lines it names changed.
+- why: in PRs #121 to #128 the same "not changed" findings came back 2 to 4 times (title prefixes, the Plans line's scope, the failed builder's worktree). `/code-review` reads only the diff, so it cannot see earlier verdicts (engine facts, Code review, 2.1.332).
+- predicted: the lead's re-checks of repeated findings drop to none, though the reviewer's tokens do not.
+- accepted: no, by the user, 2026-11-30 (retro: only candidate 1 chosen).
+- provenance: claude-setup, lead, claude-opus-5-5, retro of the plans-and-roster session.
+- observed: n/a.
+- status: removed
