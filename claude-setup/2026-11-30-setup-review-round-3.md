@@ -49,3 +49,34 @@ Integration branch `setup-review-r3`, cut from main at 1a1111d.
 - #117 docs: the manual's pnpm step, the README's counts (docs-writer).
 
 Wave 1, started 2026-11-30: #110, #111, #115, #116; then #112, #113, #114, #117 as slots and files free up.
+
+## Built, live-checked and reviewed (2026-11-30)
+
+- **Built.**
+  - Eight builder spawns, at most four at once. Each was landed by the merger on `setup-review-r3`, with no conflicts.
+  - The Python suite went from 935 tests to 957.
+  - The lead added one line itself (`workflows/setup-review.js:303`: the reviewers' `claude -p` probes run in `dontAsk`) and opened PR #118 at head 4974a7d.
+- **Builder notes.**
+  - #111 kept `timeout 600000`: the engine moves a run to the background at the lower of the timeout and 180 s, so dropping it would let the 120 s default move the run sooner. Step 1 reads the issue's own association through `gh api`, since `gh issue view` has no field for it.
+  - #114 read in the 2.1.332 binary that `omitClaudeMd` also drops the auto-memory index (not probed live). CLAUDE.md now says a rule the merger or a verifier needs goes in the brief.
+  - #116 filed the 2.1.332 label switch ([engine facts](../shared/claude-code-engine-facts.md)).
+- **Live check, on the lead's checkout at 8a7bdb4.**
+  - **A demo with no prompt** rendered as before.
+  - **A demo with `-Prompt hello` under #113's `dontAsk` default** stopped on the "Claude in Chrome extension detected" startup dialog. The engine-scout found it shows in every mode but bypass while `claudeInChromeDefaultEnabled` is unset; `--no-chrome` suppresses it for one session ([engine facts](../shared/claude-code-engine-facts.md)).
+  - **A demo's keystrokes most likely answered that dialog "Yes".** That wrote `claudeInChromeDefaultEnabled: true` into the user's `~/.claude.json`. The user had the lead remove the key; a backup is in the session scratchpad.
+  - **A plan-mode demo with `-Prompt hello` acted as the lead in the real checkout.** It listed PRs, had its own question answered "Finish PR #118" by the keystrokes, and began PR #118's status and the pre-merge-review skill. It stayed read-only as far as the screenshot shows, and stopped about 17 s later with the demo.
+  - **#116 is unconfirmed.** In 2.1.332, a running background agent keeps the turn open ("Waiting for 1 background agent to finish") and appears in a new agent list under the prompt. The idle state #116 targets never appeared, and the hint row showed the engine's `PR #118 · ↓ to manage`.
+  - **One stop-demo call was rightly refused,** because it was chained with the next capture. It worked as a command of its own, and no demo was left running.
+- **Decisions (the user, 2026-11-30).**
+  - Prompted demos: `--no-chrome` on every demo, `dontAsk` kept for prompted demos, and an appended one-line demo system prompt.
+  - Remove the Chrome key.
+  - Keep #116, marked unconfirmed; round 4 re-checks it.
+- **Review round 1** (`/code-review high`, head 4974a7d): 7 findings (2 important):
+  - the builders' new `gh api repos/{owner}/{repo}` is unquoted, so it breaks in PowerShell;
+  - a `~` project passes the check but aborts the snapshot;
+  - git_guard's help flag exempts gh writes, and its xargs label ignores quotes;
+  - the setup-review spec trusts an outsider's issue body;
+  - capture.ps1's `dontAsk` label width;
+  - check_edit's docstring.
+
+  The lead found all seven hold, and four fix builders were sent out in parallel.
