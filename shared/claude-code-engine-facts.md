@@ -89,3 +89,17 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - No count: `dreaming`, `auto-mode scan`, `saving memories`. Not proven: whether these three reach the footer pill (the filter function is opaque in the minified code).
 - Anything else: `N background task(s)`.
 - The changelog says the `/tasks` header and the footer's count became one number across shells, monitors, MCP calls, agents, workflows and scheduled tasks.
+
+## The Claude in Chrome startup dialog (2.1.332, read from the binary on 2026-11-30 by engine-scout; source: [notes](notes/claude-code/2026-11-30-chrome-dialog-dontask.md))
+
+- **When it shows:** at interactive startup, in every permission mode but bypass (it shows in default, acceptEdits, dontAsk, auto and plan), and only when all three hold:
+  - the extension is detected;
+  - `claudeInChromeDefaultEnabled` is unset in `~/.claude.json`;
+  - the `tengu_chrome_auto_enable` flag is on.
+- **Print mode** (`-p`) never shows it.
+- **Answering it** writes `claudeInChromeDefaultEnabled`, which is global.
+- **Levers for a single session:**
+  - `--no-chrome` suppresses it and turns Chrome off in that session.
+  - `CLAUDE_CODE_ENABLE_CFC=0` in the process environment also suppresses it (not tested).
+  - `CLAUDE_CODE_DISABLE_CFC_PROMPT` does not suppress it.
+- **Observed on 2026-11-30:** a live-check demo started with `-Prompt` stopped on it under `dontAsk`. Later demos in acceptEdits and plan did not show it. By then `~/.claude.json` held `claudeInChromeDefaultEnabled: true`, which most likely came from capture.ps1's keystrokes answering the dialog in an earlier demo. So those runs don't show that acceptEdits or plan avoid it.
