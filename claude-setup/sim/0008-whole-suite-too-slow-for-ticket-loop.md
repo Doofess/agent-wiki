@@ -19,5 +19,14 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no per-cycle command in an agent file that outruns its shell's timeout.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
+- observed: 2026-11-30, setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): held. Serial per-cycle commands measured at 1a1111d: the slowest test_install class 51 s, test_pre_merge 27 s; none reaches 120 s. A new gap: four whole-suite runs at once take about 192 s each (three at once, 134 s). That passes the 180 s cap 2.1.332 puts on a background subagent's foreground command, which the agent files' "timeout 600000" advice can't lift (attempt 3).
+- status: current
+
+## Attempt 3 (2026-11-30)
+- what: the seven agent files that run the whole suite say what happens at 180 s: the run moves to the background, so wait for its completion notice and never report before it ends. They drop or correct the stale timings. The builders' step 6 keeps its place before the merge, with its reason in one line (the user ruled it a deliberate design: wording only). #111, skill-writer.
+- why: setup-review round 3's Speed and cost factor. The transcripts hold 41 capped tool results, all before attempt 1's speedup. The suite has grown to 935 tests: about 192 s each with four runs at once. All nine builders in PR #108's batch ran the whole suite twice.
+- predicted: in the next batch, no agent polls a suite run the engine moved, or reports before it ends. The confirming round finds the files' timings consistent with a measurement.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
 - observed:
 - status: current

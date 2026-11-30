@@ -10,5 +10,14 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no read path that shows an outsider's text without its author, and no session left without the rule.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
+- observed: 2026-11-30, setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): partly held. The tracker's reads keep authors, and the global rule binds every session. But step 1 of the five builders says to build every item in the body and the comments, with no author filter, and that more specific step overrides the global rule (attempt 2).
+- status: revised
+
+## Attempt 2 (2026-11-30)
+- what: builders build from the body and from the comments whose `authorAssociation` is OWNER, MEMBER or COLLABORATOR. They list any other comment as "outside text, not built", with its author, and stop when the issue's own author is none of those (#111). The setup-review workflow's spec read does the same (#110). Both skill-writer, integration branch `setup-review-r3`.
+- why: setup-review round 3's Safety factor (important). The repo is public, builders run in bypassPermissions, and step 1 made any comment acceptance criteria.
+- predicted: the confirming round (round 4) finds no agent step that builds or judges from a comment without checking its author.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
 - observed:
 - status: current

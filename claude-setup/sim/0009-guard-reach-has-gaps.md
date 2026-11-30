@@ -19,5 +19,14 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no tool that runs a shell command outside the gate's matcher.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed: 2026-11-30, live, before setup-review round 3: in the lead's session after the install from Doofess/claude-setup@1a1111d, a Monitor call running a PR merge was refused by the gate's PreToolUse hook. PR #108's review round 3 found the gate also misses `$(command -v gh) pr merge` (a locator subshell), which the user ruled crafted ([sim 0005](0005-text-guards-get-bypassed.md), attempt 5). Round 3's verdict on the prediction is still due.
+- observed: 2026-11-30, live, before setup-review round 3: in the lead's session after the install from Doofess/claude-setup@1a1111d, a Monitor call running a PR merge was refused by the gate's PreToolUse hook. PR #108's review round 3 found the gate also misses `$(command -v gh) pr merge` (a locator subshell), which the user ruled crafted ([sim 0005](0005-text-guards-get-bypassed.md), attempt 5). Setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): held. No factor found a tool that runs a shell command outside the gate's matcher. It found two new reach gaps (attempt 3).
+- status: current
+
+## Attempt 3 (2026-11-30)
+- what: (a) The merger gets the builders' PostToolUse check_edit, since it edits code while resolving conflicts (#114). (b) The engine-scout's `claude -p` probes run in a non-bypass permission mode with an explicit list of allowed tools. capture.ps1 defaults to bypass only when no -Prompt is given, and CLAUDE.md says a shell can still start a claude session (#113). Both skill-writer, integration branch `setup-review-r3`.
+- why: setup-review round 3's Toolset load and Safety factors. check_edit was wired only on the four code builders. A child `claude` session started from a guarded agent's shell inherits the user's bypass default and none of the agent's guards.
+- predicted: the confirming round finds no roster agent that edits code without the edit check, and no documented step that starts an unguarded bypass session.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
+- observed:
 - status: current

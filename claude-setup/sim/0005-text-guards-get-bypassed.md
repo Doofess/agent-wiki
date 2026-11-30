@@ -49,6 +49,15 @@ opened: 2026-11-29
 - predicted: later reviews stop reporting locator-subshell spellings as bypasses once CLAUDE.md names them; a plain or obvious-retry spelling found later is still fixed.
 - accepted: yes, by the user, 2026-11-30 ("Merge, defer to a ticket").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d (PR #108).
-- observed:
+- observed: 2026-11-30, setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): not yet testable. #109 had not recorded the ruling; it lands with #112. No factor reported a locator-subshell spelling anyway. The round found one plain workaround: `npx kill-port` and `npx fkill-cli` pass demo_guard, the usual retry after a refused Stop-Process (attempt 6).
 - status: current
 
+
+## Attempt 6 (2026-11-30)
+- what: demo_guard refuses the port and pattern killers by full name (`kill-port`, `fkill`, `fkill-cli`, `killport`), and keeps hyphenated prose such as kill-switch passing. #113, skill-writer.
+- why: setup-review round 3's Safety factor: an obvious workaround, inside the guards' promise.
+- predicted: the confirming round finds no common process killer past demo_guard.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
+- observed:
+- status: current

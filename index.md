@@ -13,6 +13,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [2026-11-29 agent workflow overhaul](claude-setup/2026-11-29-agent-workflow-overhaul.md): the clean slate, then the grilling decisions behind spec #75 and its four tickets.
 - [2026-11-30 setup-review round 1](claude-setup/2026-11-30-setup-review-round-1.md): 41 confirmed findings, the 5 important problems as #82 to #86, the plugin-install decision, merged as PR #87 and installed; then the 33 nits and #81 triaged with the user and merged as PR #96.
 - [2026-11-30 setup-review round 2](claude-setup/2026-11-30-setup-review-round-2.md): 24 confirmed findings (the gate misses Monitor, builders miss ticket comments), the user's decisions, the wiki ruleset, tickets #99 to #107 with #98 folded in; built, three review rounds on PR #108 (round 3 deferred to #109 by the user), merged as 1a1111d, installed, the gate live-checked on Monitor.
+- [2026-11-30 setup-review round 3](claude-setup/2026-11-30-setup-review-round-3.md): the args misread as the target (no round, spec or integrity check), 24 confirmed findings (the parser, builders building anyone's comments, `-Project` on `@skills-dir`), SIM predictions checked, tickets #110 to #117 with #109 folded in.
 - [Demo window captures](claude-setup/demo-window-captures.md): how a real Claude Code window gets screenshotted, from hand captures (2026-10) to the live-check skill and stop-demo.ps1.
 - [session-cards mod](claude-setup/session-cards-mod.md): how the mod is loaded and live-checked, and the changes the engine's surfaces forced (2026-10).
 
@@ -31,3 +32,4 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0011 parallel agents clobber shared places](claude-setup/sim/0011-agents-write-into-shared-places.md): scratchpad, Playwright output, the lead's checkout.
 - [0012 gh prints less in an agent's shell](claude-setup/sim/0012-gh-prints-less-in-an-agent-shell.md): gh issue view, builders' ticket loop, the setup-review spec read.
 - [0013 outside text reads as the owner's](claude-setup/sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
+- [0014 a saved workflow guesses at args it cannot read](claude-setup/sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
