@@ -76,5 +76,5 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: PR #118's last review round finds no verbless-gh spelling past git_guard that main refuses. The cost comes back, as before #112: prose with a verbless gh phrase is refused (`git commit -m "Read it with gh issue"`; workaround `git commit -F <file>`), and scouts search for `g[h]`.
 - accepted: yes, by the user, 2026-11-30 ("Back to main's strict rule").
 - provenance: claude-setup, lead, claude-opus-5-5; PR #118 head ae63151.
-- observed:
+- observed: 2026-11-30, PR #118's last review (round 4, head f91f195): held. It found no verbless-gh spelling past git_guard. Its one guard finding was a different reading: a runner feeding `gh api` its method or endpoint. That is pre-existing on main and filed as #119 item 2.
 - status: current

@@ -118,3 +118,10 @@ The user restarted the PC mid-flow. To resume:
 - **Decisions (the user, 2026-11-30), asked after the third round as pre-merge-review requires:**
   - git_guard goes back to main's strict rule for gh calls with no verb ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 8).
   - Fix all eight, run one last review, and merge. That review's findings go to a ticket, as PR #108's round 3 went to #109. The exception: anything that lets a write past a guard main refuses goes back to the user.
+- **Last review** (round 4, head f91f195): 5 findings, none a write past a guard main refuses. Filed as #119 (`needs-triage`), with three items found along the way:
+  - a false FAIL on a local marketplace path's case, from PR #118's own fix;
+  - `gh api` fed its method or endpoint by a runner, pre-existing on main and still seen by the pre-merge gate, which needs the user's ruling;
+  - three setup-review arg edge cases;
+  - the three found along the way: engine-scout.md's dontAsk line, the gate's backtick-escaped pin, and #116's live check.
+- **Merged and installed** (2026-11-30). PR #118 was squash-merged as Doofess/claude-setup@16a95f3, closing #109 to #117. The review record covers four rounds: 24 fixed, 5 deferred to #119. `install.ps1` ran from main with every check ok. The suite at the merged head: 977 OK, 3 skipped; the mod's tests 93/93; `validate --strict` passed.
+- **SIM predictions that were due at round 4** move to claude-setup's next setup-review, whenever one runs: [0005](sim/0005-text-guards-get-bypassed.md) attempt 6, [0008](sim/0008-whole-suite-too-slow-for-ticket-loop.md) attempt 3, [0009](sim/0009-guard-reach-has-gaps.md) attempt 3, [0013](sim/0013-outside-text-reads-as-the-owners.md) attempt 2, [0014](sim/0014-a-workflow-guesses-at-its-args.md). Marshell's setup-review covers the global layer's share of them.
