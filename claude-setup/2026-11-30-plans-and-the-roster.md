@@ -42,7 +42,7 @@ In review fix rounds on prose rules, every clause the lead added to answer a fin
 
 What converged was removing text or pointing at material that already exists (the roster table, `NO_BUILDER`). A process question hiding under the wording (the live-check flow) went to the user instead. The #124 brief told the builder to say each decision once, at the place an agent acts on it.
 
-The user accepted this lesson as [sim 0016](sim/0016-prose-review-rounds-do-not-converge.md) on 2026-11-30. Its environment fix is #126, a line in `pre-merge-review`'s fix step.
+The user accepted this lesson as [sim 0016](sim/0016-prose-review-rounds-do-not-converge.md) on 2026-11-30. Its environment fix, #126, is a line in `pre-merge-review`'s fix step. A workflow or policy finding goes to the user, whose decision is its verdict's reason, in step 4. It was merged as Doofess/claude-setup@9a522b4 (PR #128) on 2026-11-30, after three review rounds whose third found only nits.
 
 ## Marshell
 

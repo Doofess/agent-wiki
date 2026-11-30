@@ -15,5 +15,10 @@ opened: 2026-11-30
 - predicted: on the next PR that changes prose rules, fix rounds remove or point more often than they add. The PR closes within two review rounds, or a third round's findings are nits only.
 - accepted: yes, by the user, 2026-11-30 ("Log it and add the line").
 - provenance: claude-setup, lead, claude-opus-5-5; PRs #121, #123, #125 (Doofess/claude-setup@64d5464, @557b7f6).
+- outcome (2026-11-30): merged as Doofess/claude-setup@9a522b4 (PR #128) and installed the same day. PR #128 was the first PR its own line steered:
+  - round 1's important finding was fixed by a clause;
+  - round 2's important finding was fixed by moving the process-question routing into step 4 and removing step 5's sentence;
+  - round 3 found 4 nits, none needing a change.
+  That matches the prediction, but it is the change's own PR, so it is early evidence only.
 - observed: due at the next prose PR after the line is installed.
 - status: current
