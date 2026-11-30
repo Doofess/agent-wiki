@@ -114,3 +114,15 @@ A message from the claude-setup lead session on 2026-11-30 points at Doofess/cla
   - Pitfalls #122 names, for marshell's version to avoid:
     - route a live look through an acceptance criterion reported as "needs a live check";
     - keep codebase exploration with the lead (Explore), and give scouts only Claude Code and platform facts.
+
+## Matt's plugin (2026-11-30)
+
+- **Built:** PR #235, one line in `.claude/settings.json`, built by a worker. All local checks passed: cargo test 4946, pnpm test 8521, `test:claude` 388, both builds.
+- **Pre-merge review** (`/code-review high`, head 20cd2eef): 6 findings, none changed; the verdicts are in the PR's gate comment.
+  - The two important ones were answered from evidence: one project-scope install covers every checkout of the repo, and implement-spec has `disable-model-invocation: true`.
+  - Four nits went to the PR's Known limits for the toolset grilling: the overlap of the plugin's `pr`, `tdd`, `diagnosing-bugs` and `code-review` skills with marshell-ship and superpowers; the plugin's pin; where `/setup-matt-pocock-skills` writes its block (`CLAUDE.md` or `AGENTS.md`); and how Copilot treats the key.
+  - Auto-merge is off for this repo, so the merge waits for CI by hand.
+- **Merged** as Doofess/marshell@fa753c9b. `install.ps1 -Project C:\dev\Airport` (claude-setup@64d5464) installed the plugin and left main clean. `claude plugin list` showed it enabled in the main checkout and in a worktree.
+- **Next session's worktree:** `C:\dev\Airport\.claude\worktrees\agent-rollout`, branch `agent-rollout` from fa753c9b, with `settings.local.json` copied, `pnpm install` run and ConPTY fetched. The next session starts there and runs, in order:
+  1. `/mattpocock-skills:setup-matt-pocock-skills`;
+  2. `/mattpocock-skills:grill-with-docs` on the agenda above. The roadmap rework is the main goal, decided together with the builder areas and the `CLAUDE.md` reconciliation.
