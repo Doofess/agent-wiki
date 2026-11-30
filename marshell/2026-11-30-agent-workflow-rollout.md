@@ -186,3 +186,32 @@ Line numbers are in `docs/PLAN.md` unless another file is named.
   - others: #94, #147, #157, #164, #165.
 - **Stale or partly fixed** (checked with `git log -S` and code reads): #234's "Session" item (`461fc6f2`), #219 item 6, one item of #205, 6 of #215's items (9d). #94's only to-do shipped in PR #95. #137 was mitigated by #138. #174 duplicates #127.
 - **The agent's note:** if builders or live checks run inside an installed Marshell, #221 blocks that and should move earlier.
+
+## Draft roster (the lead's, 2026-11-30; not grilled, nothing decided)
+
+On 2026-11-30 the user asked which tools each agent gets. The lead's draft follows; the user moved the grilling to the next session, together with the roadmap.
+- **Builders by product area.** Each has Read, Edit, Write, Glob, Grep, Bash, PowerShell and LSP, plus a builder guard: no push, and no checkout, restore or reset of others' files. The edit check is `rustfmt --check` on `.rs` files; there is no JS linter.
+  - Sonnet at high, with `tdd` and `frontend-design`: `shell-builder`, `pane-builder`.
+  - Opus at high, with `tdd`: `adapter-builder`, `config-builder` (also `frontend-design`), `core-builder`.
+  - `release-builder` (Opus at high), on user-approved tickets only, since CI and release are on SCOPE's ask-first list.
+  - `setup-writer` (Opus at high).
+  - `docs-writer` (Sonnet at medium).
+- **Scout** (Sonnet at medium): web tools, the `context7` and `microsoft-learn` servers, notes-only Write and a read-only git guard.
+- **Verifiers:**
+  - `live-checker` (Sonnet at medium): `marshell-live-check` and the `webview` server, with `new_page`, `close_page` and `select_page` disallowed;
+  - `test-runner` (Haiku at low): Bash and Read, running marshell-ship's 9 checks;
+  - `marshell-reviewer` (Opus at xhigh): adds LSP and a read-only git guard.
+- **`merger`** (Sonnet at medium): a merger git guard that never touches main.
+- **The lead:** Matt's plugin, `agy-ask`, marshell-ship, the gate, no MCP servers. Explore, Plan and general-purpose stay.
+- **Open questions:**
+  - cargo running out of memory with parallel builders: a shared target folder, targeted tests only, or one at a time;
+  - a live-checker agent, against `CLAUDE.md:161`, which keeps live checks in the lead;
+  - `.mcp.json`: keep it for Copilot and Qwen, and stop approving it for Claude;
+  - which skill wins: Matt's `tdd`, `diagnosing-bugs` and `pr` against superpowers and marshell-ship;
+  - where the scout's notes go;
+  - (from the issues catalogue) owner-only ticket comments.
+
+## Same-day housekeeping
+
+- **The #234 bait comment was deleted** on 2026-11-30, at the user's call. Blocking the account failed: `gh` lacks the `user` scope.
+- **PR #235's leftovers were removed** at the user's OK: the `setup-matt-plugin` worktree, its branch, the leftover `node_modules` (642 junctions, all pointing inside it) and the worker's scratch folder.
