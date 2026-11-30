@@ -135,3 +135,8 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **`--disallowedTools` is a deny rule honoured in any permission mode** (read from the binary, not probed). It takes every word up to the next option, so place it before another option or it swallows the prompt.
 - **Prompted live-check demos** (capture.ps1 `-Prompt`) run in dontAsk with a system prompt that allows no tool calls, so they cannot show a state that needs a tool, such as a background task.
 
+
+## PreToolUse rewrites and preloaded skills (2.1.333, proven 2026-12-01 by marshell's lead session)
+- A PreToolUse hook's `updatedInput` for a Bash call is applied when the hook returns **no** `permissionDecision`: with marshell's cargo lock held by a background command, `cargo --version && echo mixed-done` (routed by `route-cargo.mjs`, which answers `allow` only for an all-cargo command and no decision otherwise) printed "Waiting for the cargo lock, held by PID …", ran after 24 s and echoed. So a router can rewrite without auto-approving the rest of a compound command. Source: [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
+- A hook in project `settings.json` and agent files in `.claude/agents/` merged into the session's own worktree take effect in the running session without a restart (marshell, 2026-12-01: new agent types and the cargo router applied as soon as their merges landed in the lead's checkout).
+- A subagent's preloaded `skills:` arrive as invocation blocks before its task; asked to "list the preloaded skills", two Sonnet agents answered "none" and corrected it when asked to quote the skill's first sentence. Prove a preload by quoting, not listing.
