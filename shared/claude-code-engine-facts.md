@@ -103,3 +103,8 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
   - `CLAUDE_CODE_ENABLE_CFC=0` in the process environment also suppresses it (not tested).
   - `CLAUDE_CODE_DISABLE_CFC_PROMPT` does not suppress it.
 - **Observed on 2026-11-30:** a live-check demo started with `-Prompt` stopped on it under `dontAsk`. Later demos in acceptEdits and plan did not show it. By then `~/.claude.json` held `claudeInChromeDefaultEnabled: true`, which most likely came from capture.ps1's keystrokes answering the dialog in an earlier demo. So those runs don't show that acceptEdits or plan avoid it.
+
+## dontAsk and the Agent tool (2.1.332, one probe on 2026-11-30 by skill-writer for PR #118 review round 3)
+
+- **An unlisted Agent call is not refused.** A `claude -p --model haiku --permission-mode dontAsk` session whose `--allowedTools` did not name Agent still spawned a subagent. The debug log showed `tool=Agent ... outcome=ok`, and the subagent answered "pong". Source: that builder's report on PR #118 (no notes file).
+- **This narrows a claim in the roster.** As of Doofess/claude-setup@ae63151, `.claude/agents/engine-scout.md:40` says dontAsk refuses every tool `--allowedTools` does not list. That holds for the Read, Grep, Glob and Edit cases observed earlier the same day, but not for Agent. Not reworded in PR #118; listed for its follow-up ticket.
