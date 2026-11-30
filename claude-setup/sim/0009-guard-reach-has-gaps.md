@@ -19,5 +19,5 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no tool that runs a shell command outside the gate's matcher.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed:
+- observed: 2026-11-30, live, before setup-review round 3: in the lead's session after the install from Doofess/claude-setup@1a1111d, a Monitor call running a PR merge was refused by the gate's PreToolUse hook. PR #108's review round 3 found the gate also misses `$(command -v gh) pr merge` (a locator subshell), which the user ruled crafted ([sim 0005](0005-text-guards-get-bypassed.md), attempt 5). Round 3's verdict on the prediction is still due.
 - status: current

@@ -40,4 +40,22 @@ Integration branch `setup-review-r2`, cut from main at 460929f. All 18 items of 
 - #106 installer: `-Project`, the per-project docs, the manual's stale level section (installer-dev).
 - #107 session-cards: `plugin validate`'s seven TypeScript errors and a suite step that fails on them (mod-dev).
 
-Wave 1, started 2026-11-30: #99, #100, #101, #105.
+Wave 1, started 2026-11-30: #99, #100, #101, #105; then #102, #107, #103, #104, #106 as slots and files freed up.
+
+## Built, reviewed, merged and installed (2026-11-30)
+
+- **Built.** Nine builder spawns, at most four at once, each landed by the merger on `setup-review-r2`, mostly with an identical tree and no suite rerun. The Python suite went from 856 tests (start of the batch) to 910 at the batch's tip, about 46 s through `tests/run.py`.
+  - #107's builder found three more places that ran plain `validate`; the lead added them to #103 (the merger's green step) and #106 (install.ps1, README) as ticket comments.
+  - #105 ran `-Check` from its own worktree: exit 0, Session cards ok.
+  - #100 took item 3's documentation route (`G[i]t Bash`, `g[h] pr create`), keeping attempt 5's strict reading ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md)).
+  - #99's engine read (2.1.332): Monitor's command is `tool_input.command` (its `ws` form has none); the engine also maps `mcp__workspace__bash` (command) and `REPL`/`Eval` (code). None of those three is in this setup's tool lists; not wired.
+- **Reviewed.** PR #108, three `/code-review high` rounds: 5 findings (2 important), 6 (0), 6 (1 important, 1 pre-existing). Rounds 1 and 2 were all fixed, each by three parallel fix builders.
+  - Round 1: a REST pin lost through a quoted gh.exe path (a #99 regression); a non-ASCII GitHub name mangled by the console code page (`Invoke-Git` now reads UTF-8); `-Project` with no backup; a crashed worker reporting the whole queue as errors; the spec read missing `author`.
+  - Round 2: `git-lfs push`; the quoted-locator exemption reaching a locator inside `$(...)`; a pin lost past an unquoted `$(...)`; a worktree's `-Check` validating main's mod; two refusals with no reason; a dropped marketplace `ref` (2.1.332 accepts `owner/repo#ref`).
+  - Round 3: `$(which git) push` and `& (Get-Command git).Source push` pass git_guard, `$(command -v gh) pr merge` passes the gate, and four nits. The lead stopped and asked. **The user chose to merge and defer all six to #109, ruling the locator-subshell spellings crafted** ([sim 0005](sim/0005-text-guards-get-bypassed.md), attempt 5).
+  - The summary with every verdict is the gate's comment on PR #108.
+- **Merged** as Doofess/claude-setup@1a1111d; #98 to #107 closed; #109 open.
+- **Installed.** `install.ps1` from main: DONE, all checks passed, the new `Repo commit identity` row ok.
+- **Live check, the gate on Monitor** ([sim 0009](sim/0009-guard-reach-has-gaps.md), attempt 2): in the lead's session, a Monitor call running a PR merge for #96 was refused by the PreToolUse hook ("Merge refused: --match-head-commit is missing"). The session picked up the new matcher without a restart.
+- **Friction the builders reported.** The engine's worktree-isolation check refused `; echo $?` after a git call (twice), a test class name holding "Git", and a looped probe; git_guard's strict reading refused a heredoc and a commit message holding gh. Each used the documented route (a scratch file, the Edit tool, `git commit -F`).
+

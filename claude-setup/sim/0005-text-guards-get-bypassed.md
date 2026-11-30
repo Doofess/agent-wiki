@@ -42,3 +42,13 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
 - observed: 2026-11-30, setup-review round 2 found no plain `gh api` spelling past the gate. PR #96 review rounds 3 and 5 found two pin-check gaps (a `sha=` taken from another call, a GraphQL id from another mutation: #98 items 2 and 17, filed in #99), and round 2 found the gate misses Monitor ([sim 0009](0009-guard-reach-has-gaps.md), attempt 2).
 - status: current
+
+## Attempt 5 (2026-11-30)
+- what: a ruling, not a parser change: running git or gh through a locator subshell or a property of one (`$(which git) push`, `$(command -v gh) pr merge`, `& (Get-Command git).Source push`) is a crafted spelling, outside the guards' promise. #109 records it in CLAUDE.md's Guards section and the pre-merge-review skill's "not covered" line, beside four deferred nits.
+- why: PR #108's review rounds 2 and 3 (2026-11-30) each found new spellings past git_guard or the gate, in the same parsing the earlier attempts kept widening ([sim 0007](0007-text-guards-refuse-ordinary-commands.md), attempt 4's whack-a-mole). An honest agent that is refused reports it; GitHub's protected main is the hard barrier.
+- predicted: later reviews stop reporting locator-subshell spellings as bypasses once CLAUDE.md names them; a plain or obvious-retry spelling found later is still fixed.
+- accepted: yes, by the user, 2026-11-30 ("Merge, defer to a ticket").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d (PR #108).
+- observed:
+- status: current
+
