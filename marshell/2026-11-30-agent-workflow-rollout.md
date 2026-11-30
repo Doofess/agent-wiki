@@ -92,3 +92,12 @@ Areas come from the merge diffs in the main checkout, and work kinds from PR tit
   - concurrent code: 31.
 
   The router, `server/mod.rs`, is touched by 76 PRs.
+
+## Input from the claude-setup lead (2026-11-30)
+
+A message from the claude-setup lead session on 2026-11-30 points at Doofess/claude-setup#120 (open, by the owner) and [sim 0015](../claude-setup/sim/0015-plan-chain-does-not-route-to-the-roster.md). Its argument: Matt's to-tickets cuts slices through every layer and names no builder, and implement-spec sends every review finding to one implementer. A roster of builders split by area therefore has no single owner for a ticket that crosses areas.
+- **#120's global parts reach marshell through `install.ps1` once it merges:**
+  - chief-of-staff's Large work: the lead holds to-tickets to the project's routing rule and splits review fixes per area;
+  - a Plans line: name the agent for each step and mark the parallel steps.
+- **Marshell's own part:** a `### Ticket routing` subsection in the `## Agent skills` block, keyed to its own roster table. It goes in after Matt's per-repo setup lands.
+- **Weighed against the history above (the lead, not yet put to the user):** 90 of 150 PRs cross the frontend, the core and the protocol. Builder areas drawn by product area (side pane, shell, adapters, config/Doctor, core runtime) keep most vertical slices inside one area. Areas drawn by layer would split almost every slice into tickets per layer. The reworked roadmap would be written as per-area tickets with blocking edges.
