@@ -163,3 +163,26 @@ Line numbers are in `docs/PLAN.md` unless another file is named.
   - 8e: MCP;
   - phase 9: the signing route;
   - phase 10: everything.
+
+## Open issues catalogue (41 open; read 2026-11-30 by an Explore agent, main at fa753c9b)
+
+- **Malware bait on #234.** The account `1loganregistry4120` (association NONE) commented on 2026-11-29T07:45Z, 16 minutes after the issue was filed. The comment links a Dropbox `fix.zip` labelled "TerminalIdsCheck" and asks the reader to run it. Nobody opened it.
+  - Every other issue and comment is the owner's.
+  - Agenda item for the roster: agents read only the owner's comments on tickets, as claude-setup's builders do since its round 3 (#110 to #117).
+- **Mix:** 16 leftovers lists, 11 bugs, 5 feature requests, 3 flakes (#141, #144, #191), 1 CI hang (#137), 5 other.
+- **Busiest areas:** side pane 15 (Changes/GitHub 7), pages 15 (Doctor 10), core 15, tests/CI 12, adapters 11.
+- **Issues that fit a future slice:**
+  - 6aa-2b: #188, #194, #210 (part), #80 (part), #94 (weak);
+  - 6aa-3: #234, #201, #210 items 5-6;
+  - 6aa-4: #203, #205, #208, #173, #163 (part). 6aa-4 may make parts of these moot, so doing them first risks wasted work;
+  - 8b/8c: #219, #197, #199. #219 items 3/14 and 25 should come before 8b, and #197's three unconfirmed Claude limits need the user's sign-in before 8b's token counts;
+  - 8d: #188, #189, #192, #194;
+  - 8e: #193, #195;
+  - phase 9: #127 (+ duplicate #174), #215, #178, part of #80, #201's smoke items, and the screen-reader checks in #184 and #186.
+- **Stand alone:**
+  - agent setup: #230, #231, #233. These belong to this rollout;
+  - flakes and CI: #137, #141, #144, #191;
+  - the Changes/GitHub cluster: #179, #182, #183, #185, #186;
+  - others: #94, #147, #157, #164, #165.
+- **Stale or partly fixed** (checked with `git log -S` and code reads): #234's "Session" item (`461fc6f2`), #219 item 6, one item of #205, 6 of #215's items (9d). #94's only to-do shipped in PR #95. #137 was mitigated by #138. #174 duplicates #127.
+- **The agent's note:** if builders or live checks run inside an installed Marshell, #221 blocks that and should move earlier.
