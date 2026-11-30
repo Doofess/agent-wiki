@@ -22,3 +22,14 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Source: engine-scout, `shared/notes/claude-code/2026-11-30-isolated-worktree-shell-check-2.1.332.md`.
 - observed:
 - status: current
+
+Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.py builder` already allowed all three item 9 shapes. The refusals were the engine's isolation check ("too complex to verify"), so item 9 only pins them as passing. Attempt 1's guard-side change was not needed.
+
+## Attempt 3 (2026-11-30)
+- what: offered: give builders and the merger #81 item 2's scout rule (git and gh count only where a command starts), in #95.
+- why: #81's builder had a `sed` command refused by `git_guard.py builder` because its text held the word `gh`; it used Edit instead.
+- predicted: (not built) fewer false refusals, at the cost of a wider surface for the next review to probe on the two profiles that guard pushes and gh writes.
+- accepted: no, by the user, 2026-11-30 ("Leave builders strict"). The cheap workaround stays: Edit, or a different spelling. #94 item 13 makes the builder files say so.
+- provenance: claude-setup, lead, claude-opus-5-5; integration branch `setup-review-r1-nits`.
+- observed:
+- status: removed
