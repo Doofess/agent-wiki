@@ -31,3 +31,4 @@ opened: 2026-11-30
   The user chose to merge at round 3 and file its valid findings as #122 (the live-check route, codebase research, a global fallback, the plan lines' order and attribution). The marshell lead session was sent the findings and the merged text the same day.
 - observed: due at the first implement-spec run (marshell's reworked roadmap or claude-setup's next spec).
 - status: current
+- related (2026-11-30, from the marshell lead): of marshell's 150 merged PRs, 90 touch both the frontend and crates/core. It will likely draw builder areas by product area, not by layer, so most vertical slices stay in one area and few need the per-area split. The user had not yet ruled on this. See [marshell rollout](../../marshell/2026-11-30-agent-workflow-rollout.md).
