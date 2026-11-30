@@ -67,5 +67,14 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: PR #118's review round 3 finds no runner spelling past the verbless-gh rule. The known cost: prose that names both a runner and a verbless gh phrase is refused (`git commit -m "Batch it with xargs, not gh pr"`).
 - accepted: yes, by the user, 2026-11-30 ("Refuse when a runner is named"; "Docs follow your git_guard choice").
 - provenance: claude-setup, lead, claude-opus-5-5; PR #118 head 3c4c370.
+- observed: 2026-11-30, PR #118's pre-merge review round 3 (head ae63151): failed. Its premise, that a verbless gh call only prints help, is false: a gh alias or extension runs its whole action with no verb (`gh pm`). Spellings that hand gh its verb without a runner word also passed: `Start-Process gh -ArgumentList 'pr merge 1'` (the quoted list reads as one group word), `eval "gh pr" merge 1`, `iex ('gh pr ' + 'merge 1')`, and `cmd="gh pr"; $cmd merge 1`. The lead's probe on ae63151 confirmed all six exit 0 for builders; main refuses each. The third contextual reading to fail review (attempts 4, 6, 7). The lead had recommended it.
+- status: revised
+
+## Attempt 8 (2026-11-30)
+- what: back to main's strict reading for gh calls with no verb, for every profile. A gh group with no verb is refused wherever the word appears, quoted or not. A help flag exempts it only when the command names no runner word (round 1's `xargs gh pr -R -h`). A gh call with no group is refused when a runner word is anywhere in it. The docs return to "a gh word anywhere counts", with `g[h]` for searches. PR #118's other git_guard changes stay. Skill-writer, on PR #118.
+- why: attempt 7's observed result, and attempt 5's lesson again: a reading with nothing to parse has nothing to misparse.
+- predicted: PR #118's last review round finds no verbless-gh spelling past git_guard that main refuses. The cost comes back, as before #112: prose with a verbless gh phrase is refused (`git commit -m "Read it with gh issue"`; workaround `git commit -F <file>`), and scouts search for `g[h]`.
+- accepted: yes, by the user, 2026-11-30 ("Back to main's strict rule").
+- provenance: claude-setup, lead, claude-opus-5-5; PR #118 head ae63151.
 - observed:
 - status: current

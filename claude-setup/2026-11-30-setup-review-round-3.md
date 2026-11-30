@@ -111,3 +111,10 @@ The user restarted the PC mid-flow. To resume:
 - **Decisions (the user, 2026-11-30):** git_guard refuses a gh call with no verb when the command names a runner anywhere, quoted or not, and passes it otherwise ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 7). The docs follow that rule for every profile, scouts included.
 - **Fixes:** four skill-writer builders in parallel (capture.ps1; setup-review's spec check; the gate's quotes with CLAUDE.md:13; git_guard with its docs), landed by the merger on `setup-review-r3`.
 - **Omnichannel-platform's desktop clone,** seen 2026-11-30: 930 commits behind origin/main, with uncommitted edits to `AGENTS.md` and `CLAUDE.md`. Sort it out before that project's session.
+- **Pre-merge review round 3** (head ae63151, after the four fixes, pushed by the merger): 8 findings (4 important). The lead found all eight hold.
+  - git_guard: six spellings past the runner rule ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 7 failed).
+  - install.ps1: the marketplace check (#115 item 5) compares only pins, never the source's repo or url, and skips a project that pins nothing.
+  - Nits: case-insensitive pin compare; an unreadable `round` is only logged; the setup-review probe lists no tools under dontAsk; the five builders' step overstates what the merger skips.
+- **Decisions (the user, 2026-11-30), asked after the third round as pre-merge-review requires:**
+  - git_guard goes back to main's strict rule for gh calls with no verb ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 8).
+  - Fix all eight, run one last review, and merge. That review's findings go to a ticket, as PR #108's round 3 went to #109. The exception: anything that lets a write past a guard main refuses goes back to the user.
