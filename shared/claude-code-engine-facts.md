@@ -50,11 +50,22 @@ Each fact names the engine version and date it was proven on. Re-probe after an 
 - **Worktrees:** `isolation: worktree` bases the worktree on the default branch, unless the project sets `worktree.baseRef: "head"`.
 - **An isolated agent's context:** it holds the lead checkout's CLAUDE.md and skills, not its own worktree's copies.
 
+## Round 1 triage facts (2.1.332, found 2026-11-30 by engine-scout, sources: [notes](notes/claude-code/2026-11-30-setup-review-r1-engine-facts-2.1.332.md), [isolation notes](notes/claude-code/2026-11-30-isolated-worktree-shell-check-2.1.332.md))
+
+- **CLAUDE.md in subagents:** subagents load the user, project and local CLAUDE.md. `omitClaudeMd: true` drops all three together; no lever drops one (observed 2026-11-29, read in the binary).
+- **180 s foreground cap:** an async subagent's foreground Bash is capped at 180000 ms whatever `timeout` says; the command carries on in the background (observed). A 1h subagent prompt cache lifts it (read only). `run_in_background` is the cheaper route.
+- **`modelSettings`:** `/autocompact` and `/effort` write it per model (`effortLevel`, `maxEffortLevel`, `autoCompactWindow`). Within one settings file, the per-model window beats the top-level one (read).
+- **Mod surfaces:** 2.1.332's mod API has `AgentRow`, a surface for the agent list under the prompt (read from the d.ts). This supersedes the 2.1.308 "not a mod surface" claim below.
+- **Trimming an agent's own MCP tools:** only `disallowedTools` with exact names works. Playwright's `--caps` only adds tools, `tools:` doesn't trim, and partial wildcards don't match (observed).
+- **Hooks that can't run:** a PreToolUse command hook exiting 127 or 1 lets the call proceed. `"onFailure": "block"` makes it fail closed (observed in settings; not probed in agent frontmatter).
+- **Hiding a skill:** `disable-model-invocation: true` also blocks `skills:` preload (observed). To keep the skill listing from one agent, leave `Skill` out of its `tools:`; preload still works (observed).
+- **The worktree-isolation shell check:** for an agent with `isolation: worktree`, the engine refuses a shell command that names git more than once, a `cd`, `-C`, `--git-dir` or `--work-tree` to a computed path or the shared checkout, a wrapper word ahead of a git call, or a command too complex to parse. Its message starts "This agent is isolated in the worktree"; git_guard's starts "Refused by git_guard". No lever found (read from the binary, not probed: the scout's guard refuses `git init` in a scratch folder).
+
 ## Mod surfaces (2.1.308 to 2.1.310, proven 2026-10-23 to 2026-10-26)
 
 Moved here on 2026-11-30 from the lead's auto-memory. What the project did with these: [session-cards mod](../claude-setup/session-cards-mod.md).
 
-- **Not a mod surface (2.1.308):** the background-agent list under the prompt (`● main / ( ) Explore …`) is not a `ui.render` surface, and `RenderComponent` has no entry for it. The Agent `ToolUse` row above it is the mod's.
+- **Not a mod surface (2.1.308; superseded on 2.1.332, see Round 1 triage facts above):** the background-agent list under the prompt (`● main / ( ) Explore …`) is not a `ui.render` surface, and `RenderComponent` has no entry for it. The Agent `ToolUse` row above it is the mod's.
 - **Slash-command echo (2.1.310):** a typed slash command raises `UserMessage` with `origin: composer`, but the engine draws its own grey echo row whatever the hook returns.
 - **`PromptHint` (2.1.310):** its `hint` leaves out the mode label drawn before it on the same row (`⏵⏵ bypass permissions on · `, 27 cells). With a background shell running, the hint is just `1 shell`. The mode is on no event. Measured label widths: default 0, acceptEdits 21, auto 18, bypass 27, dontAsk 18, plan 17. The status row and the hint row both start at screen column 2.
 - **`CommandOutput` (2.1.310, probed 2026-10-26 with a logging mod on a resumed transcript copy):** raised only for a `local_command` system row that carries `commandRun` and non-empty text.

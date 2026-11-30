@@ -11,4 +11,14 @@ opened: 2026-11-30
 - accepted: yes, by the user, 2026-11-30 ("Add to #81 now").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Builder: skill-writer on #81.
 - observed: 2026-11-30, the lead's own session: the pre-merge gate (project hook) refused a wiki heredoc whose text described a PR merge. That is documented gate behaviour ("write such text with the file tool"), noted here as the same class, not part of this attempt.
+- observed: 2026-11-30, the same day: the #88 and #89 builders reported the "chained git" refusal again, and engine-scout traced that shape to Claude Code's own worktree-isolation shell check (2.1.332), not to git_guard. So part of this attempt's "why" was misattributed. The #81 builder was told to reproduce each case against git_guard first and to leave git_guard alone for any case it allows.
+- status: revised
+
+## Attempt 2 (2026-11-30)
+- what: #94 item 12. Each worktree builder's file says: one plain git call per shell call, run from the worktree root, and how to tell the engine's refusal ("This agent is isolated in the worktree") from git_guard's ("Refused by git_guard").
+- why: attempt 1's observed result. The engine's isolation check refuses a command that names git twice, and no setting changes it ([engine facts](../../shared/claude-code-engine-facts.md), round 1 triage facts).
+- predicted: in the next builder batch after #94 merges, no builder reports a chained-git refusal or a workaround for one.
+- accepted: under the user's 2026-11-30 acceptance of attempt 1 ("Add to #81 now"), which asked for the false refusals to be fixed; the lead moved the fix to the cause and told the user at the next relay.
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Source: engine-scout, `shared/notes/claude-code/2026-11-30-isolated-worktree-shell-check-2.1.332.md`.
+- observed:
 - status: current
