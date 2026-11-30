@@ -1,0 +1,47 @@
+# 2026-11-30 plans and the roster
+
+On 2026-11-30 the user asked whether the way plans are written fits the roster. This page covers the review that followed, the three tickets it led to, and the user's decisions. The problem and its predictions are in [sim 0015](sim/0015-plan-chain-does-not-route-to-the-roster.md); the plan line is under [sim 0003](sim/0003-lead-spawns-too-few-agents.md), attempt 2.
+
+## The finding (2026-11-30, as of Doofess/claude-setup@16a95f3, mattpocock-skills 1.3.1)
+
+- The global two plan lines fit plans the lead shows the user. Builders read tickets, not plans.
+- The hand-written setup-review tickets (#88 to #117) fit the roster: one builder area each, area-prefixed titles, `file:line` pointers, acceptance criteria that start with a failing test.
+- Matt's chain did not fit:
+  - `to-tickets` cuts vertical slices "through every layer" and bans file paths, so its tickets name no builder;
+  - `implement-spec` step 7 sends every review finding to one implementer.
+- `implement-spec` had never run with the roster.
+
+## What was built
+
+- **#120, PR #121**, merged as Doofess/claude-setup@64d5464:
+  - a `### Ticket routing` subsection in the CLAUDE.md `## Agent skills` block;
+  - `skills/chief-of-staff/roster-routing.md`, beside a `SKILL.md` that was at its 7168-byte budget;
+  - a third Plans line: name the agent for each step and mark which steps run in parallel.
+
+  It took three `/code-review high` rounds. The user chose to merge at round 3 and file the rest as #122.
+- **#122, PR #123**, merged as Doofess/claude-setup@557b7f6:
+  - the plan lines' order, with the agent line marked in GLOSSARY.md as this setup's own;
+  - research routed (a scout, Explore, or WebSearch / web-fetch, with the lead filing what lasts);
+  - a fallback for files the roster says nothing of;
+  - glossary and licence changes go to the user whatever the roster says.
+
+  It took four rounds. At round 3 the user chose to trim the live-check sentence from the routing rule, review once more, merge, and grill the live-check flow separately as #124.
+- **#124**, the live-check flow. On 2026-11-30 the user decided in grilling (recorded in the owner's comment on #124):
+  1. A live check runs on the builder's worktree before the merger when a worktree can show it. Otherwise it runs after the merge and the install from main.
+  2. A PR with a check still pending says "Refs #N", and the lead closes the ticket after the check passes.
+  3. A failed check goes to a fresh builder of that area on the same ticket.
+  4. All five builders mark such a criterion "needs a live check" and name their worktree.
+
+  It is being built on integration branch `live-check-flow`.
+
+## Lesson (2026-11-30)
+
+In review fix rounds on prose rules, every clause the lead added to answer a finding drew new findings in the next round:
+- #121 round 2: the end-to-end "last ticket" and the NO_BUILDER fallback;
+- #123 round 2: "live check before the merger".
+
+What converged was removing text or pointing at material that already exists (the roster table, `NO_BUILDER`). A process question hiding under the wording (the live-check flow) went to the user instead. The #124 brief told the builder to say each decision once, at the place an agent acts on it.
+
+## Marshell
+
+The marshell lead session got the findings and both merges by message on 2026-11-30. On 2026-11-30 it reported that 90 of marshell's 150 merged PRs touch both the frontend and crates/core, so it will likely draw builder areas by product area. See [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
