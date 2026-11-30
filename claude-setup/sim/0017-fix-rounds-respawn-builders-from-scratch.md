@@ -10,5 +10,10 @@ opened: 2026-11-30
 - predicted: at the next PR with a review-fix round, the fix goes to the resumed builder. That round's builder tokens are about half a fresh spawn's, with no re-read of the ticket. One ticket keeps one builder.
 - accepted: yes, by the user, 2026-11-30 (retro, candidate 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@9a522b4.
-- observed: due at the next PR with a review-fix round.
+- observed (2026-11-30, PR #130, its own PR): the prediction held. All three of #130's fix rounds went to the resumed builder:
+  - each resume began by checking `git rev-parse --show-toplevel` and the branch, and found its own worktree;
+  - its usage counter rose about 12k, 15k and 16.5k tokens per round, against 40–55k for each fresh fix builder on #121, #123, #125 and #128 (assuming the counter is cumulative);
+  - one builder served the ticket throughout.
+  Engine-scout probed the mechanism the same day: a resumed isolated agent keeps its worktree, and the resume is refused if the worktree is gone (engine facts, 2.1.332).
+  The rule merged as Doofess/claude-setup@0422ce8. The same day, the user also sent a failed pre-merge live check back to the resumed builder (comment on #129, revising #124 decision 3). Round 4's leftovers are #131.
 - status: current

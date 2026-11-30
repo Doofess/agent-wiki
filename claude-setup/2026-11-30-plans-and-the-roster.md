@@ -58,3 +58,5 @@ The user ran `/mattpocock-skills:retro` on this session. The lead offered four e
 4. Declined: a CLAUDE.md line naming where Matt's installed skills live (`~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/<version>/skills/`).
 
 A fifth, the user's own: give each project's lead session a stable name, because the marshell lead's address changed at a restart.
+
+On 2026-11-30, #129 (candidate 1) was built and merged as Doofess/claude-setup@0422ce8 (PR #130, four review rounds), with every fix round going to the resumed builder. In round 3 the user revised #124 decision 3: a failed pre-merge live check also goes back to the resumed builder. The remaining findings are #131, and #127 item 1 gained a repeat. Lead lesson: piping a suite into `tail` hid its failing exit code, and the lead committed and pushed a red head (08cb1b0). It was caught before the review and fixed in 63d6e6e. Check the suite's exit code before committing.
