@@ -11,6 +11,14 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 ## marshell
 
 - [2026-11-30 agent workflow rollout](marshell/2026-11-30-agent-workflow-rollout.md): step 2 of the rollout. The starting state at f3d163f2, the user's ruling that marshell keeps its setup committed, Matt's per-repo setup (0ed4eb0c) and the grilling's decisions: road map as GitHub issues, product-area builders, superpowers removed, a live-checker agent, the switch before phase 8.
+- [2026-10 phases 1 to 5](marshell/2026-10-phases-1-to-5.md): the rename (2026-10-09), CI and branch protection, the 2026-10-16 roadmap decisions, slices 2a to 5d with their PRs and open leftovers.
+- [2026-11 slices 6m to 7d](marshell/2026-11-slices-6m-to-7d.md): the Doctor (7a to 7d), Copilot CLI (6n1 to 6n3), the launcher and menu (6o, 6p), the History copy guard (6s); unjudged rulings and open leftovers.
+- [2026-11 side pane 6q to 6x](marshell/2026-11-side-pane-6q-to-6x.md): the tabbed pane, resize and window polish, the Browser, Files and Changes panels (6r), 6t, 6u, and the pane without a session (6v to 6x).
+- [2026-11 release and installer 9a to 9d](marshell/2026-11-release-and-installer-9a-to-9d.md): the unsigned alpha and winget (PR 482096, WINGET_HOLD), the uninstaller and installer waits, and maintenance slice 6y.
+- [2026-11 slices 8a, 6z and 6aa-1](marshell/2026-11-slices-8a-6z-6aa.md): the instruction library (eight review rounds, #219), the accent picker's removal, Projects + Terminals decisions and 6aa-1.
+- [2026-11-28 road map, herdr research and phase 10](marshell/2026-11-28-road-map-research-and-phase-10.md): the user's road to the switch (superseded 2026-11-30), the research studies and pick 1, the phase 10 accounts redesign.
+- [2026-11-28 Claude Code setup rebuild (PR #232)](marshell/2026-11-28-claude-code-setup-pr-232.md): what was built, the user's token-cost stance, open items, and the per-session Workflow-tool rule.
+- [Live-check, worktree and build lessons](marshell/live-check-and-worktree-lessons.md): findings about real CLI homes, WSL checks, cargo and worktrees, the worktree guard, and review tooling, each dated.
 
 ## claude-setup
 
