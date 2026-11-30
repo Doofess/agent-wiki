@@ -10,5 +10,14 @@ opened: 2026-11-30
 - predicted: setup-review round 2 reports no roster agent that can start a demo without demo_guard, and no roster guard that lets a command through when it cannot run. The lead's own sessions are unchanged.
 - accepted: yes, by the user, 2026-11-30 ("Every roster agent"; "Agent guards closed, gate open").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
+- observed: 2026-11-30, setup-review round 2 (see [the round's page](../2026-11-30-setup-review-round-2.md)): held for the roster. No factor reported a roster agent that can start a demo without demo_guard, or a roster guard that lets a command through when it cannot run. It found a new reach gap of the same kind elsewhere: the pre-merge gate's matcher misses the Monitor tool (attempt 2).
+- status: current
+
+## Attempt 2 (2026-11-30)
+- what: the pre-merge gate also reads Monitor commands: the project matcher becomes `Bash|PowerShell|Monitor`, and `gate.py` accepts that tool name. The builder first lists, from the 2.1.332 binary, any other tool that runs a shell command. Ticket #99, skill-writer, integration branch `setup-review-r2`.
+- why: setup-review round 2's Toolset load factor (important): the lead and the built-in agents hold Monitor, which runs a shell command, so a PR merge run from it never meets the gate, and `main` needs 0 approvals.
+- predicted: setup-review round 3 finds no tool that runs a shell command outside the gate's matcher.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
 - observed:
 - status: current

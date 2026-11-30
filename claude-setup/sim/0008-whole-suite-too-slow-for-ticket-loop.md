@@ -10,5 +10,14 @@ opened: 2026-11-30
 - predicted: a ticket pays at most two whole-suite runs when its integration tip didn't move. One whole run finishes in the foreground, under the Bash tool's background threshold, even with three builders running at once.
 - accepted: yes, by the user, 2026-11-30 ("Cut reruns and speed it up").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
+- observed: 2026-11-30, setup-review round 2 measured the whole suite at about 43 s through `tests/run.py`: held for whole runs. But the per-cycle commands run one file serially: `tests.test_install` takes 216-225 s and `tests.test_agent_hooks` 74 s, past the shell's 120 s default (attempt 2).
+- status: current
+
+## Attempt 2 (2026-11-30)
+- what: `tests/run.py` gets a file filter so one file runs through the pool; installer-dev's per-cycle command becomes one test class plus the parse pair, with the whole file only at the end through the pool, and any per-file line that can pass 120 s carries a timeout; the same for skill-writer's hook seam. Ticket #104, skill-writer (the user gave it `tests/run.py` on 2026-11-30).
+- why: round 2's Speed and cost factor (see attempt 1's observed).
+- predicted: setup-review round 3 finds no per-cycle command in an agent file that outruns its shell's timeout.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
 - observed:
 - status: current

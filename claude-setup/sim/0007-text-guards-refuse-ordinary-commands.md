@@ -49,5 +49,5 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: PR #96's review round 5 finds no bypass or false refusal in the reading of git and gh words that main didn't already have. Scouts meet the false refusal for a literal git word in a search, and use `g[i]t`.
 - accepted: yes, by the user, 2026-11-30 ("Back to main's strict reading"; "Keep it, refuse core.worktree").
 - provenance: claude-setup, lead, claude-opus-5-5; PR #96 head 548d371.
-- observed:
+- observed: 2026-11-30, held. PR #96 review round 5's four items lay outside the reading of git and gh words (#98 items 15 to 18), and setup-review round 2 found none in it either. The scouts' literal-word false refusals (#98 items 5 and 14) are the expected cost; #100 decides between dropping gh words at a data position and documenting `g[h]`.
 - status: current

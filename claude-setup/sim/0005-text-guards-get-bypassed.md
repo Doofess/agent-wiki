@@ -31,7 +31,7 @@ opened: 2026-11-29
 - predicted: setup-review round 2 finds no member-name or other in-scope way to stop a process past demo_guard. Any demo_guard finding is a false refusal (usability), not a bypass.
 - accepted: yes, by the user, 2026-11-30 ("file the 5 problems as issues through gh and send them to builders in parallel").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builder: skill-writer on #85, integration branch `setup-review-r1`. Merged in Doofess/claude-setup@2011798 (PR #87). The PR's round-2 review added `pskill`, `pskill64` and `gkill` to the word list. Round 3 raised `TerminateProcess` through Add-Type P/Invoke, which was judged a crafted bypass outside the promise and left as is.
-- observed:
+- observed: 2026-11-30, setup-review round 2 confirmed no demo_guard bypass (its Safety factor's two confirmed findings were outside the guards). PR #96 review round 4 had found one pre-existing spelling, `--EncodedCommand` and `/enc` (#98 item 10, filed in #100).
 - status: current
 
 ## Attempt 4 (2026-11-30)
@@ -40,5 +40,5 @@ opened: 2026-11-29
 - predicted: setup-review round 2 finds no plain `gh api` spelling that merges a PR past the gate. Crafted spellings (a query built at run time) stay outside the promise.
 - accepted: yes, by the user, 2026-11-30 ("Catch both gh api forms").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
-- observed:
+- observed: 2026-11-30, setup-review round 2 found no plain `gh api` spelling past the gate. PR #96 review rounds 3 and 5 found two pin-check gaps (a `sha=` taken from another call, a GraphQL id from another mutation: #98 items 2 and 17, filed in #99), and round 2 found the gate misses Monitor ([sim 0009](0009-guard-reach-has-gaps.md), attempt 2).
 - status: current

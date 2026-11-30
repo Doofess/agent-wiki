@@ -12,3 +12,12 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@6173f7e (T1, #76).
 - observed: due at the first implement-spec run under the installed rules (review round 5).
 - status: current
+
+## Attempt 2 (2026-11-30)
+- what: the lead skill itself names Matt's review bare ("`tdd`, `code-review`, ..." in chief-of-staff's procedures). Write `mattpocock-skills:code-review` there (#103, skill-writer).
+- why: setup-review round 2's Matt Pocock workflow fidelity factor. Attempt 1's rule covers names used inside his skills only, so a lead following its own skill's line would load the built-in review.
+- predicted: setup-review round 3 finds no bare `code-review` meant as Matt's in the global rules, the lead skill or the roster.
+- accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
+- observed:
+- status: current
