@@ -126,3 +126,40 @@ A message from the claude-setup lead session on 2026-11-30 points at Doofess/cla
 - **Next session's worktree:** `C:\dev\Airport\.claude\worktrees\agent-rollout`, branch `agent-rollout` from fa753c9b, with `settings.local.json` copied, `pnpm install` run and ConPTY fetched. The next session starts there and runs, in order:
   1. `/mattpocock-skills:setup-matt-pocock-skills`;
   2. `/mattpocock-skills:grill-with-docs` on the agenda above. The roadmap rework is the main goal, decided together with the builder areas and the `CLAUDE.md` reconciliation.
+
+## Future plans catalogue (as of Doofess/marshell@fa753c9b; read 2026-11-30 by an Explore agent)
+
+Line numbers are in `docs/PLAN.md` unless another file is named.
+
+- **Planning state.** No slice after 6aa-1 has a plan file. Only phase 10 has its own decisions list; the 6aa slices share one block, and 8b to 8h have only phase 8's one-line scopes (2788-98). #221 isn't mentioned anywhere in `docs/`.
+- **Slices** (size, product areas, dependency):
+  - **6aa-2** (2490): done-unseen per terminal, Next unread, Mark unread. Size M; sidebar, core, protocol, all 5 adapters, palette. Open: how `UiView` reports what is on screen (2533).
+  - **6aa-2b** (2491, 2494-2502): remove the approve cards, permission modes, the permission hook and the Guard rail. Size L; 5 adapters, config cleanup through preview, backup and undo, lane, pages. Open: which CLIs get a report-only wait hook (2534). Needs per-CLI research and many amendments to PLAN and BRIEF (lines 37, 44, 71). Must land before 6aa-3.
+  - **6aa-3** (2492): the Projects and Terminals lists, the rail, Ctrl+Shift+1-9 per project, the lane removed. Size L, the largest; about 15 unjudged rulings (2504-20). Open: auto-close (2535), Next/Previous project keys (2531), the fold rule (2532). Needs a key-clash audit, the accessibility matrix and the screen-reader script.
+  - **6aa-4** (2493): the side pane and the shell panel per project. Size M; pane, sidebar, `layout.json` migration.
+  - **8b** (2791): what loads here, templates, profiles, snapshot history. Size M; pages, config, adapters.
+  - **8c** (2792): editors for each CLI's own files. Size L. Overlaps the Doctor's 7d.
+  - **8d** (2793): settings editors with schema checks. Size L. Needs a new dependency (your approval) with offline schemas. The permission builder overlaps 6aa-2b's removals.
+  - **8e** (2794): MCP, skills and plugins across the CLIs. Size L. Overlaps 8c.
+  - **8f** (2795): opt-in model features. Size M. Spends tokens and needs consent.
+  - **8g** (2796): turn view with a step timeline. Size L. Needs transcript parsing for all 5 CLIs.
+  - **8h** (2797): saved prompts and broadcast. Size M. Broadcast clashes with "never presses Enter" (~897): your decision.
+  - **#221**: the dev build and the installed app share an identifier. Size S?, release and core.
+  - **Phase 9, the rest** (2861-67): signing, MSI, updater, arm64, macOS, Linux, audits, notices, settings export. Size L. Has costs and steps that are yours.
+  - **Phase 10** (2942-3014): optional accounts, sync and iroh. Size L+. Starts with a spike, and its slices are rewritten when the phase starts.
+- **Other unbuilt items:**
+  - 6r-1c, a local HTML file as a page (1972);
+  - the Mac/Linux rows (779, 2593);
+  - about 9 items deferred to "a later slice" (783, 838, 1104, 1289, 1291, 1492, 1680, 2705, 2504);
+  - #208 and #210;
+  - two announce modes (3025);
+  - cross-cutting items with no recorded status (3046, 3048, 3050);
+  - a stale v2 list (3054).
+- **`docs/IDEAS.md`:** only the accessibility safety net is marked as chosen.
+- **Open research items** these slices need:
+  - 6aa-2b: Qwen, Copilot, Codex and Antigravity wait and prompt behaviour;
+  - 6aa-3: live-check leftovers;
+  - 8b and 8c: about 13 instruction-loading unknowns;
+  - 8e: MCP;
+  - phase 9: the signing route;
+  - phase 10: everything.
