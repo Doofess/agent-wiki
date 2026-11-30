@@ -18,3 +18,4 @@ Step 2 of the [agent workflow rollout](../shared/agent-workflow-rollout.md). It 
 ## Decisions
 
 - **2026-11-30, the user:** the "not on GitHub" rule covers the public claude-setup repo, not marshell. Marshell keeps its own setup committed, specs and tickets go to GitHub Issues on Doofess/marshell, and the wiki's marshell pages are pushed as usual. See the rollout page, "claude-setup stays generic".
+- **2026-11-30, the user:** marshell's closing `/setup-review` gets 3 rounds ("3 should be enough"). It stops after round 3 and files the remaining findings as issues for later sessions. A fourth round runs only if round 3's findings are too important to leave.
