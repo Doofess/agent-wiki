@@ -56,3 +56,39 @@ Next to claude-setup's roster (11 agents, as of Doofess/claude-setup@16a95f3), m
   - a test runner.
 
 Every subagent loads about 27.7 KB of instruction files (`CLAUDE.md`, `AGENTS.md`, `SCOPE.md`).
+
+## Merged-PR history for sizing the roster (#1 to #232, 2026-10-09 to 11-29; read 2026-11-30 by an Explore agent)
+
+Areas come from the merge diffs in the main checkout, and work kinds from PR titles. The three frontend groups, the parser counts and the concurrency counts are the agent's own approximations.
+
+- **Mix:** of 150 PRs, 93 are build slices, 19 fix/maintenance, 15 docs/plan only, 11 release/CI, 7 Claude Code setup, 3 removal sweeps and 2 design batches.
+- **Slices are full-stack.** 90 of the 150 PRs touch both the frontend and `crates/core`, and 77 of those also touch `crates/protocol`. Builders split by layer (frontend vs Rust) would cut almost every slice in two. Builders split by product area need reach across all three.
+- **Trends by third** (#1-55, #56-125, #126-232):
+  - side pane: 3, 9, 20 (rising fast);
+  - frontend shell: 38, 33, 25 (falling, still the largest);
+  - config writes: 3, 10, 11 (rising);
+  - pty/ConPTY: 14, 8, 2 (dying out);
+  - adapters: 12, 24, 12 (peaked with the CLI wave);
+  - releases: 1, 1, 9 (real releases came last).
+- **Recurring jobs** (count, then evidence PRs):
+  - side-pane builder: 32 (116, 140, 175, 181, 187);
+  - shell/window builder: about 29 dedicated, 96 touching (105, 149, 151, 228);
+  - adapter builder for the five CLIs: 48 PRs. Claude 31, Codex 18, Antigravity 15, Qwen 12, Copilot 8. Each CLI ran research, then an adapter slice, then surfaces, then Doctor (64, 69, 84, 101, 153, 190);
+  - config/Doctor/instructions builder, high-risk: 24 config-write PRs plus 8 Doctor PRs (30, 95, 196, 200, 220);
+  - core runtime (pty, sessions, API guard), high-risk: pty 24 and falling (5, 21, 81, 103, 211);
+  - installer/release: 11 PRs plus 2 tags (125, 129, 134, 213, 217, 218);
+  - live checker: 80 PRs added a live-check or exit-check doc. Of the 77 live-check docs, 57 cover forced colours and 7 screen readers, so accessibility fits inside the live checker rather than its own agent;
+  - scout: 33 research docs and 10 spikes (64, 84, 101, 110, 125, 196, 213);
+  - reviewer and fix loop: 54 PRs carry a pre-merge review record, and 34 of them needed two or more rounds (226 took 9, 220 took 8, 228 took 6);
+  - docs/plan writer: 15 docs-only PRs (9, 104, 222, 226, 227), and nearly every build ships a plan;
+  - test runner: 121 PRs change tests. Flake work is small: PRs 10, 12 and 138, plus timing-fix commits;
+  - merger / Claude-setup writer: all 150 PRs merge through the gate, and 7 were setup PRs (54, 96, 102, 108, 224, 229, 232).
+- **Too small for an agent:** maintenance batches (45, 83, 87, 119, 172, 211) belong with the area builders. Removal sweeps (103, 106, 223, 228) don't recur enough.
+- **High-risk reach** (by `CLAUDE.md:95`'s list): 61 PRs touch at least one high-risk area.
+  - pty/ConPTY: 24;
+  - API guard/token: 6;
+  - config and instruction writes: 24;
+  - parsers: 22;
+  - concurrent code: 31.
+
+  The router, `server/mod.rs`, is touched by 76 PRs.
