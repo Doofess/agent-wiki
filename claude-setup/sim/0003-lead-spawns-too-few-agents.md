@@ -19,5 +19,6 @@ opened: 2026-11-29
 - predicted: every plan the lead shows names an agent for each step and marks its parallel lanes. Where it shows them, three to four agents run at once.
 - accepted: yes, by the user, 2026-11-30 ("Add it").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120.
+- outcome (2026-11-30): merged as Doofess/claude-setup@64d5464 (PR #121). #122 moves the line above the end-of-plan line and marks it in GLOSSARY.md as this setup's own, not Matt's.
 - observed: due at the first plan shown after #120 is installed.
 - status: current

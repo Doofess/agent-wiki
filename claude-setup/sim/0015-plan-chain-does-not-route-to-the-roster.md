@@ -23,5 +23,11 @@ opened: 2026-11-30
   - the lead dispatches each ticket without asking which builder takes it.
 - accepted: yes, by the user, 2026-11-30 ("yes", to filing the ticket).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120. The findings were sent the same day to the lead session running the marshell rollout ([marshell rollout](../../marshell/2026-11-30-agent-workflow-rollout.md)).
+- outcome (2026-11-30): merged as Doofess/claude-setup@64d5464 (PR #121) after three `/code-review high` rounds. Review moved the change from the first plan:
+  - the lead's steps went to a new `skills/chief-of-staff/roster-routing.md`, because `SKILL.md` hit its 7168-byte budget;
+  - the end-to-end check became an acceptance criterion of the last per-area ticket, not a ticket that crosses areas;
+  - files no builder owns follow `NO_BUILDER`;
+  - the block is accepted from `AGENTS.md` too.
+  The user chose to merge at round 3 and file its valid findings as #122 (the live-check route, codebase research, a global fallback, the plan lines' order and attribution). The marshell lead session was sent the findings and the merged text the same day.
 - observed: due at the first implement-spec run (marshell's reworked roadmap or claude-setup's next spec).
 - status: current
