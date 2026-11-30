@@ -96,7 +96,7 @@ Wave 1, started 2026-11-30: #110, #111, #115, #116; then #112, #113, #114, #117 
 ## Paused for a PC restart (2026-11-30)
 
 The user restarted the PC mid-flow. To resume:
-1. **Integration branch:** `setup-review-r3` holds all four fixes, pushed by the merger before the restart; see `git log origin/setup-review-r3`. The suite was 961 OK at bec0123, before the git_guard fix landed.
+1. **Integration branch:** `setup-review-r3` at 3c4c370, holding all four fixes and pushed (PR #118's head). Suite 962 OK, 3 skipped; mod 93/93; `validate --strict` passes. A flake was seen once, under load during a live check: `test_install.NewPcTest_pwsh.test_a_settings_file_reads_as_ok` raised a TypeError on a `None` subprocess result, and two reruns passed. The cause is unconfirmed; watch for it.
 2. **Live check:** done and passed (above); rerun only if the demo files change again. The two commands are `capture.ps1 -Out <png>` (it should render as before, in bypass) and `capture.ps1 -Out <png> -Prompt hello` (no Chrome dialog, the "don't ask" label, a one-line answer, no tools). Then confirm `claudeInChromeDefaultEnabled` is still absent from `~/.claude.json`.
 3. **Pre-merge review round 2** on PR #118's new head: the pre-merge-review skill, from step 1. Round 1's verdicts, for the record file: all 7 fixed, as listed above.
 4. Then record, merge, install from main, and run setup-review round 4: `/setup-review round 4 spec 75`, which re-checks `%TEMP%\setup-review\setup-review-claude-setup-round-3-20261130-173300.md`.
