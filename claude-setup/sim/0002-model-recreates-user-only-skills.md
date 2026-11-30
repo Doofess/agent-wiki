@@ -12,3 +12,12 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1662370 (T1, #76).
 - observed: due at the next spec in marshell.
 - status: current
+
+## Attempt 2 (2026-11-30)
+- what: chief-of-staff's large-work procedure cues `/mattpocock-skills:grill-with-docs` (user-only) before `to-spec`, so grilling updates `GLOSSARY.md` and `docs/adr/`. One ticket for skill-writer on integration branch `setup-review-r1-nits`.
+- why: setup-review round 1 (2026-11-30) found that the procedure starts at to-spec. The lead would grill with the bare `grilling` primitive, which leaves the glossary and ADRs alone, or, by calling grilling plus domain-modeling, rebuild grill-with-docs, which attempt 1 forbids.
+- predicted: at the next large work (marshell's setup), the lead cues grill-with-docs, the user types it, and the glossary or an ADR changes during grilling. The lead never chains grilling and domain-modeling itself.
+- accepted: yes, by the user, 2026-11-30 ("Cue grill-with-docs first").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
+- observed:
+- status: current

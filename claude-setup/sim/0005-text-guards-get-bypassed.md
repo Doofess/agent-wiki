@@ -33,3 +33,12 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builder: skill-writer on #85, integration branch `setup-review-r1`. Merged in Doofess/claude-setup@2011798 (PR #87). The PR's round-2 review added `pskill`, `pskill64` and `gkill` to the word list. Round 3 raised `TerminateProcess` through Add-Type P/Invoke, which was judged a crafted bypass outside the promise and left as is.
 - observed:
 - status: current
+
+## Attempt 4 (2026-11-30)
+- what: the pre-merge gate also refuses a PR merge made through `gh api`: the REST `.../pulls/<n>/merge` call and a GraphQL `mergePullRequest`, until a review of the head is recorded. Builders and the merger already lose every `gh api graphql` call through #81 item 1. One ticket for skill-writer on integration branch `setup-review-r1-nits`.
+- why: setup-review round 1 (2026-11-30) found that the gate catches only the `gh pr` spelling. The guards' promise names `gh api` instead of `gh pr` as the obvious workaround a guard must catch, and branch protection allows an unreviewed PR merge.
+- predicted: setup-review round 2 finds no plain `gh api` spelling that merges a PR past the gate. Crafted spellings (a query built at run time) stay outside the promise.
+- accepted: yes, by the user, 2026-11-30 ("Catch both gh api forms").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
+- observed:
+- status: current

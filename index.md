@@ -18,8 +18,11 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 ### claude-setup SIM records
 
 - [0001 a bare skill name runs Claude Code's built-in](claude-setup/sim/0001-bare-skill-name-runs-the-builtin.md): skills, code-review, collisions.
-- [0002 the model works around user-only phase skills](claude-setup/sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro.
+- [0002 the model works around user-only phase skills](claude-setup/sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro, grill-with-docs.
 - [0003 the main session spawns too few subagents](claude-setup/sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism.
 - [0004 an agent's worktree starts on main](claude-setup/sim/0004-agent-worktree-starts-on-main.md): worktree.baseRef, builders.
-- [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, branch protection.
+- [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, the pre-merge gate, branch protection.
 - [0006 agent files copy facts, and the copies drift](claude-setup/sim/0006-agent-text-copies-drift.md): agent files, setup-check steps, suite timing, roster tests.
+- [0007 text guards refuse ordinary commands](claude-setup/sim/0007-text-guards-refuse-ordinary-commands.md): git_guard, demo_guard, false refusals, builder friction.
+- [0008 the whole suite is too slow for the ticket loop](claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding.
+- [0009 a guard misses agents or failure modes](claude-setup/sim/0009-guard-reach-has-gaps.md): demo_guard wiring, fail-closed hooks.

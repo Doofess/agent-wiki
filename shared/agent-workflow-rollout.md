@@ -27,7 +27,7 @@ No other project gets this setup (explicitly not bookandry).
 ## Rules for each project's session
 
 From the claude-setup grilling on 2026-11-29:
-- **Toolset:** each project's main agent gets its own, in its project `.claude/settings.json` and `.mcp.json`.
+- **Toolset:** each project's main agent gets its own, in its project `.claude/settings.json` and `.mcp.json`. *Superseded for MCP servers on 2026-11-29:* claude-setup ended with no `.mcp.json`. Each MCP server is written into the frontmatter of the one agent that needs it (`mcpServers:`), so it starts and stops with that agent and the lead never loads its tools; tests pin it (as of Doofess/claude-setup@3d1d8a5, PR #80). Follow that pattern in the next projects, and use `.mcp.json` only for a server the lead itself needs. Found stale by setup-review round 1 (2026-11-30).
 - **Matt's plugin:** `mattpocock-skills@claude-plugins-official`, installed at project scope, followed by his per-repo setup (GitHub Issues, the default triage labels, a single-context `GLOSSARY.md` and `docs/adr/`).
 - **Roster:** the agents live in the project's `.claude/agents/`, with no user-level agents. Each roster is sized from that project's merged-PR history, "bigger for bigger variety". Every agent's toolset (tools, skills, MCP servers, language servers, hooks, permission mode, memory, isolation, model, effort) is designed lever by lever and proven live, and the user grills the design before it is built.
 - **Built-in agents:** Explore, Plan and general-purpose stay.

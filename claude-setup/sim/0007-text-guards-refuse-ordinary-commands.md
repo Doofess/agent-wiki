@@ -1,0 +1,14 @@
+---
+id: 0007
+name: text guards refuse ordinary commands that only mention a guarded word
+opened: 2026-11-30
+---
+
+## Attempt 1 (2026-11-30)
+- what: #81 item 9, added to skill-writer's #81 ticket on integration branch `setup-review-r1-nits`. `git_guard.py builder` stops refusing `cd <sub> && git ...`, a heredoc whose body mentions `git checkout`, and `git clone` to an 8.3 short path (`HOMEOF~1`), with a hook-JSON test for each, keeping the push and gh-write refusals beside them. Same class as #81 item 2 (scout: `grep -c git README.md`) and item 5 (demo_guard: `-Encoding` read as `-EncodedCommand`).
+- why: in the PR #87 batch (2026-11-30), five of seven builders hit one of these refusals and worked around it (see [round 1](../2026-11-30-setup-review-round-1.md), "Friction the builders reported"). Distinct from [sim 0005](0005-text-guards-get-bypassed.md): that one is commands that slip past a guard; this one is honest commands a guard stops.
+- predicted: in the next builder batch after this merges, no builder reports a false refusal by git_guard or demo_guard for these shapes, and the guards' refusal tests all still pass. setup-review round 2 may still find other spellings of the class, as narrow nits.
+- accepted: yes, by the user, 2026-11-30 ("Add to #81 now").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Builder: skill-writer on #81.
+- observed: 2026-11-30, the lead's own session: the pre-merge gate (project hook) refused a wiki heredoc whose text described a PR merge. That is documented gate behaviour ("write such text with the file tool"), noted here as the same class, not part of this attempt.
+- status: current
