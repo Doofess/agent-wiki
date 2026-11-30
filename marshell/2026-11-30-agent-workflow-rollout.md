@@ -308,3 +308,11 @@ The lead's reading against marshell's decisions (not put to the user): marshell'
 
 - Integration branch `agent-rollout` (head 8ff36cd8 at the start). The roster doesn't exist yet, so `worker` implements every ticket, each in its own harness worktree (`isolation: worktree`), fast-forwarded onto `agent-rollout` first. Model per #250's roster: Opus at high for Setup, Adapters and Config tickets; Sonnet for Docs, Shell and Side pane. One cargo user at a time until #259's lock lands.
 - First wave: #251, #252, #253, #257 (the only cargo ticket).
+- **Progress, 2026-11-30:** draft PR #264 opened after the first merge, closing #250 and #251 to #263. Merged into `agent-rollout`: #251 (467091b0), #253 (678d8195), #254 (c52e95b0); pushed. #239's body fixed by the lead ("Slice 6aa rulings" named no block).
+- **The lead's rulings during the build** (open to the user):
+  - #251: a setting's reason sits beside the contract-test assertion that pins it, as JSON can't hold comments.
+  - #253: the live checker still writes its note in `docs/research/`; the lead pushes at ship.
+  - #254: the shell panel row names its real label, "Move <shell> to the list".
+  - #259: the lock is a wrapper (`cargo-lock.mjs`) plus a shell-guard refusal (S10) of bare cargo, because the engine-facts page says nothing about a PreToolUse rewrite. pnpm scripts that build Rust (`tauri dev`, `tauri build`, `build:hook`) go through the lock too; `cargo fmt` is exempt (it compiles nothing); `AGENTS.md`'s commands get the wrapper form in #262; early release on Linux and macOS is a Known limit.
+  - #252 (git guard) and #259 (cargo lock) are high-risk (a parser, concurrency) and get `marshell-reviewer` before the merger. Both edit the shell guard, so #252 merges first and #259 then takes in the integration tip.
+- **Open for the user at the end:** the git guard doesn't cover `gh` (claude-setup's makes it read-only for some roles); whether the cargo lock should rewrite commands transparently instead of refusing bare cargo once (agent friction, sim 0007's lesson).
