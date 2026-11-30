@@ -101,3 +101,15 @@ A message from the claude-setup lead session on 2026-11-30 points at Doofess/cla
   - a Plans line: name the agent for each step and mark the parallel steps.
 - **Marshell's own part:** a `### Ticket routing` subsection in the `## Agent skills` block, keyed to its own roster table. It goes in after Matt's per-repo setup lands.
 - **Weighed against the history above (the lead, not yet put to the user):** 90 of 150 PRs cross the frontend, the core and the protocol. Builder areas drawn by product area (side pane, shell, adapters, config/Doctor, core runtime) keep most vertical slices inside one area. Areas drawn by layer would split almost every slice into tickets per layer. The reworked roadmap would be written as per-area tickets with blocking edges.
+- **Update, 2026-11-30 (second message from the claude-setup lead):** #120 merged as Doofess/claude-setup PR #121, main at `64d5464`, with follow-up #122 open. What it changed:
+  - The global Plans rule gained "Name the agent for each step, and mark which steps run in parallel."
+  - chief-of-staff's Large work now points at `roster-routing.md`. It holds to-tickets to the project's routing rule: the rule in the `## Agent skills` block, or one builder area per ticket where there is none. It gives each implement-spec ticket to its area's builder, and splits review fixes per area.
+  - claude-setup's own `### Ticket routing` subsection is the model for marshell's:
+    - one area per ticket, with the area in the title, pointing at the roster table rather than copying it;
+    - a crossing slice becomes one ticket per area, joined by "Blocked by", and the end-to-end check is the last ticket's acceptance criterion;
+    - a code ticket's doc lines stay with its builder;
+    - unowned files follow the roster's own list;
+    - an HTML comment keeps the subsection alive when Matt's setup re-runs.
+  - Pitfalls #122 names, for marshell's version to avoid:
+    - route a live look through an acceptance criterion reported as "needs a live check";
+    - keep codebase exploration with the lead (Explore), and give scouts only Claude Code and platform facts.
