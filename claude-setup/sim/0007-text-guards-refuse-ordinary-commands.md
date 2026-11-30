@@ -40,5 +40,14 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: PR #96's review round 3 finds no git write that passes the scout profile with an honest command, and `grep -c git README.md` still passes. Any new finding is a reader missing from the allowlist (a false refusal), not a bypass.
 - accepted: the lead's call inside PR #96's review loop (2026-11-30), as the fix of a confirmed regression in an accepted change; reported to the user with the round-2 verdicts.
 - provenance: claude-setup, lead, claude-opus-5-5; PR #96 head 0b27de7, integration branch `setup-review-r1-nits`.
+- observed: 2026-11-30, PR #96 review rounds 3 and 4. Failed. Round 3 found a git word ending a command never counted (`... | xargs git`), and its fix, an end-of-text match, made round 4 find builders refused `git commit -m "... gh"` and scouts refused `git log --grep git`, both allowed on main. Round 4 also found `rg -n "Git Bash"` refused, because a runner word anywhere turned off the reader exception. Four review rounds each found new bypasses or new false refusals in the reading of git and gh words.
+- status: revised
+
+## Attempt 5 (2026-11-30)
+- what: git_guard's reading of git and gh words goes back to main's for every profile: a git or gh word anywhere counts as a call. Scouts search for such text as `g[i]t` / `g[h]`, as builders do. This removes #81 item 2's fix and every later reading change; the PR's other guard work stays (graphql refusals, fail-closed hooks, demo_guard everywhere, the gate on gh api, the demo_guard fixes). The scouts' scratch-repo exception ([sim 0010](0010-scouts-cannot-build-probe-fixtures.md)) stays, with `-c` options and `core.worktree`/`core.hooksPath` config writes refused there.
+- why: attempt 4's observed result. The strict reading is the one PR #80's five review rounds and setup-review round 1 already examined; its false refusals have a known, cheap workaround, and the user had already chosen it for builders (attempt 3).
+- predicted: PR #96's review round 5 finds no bypass or false refusal in the reading of git and gh words that main didn't already have. Scouts meet the false refusal for a literal git word in a search, and use `g[i]t`.
+- accepted: yes, by the user, 2026-11-30 ("Back to main's strict reading"; "Keep it, refuse core.worktree").
+- provenance: claude-setup, lead, claude-opus-5-5; PR #96 head 548d371.
 - observed:
 - status: current
