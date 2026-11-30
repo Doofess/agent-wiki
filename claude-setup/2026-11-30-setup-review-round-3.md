@@ -80,3 +80,17 @@ Wave 1, started 2026-11-30: #110, #111, #115, #116; then #112, #113, #114, #117 
   - check_edit's docstring.
 
   The lead found all seven hold, and four fix builders were sent out in parallel.
+- **Review round 1 fixes** (four fix builders, each landed by the merger on `setup-review-r3`):
+  - the five builders' step 1 reads `gh api 'repos/{owner}/{repo}/issues/<n>'`, quoted, which works in both shells. The roster test had also cut each agent file at `## Guards`, hiding the ticket loop; it no longer does;
+  - check_edit's docstring names the merger;
+  - prompted demos: `--no-chrome` on every demo, `dontAsk` with `--append-system-prompt` (a one-line answer, no tools) on prompted ones. Interactive support for `--append-system-prompt` is unproven until the live check;
+  - setup-review refuses a `~` project (the script can't see the home folder) and reads the spec issue's own `author_association`;
+  - git_guard: a help flag counts only in a verbless call, and only an unquoted xargs counts. Still refused, by an older rule (`git_guard.py:762`, before #112): prose such as `-m "Use xargs, not gh pr, for the batch"`, which reads `pr,` and `for` as group and verb. Changing that rule is a separate decision, not taken.
+
+## Paused for a PC restart (2026-11-30)
+
+The user restarted the PC mid-flow. To resume:
+1. **Integration branch:** `setup-review-r3` holds all four fixes, pushed by the merger before the restart; see `git log origin/setup-review-r3`. The suite was 961 OK at bec0123, before the git_guard fix landed.
+2. **Live check:** if no result for the fixed prompted demos was recorded above, rerun it. The two commands are `capture.ps1 -Out <png>` (it should render as before, in bypass) and `capture.ps1 -Out <png> -Prompt hello` (no Chrome dialog, the "don't ask" label, a one-line answer, no tools). Then confirm `claudeInChromeDefaultEnabled` is still absent from `~/.claude.json`.
+3. **Pre-merge review round 2** on PR #118's new head: the pre-merge-review skill, from step 1. Round 1's verdicts, for the record file: all 7 fixed, as listed above.
+4. Then record, merge, install from main, and run setup-review round 4: `/setup-review round 4 spec 75`, which re-checks `%TEMP%\setup-review\setup-review-claude-setup-round-3-20261130-173300.md`.
