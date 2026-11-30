@@ -47,3 +47,34 @@ The remaining nits (33 in all, two of them duplicates of #84 and of #81 item 5):
   - `git_guard.py builder` refused ordinary compound commands that mix in git (`cd <sub> && git ...`, a heredoc containing the text `git checkout`, `git clone` to an 8.3 short path). Five of seven builders hit this.
   - The Bash tool moved whole-suite runs to the background after about 180 s, despite the 600000 ms timeout.
   - `python -m unittest tests.test_clean_slate` fails to import from the repo root.
+  - *Corrected on 2026-11-30:* the chained-git refusals came from Claude Code's own worktree-isolation shell check, not git_guard ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), [engine facts](../shared/claude-code-engine-facts.md)).
+
+## The nits batch: triaged, built, reviewed, merged (2026-11-30)
+
+- **Triage.** The lead and the user went through the 33 nits and #81 (round-5 findings from #80). The user's decisions:
+  - demo_guard on every roster agent;
+  - roster guards fail closed, while the gate stays fail-open;
+  - the gate also catches `gh api` merges;
+  - the native installer for new PCs;
+  - a faster suite with no reruns on an unchanged tree;
+  - mod-dev drops its live-check preload;
+  - advisor-switch narrowed to large work;
+  - a grill-with-docs cue first;
+  - a scope marker (not `omitClaudeMd`) for the lead-only text;
+  - **Opus 5.5 at a 1M auto-compact window** ("300k was the old setup");
+  - scouts may build scratch repos;
+  - a scratch subfolder per agent;
+  - the browser's output in temp;
+  - builders stay strict on git and gh words.
+  - Filed as #89 (split from #81) and #90 to #95, plus #97 (README: the lead's toolset and the roster's), which the user asked for after reading the README.
+  - **The user's rule for the repo:** claude-setup never names the user's own projects. It describes the global and user setup, and the per-project method in general terms. A hashed deny-list test enforces it. The repo is public, and older commits keep the names; the user chose to leave history as it is.
+- **Built.** 11 builder spawns, at most four agents at once, landed one at a time on `setup-review-r1-nits` by the merger, mostly as fast-forwards with no suite rerun.
+  - The Python suite went from about 250-400 s in one process to about 45 s with `tests/run.py` (835 tests).
+  - The live-checker now holds 6 browser tools, live-checked.
+- **Reviewed.** Five `/code-review high` rounds on PR #96:
+  - Round 1: 5 findings (1 important). Round 2: 5 (2). Round 3: 9 (1). Round 4: 9 (3). Round 5: 6 (0).
+  - Rounds 1 to 4 each found new bypasses or false refusals in git_guard's reading of git and gh words, starting from #81 item 2's scout fix. After round 4 the user chose to restore main's strict reading for every profile ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 5).
+  - After round 3 the user chose to fix only the holes and defer the nits; 18 deferred items are in #98.
+  - The summary with every verdict is the gate's comment on PR #96.
+- **Merged** as Doofess/claude-setup@460929f; #81 and #88 to #97 closed.
+- **The user cut claude-setup's review rounds from five to three** ([rollout](../shared/agent-workflow-rollout.md)). Setup-review round 2 comes next, then marshell.
