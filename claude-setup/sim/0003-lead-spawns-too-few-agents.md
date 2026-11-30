@@ -12,3 +12,12 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@6173f7e (T1, #76).
 - observed: due at review rounds 1 to 5 after the restart.
 - status: current
+
+## Attempt 2 (2026-11-30)
+- what: a third line in the global Plans rule (`global/CLAUDE.md`, `## Plans`): name the agent for each step, and mark which steps run in parallel. Part of Doofess/claude-setup#120 for skill-writer, on integration branch `plans-roster-routing`, together with [sim 0015](0015-plan-chain-does-not-route-to-the-roster.md)'s routing rule.
+- why: on 2026-11-30 the lead reviewed whether plans fit the roster. Matt's two plan lines (concise, open questions at the end) say nothing about who does each step or what runs side by side. So a plan can be approved with no parallel steps, and the user sees too few agents only after dispatch.
+- predicted: every plan the lead shows names an agent for each step and marks its parallel lanes. Where it shows them, three to four agents run at once.
+- accepted: yes, by the user, 2026-11-30 ("Add it").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120.
+- observed: due at the first plan shown after #120 is installed.
+- status: current

@@ -25,7 +25,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 
 - [0001 a bare skill name runs Claude Code's built-in](claude-setup/sim/0001-bare-skill-name-runs-the-builtin.md): skills, code-review, collisions.
 - [0002 the model works around user-only phase skills](claude-setup/sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro, grill-with-docs.
-- [0003 the main session spawns too few subagents](claude-setup/sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism.
+- [0003 the main session spawns too few subagents](claude-setup/sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism, the Plans rule.
 - [0004 an agent's worktree starts on main](claude-setup/sim/0004-agent-worktree-starts-on-main.md): worktree.baseRef, builders.
 - [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, the pre-merge gate, branch protection.
 - [0006 agent files copy facts, and the copies drift](claude-setup/sim/0006-agent-text-copies-drift.md): agent files, setup-check steps, suite timing, roster tests.
@@ -37,3 +37,4 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0012 gh prints less in an agent's shell](claude-setup/sim/0012-gh-prints-less-in-an-agent-shell.md): gh issue view, builders' ticket loop, the setup-review spec read.
 - [0013 outside text reads as the owner's](claude-setup/sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
 - [0014 a saved workflow guesses at args it cannot read](claude-setup/sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
+- [0015 the plan chain does not route work to the roster](claude-setup/sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
