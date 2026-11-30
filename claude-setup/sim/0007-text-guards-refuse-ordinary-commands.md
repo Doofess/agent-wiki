@@ -51,3 +51,21 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: claude-setup, lead, claude-opus-5-5; PR #96 head 548d371.
 - observed: 2026-11-30, held. PR #96 review round 5's four items lay outside the reading of git and gh words (#98 items 15 to 18), and setup-review round 2 found none in it either. The scouts' literal-word false refusals (#98 items 5 and 14) are the expected cost; #100 decides between dropping gh words at a data position and documenting `g[h]`.
 - status: current
+
+## Attempt 6 (2026-11-30)
+- what: #112 item 3 (from #109, first raised in #100 item 4): git_guard refuses a verbless gh group only where the gh word starts an unquoted statement or xargs runs it (`gh_runners` in `.claude/hooks/git_guard.py`); the same words in text (`git commit -m "Read it with gh issue"`) pass. A contextual reading, against attempt 5's lesson, for verbless gh calls only. Not logged here when it was ticketed; the lead adds it after the fact, as the change that attempt 7 replaces.
+- why: the scouts' and builders' false refusals of a verbless gh phrase in prose (attempt 5's expected cost, #98 items 5 and 14).
+- predicted: not written down at the time.
+- accepted: yes, by the user, 2026-11-30 (round 3's "yes on all three", which folded #109 into the batch).
+- provenance: claude-setup, skill-writer, PR #118 (integration branch `setup-review-r3`).
+- observed: 2026-11-30, PR #118's pre-merge review round 2 (head 3c4c370): failed, the same way attempt 4 did. Three ways past it: xargs inside a quoted `bash -c` script, a quoted separator in xargs's own arguments (`xargs -d ';' gh pr`), and GNU `parallel` as the runner. A scout's `Select-String -Pattern 'GH pr'` passing was also found, against CLAUDE.md's scout row.
+- status: revised
+
+## Attempt 7 (2026-11-30)
+- what: a gh call with no verb is refused when the command holds a runner word anywhere, quoted or not, in any case (`xargs`, `parallel`, find's `-exec`/`-execdir`); otherwise it passes, since without a runner it only prints help. No quote, separator or statement-start parsing for this rule. CLAUDE.md's scout row and its copies say so. Skill-writer, on PR #118.
+- why: attempt 6's observed result. A runner word anywhere is a reading with nothing to misparse, like attempt 5's.
+- predicted: PR #118's review round 3 finds no runner spelling past the verbless-gh rule. The known cost: prose that names both a runner and a verbless gh phrase is refused (`git commit -m "Batch it with xargs, not gh pr"`).
+- accepted: yes, by the user, 2026-11-30 ("Refuse when a runner is named"; "Docs follow your git_guard choice").
+- provenance: claude-setup, lead, claude-opus-5-5; PR #118 head 3c4c370.
+- observed:
+- status: current

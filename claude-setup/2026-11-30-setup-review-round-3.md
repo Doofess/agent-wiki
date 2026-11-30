@@ -100,3 +100,14 @@ The user restarted the PC mid-flow. To resume:
 2. **Live check:** done and passed (above); rerun only if the demo files change again. The two commands are `capture.ps1 -Out <png>` (it should render as before, in bypass) and `capture.ps1 -Out <png> -Prompt hello` (no Chrome dialog, the "don't ask" label, a one-line answer, no tools). Then confirm `claudeInChromeDefaultEnabled` is still absent from `~/.claude.json`.
 3. **Pre-merge review round 2** on PR #118's new head: the pre-merge-review skill, from step 1. Round 1's verdicts, for the record file: all 7 fixed, as listed above.
 4. Then record, merge, install from main, and run setup-review round 4: `/setup-review round 4 spec 75`, which re-checks `%TEMP%\setup-review\setup-review-claude-setup-round-3-20261130-173300.md`.
+
+## Resumed after the restart (2026-11-30)
+
+- **No round 4.** The user decided to skip the confirming setup-review round 4 the lead had planned ("Skip it, go to Marshell"): after PR #118 merges and installs, claude-setup's rollout step ends, and the next session opens in the marshell folder. The reason given: the user's three-round cap is reached, and marshell's own setup-review covers the global layer again. claude-setup's own roster and guards are not re-checked. #116 stays unconfirmed.
+- **Pre-merge review round 2** (`/code-review high`, head 3c4c370): 9 findings (3 important). The lead found all nine hold.
+  - git_guard: a verbless `gh pr` passes when xargs runs inside a quoted `bash -c` script, after a quoted separator (`xargs -d ';'`), or as GNU `parallel`. All three come from #112 item 3's contextual reading ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 6).
+  - capture.ps1: an explicit `-Mode` beat the prompted demo's dontAsk default.
+  - Nits: a scout's quoted verbless gh phrase now passes, against CLAUDE.md's scout row; a double space in a refusal message; setup-review accepts any spec string; the gate misreads PowerShell's doubled quotes in a GraphQL query (a false refusal); CLAUDE.md's skill-name check lacked dontAsk.
+- **Decisions (the user, 2026-11-30):** git_guard refuses a gh call with no verb when the command names a runner anywhere, quoted or not, and passes it otherwise ([sim 0007](sim/0007-text-guards-refuse-ordinary-commands.md), attempt 7). The docs follow that rule for every profile, scouts included.
+- **Fixes:** four skill-writer builders in parallel (capture.ps1; setup-review's spec check; the gate's quotes with CLAUDE.md:13; git_guard with its docs), landed by the merger on `setup-review-r3`.
+- **Omnichannel-platform's desktop clone,** seen 2026-11-30: 930 commits behind origin/main, with uncommitted edits to `AGENTS.md` and `CLAUDE.md`. Sort it out before that project's session.
