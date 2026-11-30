@@ -39,3 +39,4 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0013 outside text reads as the owner's](claude-setup/sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
 - [0014 a saved workflow guesses at args it cannot read](claude-setup/sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
 - [0015 the plan chain does not route work to the roster](claude-setup/sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
+- [0016 review fix rounds on prose rules do not converge](claude-setup/sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds.
