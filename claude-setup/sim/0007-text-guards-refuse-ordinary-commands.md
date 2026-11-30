@@ -33,3 +33,12 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: claude-setup, lead, claude-opus-5-5; integration branch `setup-review-r1-nits`.
 - observed:
 - status: removed
+
+## Attempt 4 (2026-11-30)
+- what: the scout profile's fix for #81 item 2 (`grep -c git README.md` refused) is turned around. #81 had made git count only where a command starts. Now every `git` word counts as a call again, except as plain data to a known reader (grep, rg, findstr, Select-String, echo, cat, Get-Content and the like). Unknown heads fail closed. Built by skill-writer as PR #96's review round-2 fix.
+- why: the "only where a command starts" reading opened bypasses that the old reading refused. PR #96 review round 1 found git after `do`, `then`, `!` and `eval`. Round 2, after those were added, found `$x = git stash`, `find -exec git`, `VAR=x nohup git` and `parallel git`. That is the same whack-a-mole as [sim 0005](0005-text-guards-get-bypassed.md) attempt 1, and the same cure: an allowlist (of readers), not a parser of command heads.
+- predicted: PR #96's review round 3 finds no git write that passes the scout profile with an honest command, and `grep -c git README.md` still passes. Any new finding is a reader missing from the allowlist (a false refusal), not a bypass.
+- accepted: the lead's call inside PR #96's review loop (2026-11-30), as the fix of a confirmed regression in an accepted change; reported to the user with the round-2 verdicts.
+- provenance: claude-setup, lead, claude-opus-5-5; PR #96 head 0b27de7, integration branch `setup-review-r1-nits`.
+- observed:
+- status: current
