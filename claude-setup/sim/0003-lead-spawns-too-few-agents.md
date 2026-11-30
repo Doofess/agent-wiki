@@ -11,6 +11,7 @@ opened: 2026-11-29
 - accepted: yes, by the user, 2026-11-29 ("at least 3-4 subagents while i work").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@6173f7e (T1, #76).
 - observed: due at review rounds 1 to 5 after the restart.
+- observed (2026-11-30, the plans-and-roster session, PRs #121 to #128): mostly one or two agents ran at once. Each PR was a chain (builder, merger, review, fix builder, merger, review), and the flow allows one integration branch and one merger at a time in the lead's checkout. Parallel runs came only from side work beside the chain (wiki, cross-session messages, an engine-scout during the retro). The flow's chain shape, not the rule, bounded it.
 - status: current
 
 ## Attempt 2 (2026-11-30)
