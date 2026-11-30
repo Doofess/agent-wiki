@@ -128,3 +128,10 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **Worktree kept:** a finished `isolation: worktree` agent resumed through SendMessage runs again in the same worktree (same `pwd`, probed twice), while that folder exists. A vague resume message may run no tool, so tell it what to run.
 - **Worktree removed:** the resume is refused ("its worktree no longer exists, and the fallback directory is not covered by the session's isolation fences"). The agent never runs in the main checkout.
 - **Read from the binary, not probed:** a worktree the engine cleaned up itself (an agent that changed nothing) resumes with no worktree. A lead that itself sits in a worktree falls back to its fences with a log line.
+
+## dontAsk and Agent (2.1.332, 2026-11-30; observed by engine-scout probe, flag read from the binary by skill-writer)
+
+- **dontAsk does not refuse Agent:** in a `claude -p --permission-mode dontAsk --allowedTools ...` session, an unlisted Agent call ran. Read, Grep, Glob and Edit were refused.
+- **`--disallowedTools` is a deny rule honoured in any permission mode** (read from the binary, not probed). It takes every word up to the next option, so place it before another option or it swallows the prompt.
+- **Prompted live-check demos** (capture.ps1 `-Prompt`) run in dontAsk with a system prompt that allows no tool calls, so they cannot show a state that needs a tool, such as a background task.
+

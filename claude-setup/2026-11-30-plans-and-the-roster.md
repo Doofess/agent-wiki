@@ -60,3 +60,17 @@ The user ran `/mattpocock-skills:retro` on this session. The lead offered four e
 A fifth, the user's own: give each project's lead session a stable name, because the marshell lead's address changed at a restart.
 
 On 2026-11-30, #129 (candidate 1) was built and merged as Doofess/claude-setup@0422ce8 (PR #130, four review rounds), with every fix round going to the resumed builder. In round 3 the user revised #124 decision 3: a failed pre-merge live check also goes back to the resumed builder. The remaining findings are #131, and #127 item 1 gained a repeat. Lead lesson: piping a suite into `tail` hid its failing exit code, and the lead committed and pushed a red head (08cb1b0). It was caught before the review and fixed in 63d6e6e. Check the suite's exit code before committing.
+
+## Review leftovers (2026-11-30 to 12-01)
+
+On 2026-11-30 the user asked to work on the open follow-ups. #119 was split under the routing rule: item 1 became #132 for installer-dev, items 2 to 7 went to skill-writer, and item 8 to the live checker.
+- **The user's triage rulings** (owner comments on #119 and #127):
+  - git_guard refuses `gh api` with a runner word;
+  - setup-review asks to quote an ambiguous path and accepts github.com issue URLs only;
+  - any visible bar or mod change gets a live check;
+  - GLOSSARY's "Demo window" and "Verifier" are aligned to the widened "Live check".
+- **#119 item 8:** one live-check try could not reach the idle background pill. A prompted demo runs in dontAsk with a system prompt that allows no tool calls. Closed with that reason, so #116's labels stay unconfirmed on 2.1.332.
+- **The build:** four builders (#131, #132, #119, #127) ran in parallel on integration branch `review-leftovers` and merged as Doofess/claude-setup@3a7845e (PR #133, three review rounds; the user chose to merge after round 3, and its 3 valid nits are #134). Every review-fix round resumed the ticket's own builder: five resumes across three builders, each in its own worktree.
+- **dontAsk and Agent:** the review found dontAsk does not block Agent. Read from the 2.1.332 binary, `--disallowedTools` is honoured in any mode and takes every word up to the next option. Every documented `claude -p` session (engine-scout probes, the prompted demo, the skill-name check) now passes `--disallowedTools Agent` before another option.
+- **Installed:** the install on 2026-12-01 passed every check.
+
