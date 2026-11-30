@@ -32,7 +32,7 @@ On 2026-11-30 the user asked whether the way plans are written fits the roster. 
   3. A failed check goes to a fresh builder of that area on the same ticket.
   4. All five builders mark such a criterion "needs a live check" and name their worktree.
 
-  It is being built on integration branch `live-check-flow`.
+  Built as PR #125 and merged as Doofess/claude-setup@990f5cc after four `/code-review high` rounds. The rounds added the failed-check mechanics (the fresh builder's brief names the failed branch; after the merge, a new integration branch from main) and the closing rule's one home in `docs/agents/issue-tracker.md`. On the user's decision (2026-11-30), "Live check" in GLOSSARY.md now means proof on the real thing: a Claude Code or Windows Terminal window, or this PC after an install. The user chose to merge after round 4, and its valid nits are #127 (needs-triage).
 
 ## Lesson (2026-11-30)
 
@@ -41,6 +41,8 @@ In review fix rounds on prose rules, every clause the lead added to answer a fin
 - #123 round 2: "live check before the merger".
 
 What converged was removing text or pointing at material that already exists (the roster table, `NO_BUILDER`). A process question hiding under the wording (the live-check flow) went to the user instead. The #124 brief told the builder to say each decision once, at the place an agent acts on it.
+
+The user accepted this lesson as [sim 0016](sim/0016-prose-review-rounds-do-not-converge.md) on 2026-11-30. Its environment fix is #126, a line in `pre-merge-review`'s fix step.
 
 ## Marshell
 
