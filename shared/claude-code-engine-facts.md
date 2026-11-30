@@ -122,3 +122,9 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **`/code-review <PR url>` reads only the diff** (`gh pr diff`, or the pulls API with the diff Accept header). Its recipe never reads the PR body, conversation comments or earlier reviews.
 - **Its args** are an effort level, `--fix`, `--comment`, `--post`, `--no-post` and `--max-findings`. Every other word joins the target string, so args cannot carry context, and extra words after a PR URL break its match.
 - **Consequence:** a re-review cannot see earlier rounds' verdicts. Repeated findings can only be filtered on the lead's side.
+
+## Resuming an isolated agent (2.1.332, probed 2026-11-30 by engine-scout, source: [notes](notes/claude-code/2026-11-30-resumed-agent-keeps-worktree.md))
+
+- **Worktree kept:** a finished `isolation: worktree` agent resumed through SendMessage runs again in the same worktree (same `pwd`, probed twice), while that folder exists. A vague resume message may run no tool, so tell it what to run.
+- **Worktree removed:** the resume is refused ("its worktree no longer exists, and the fallback directory is not covered by the session's isolation fences"). The agent never runs in the main checkout.
+- **Read from the binary, not probed:** a worktree the engine cleaned up itself (an agent that changed nothing) resumes with no worktree. A lead that itself sits in a worktree falls back to its fences with a log line.
