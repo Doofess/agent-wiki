@@ -11,7 +11,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 ## claude-setup
 
 - [2026-11-29 agent workflow overhaul](claude-setup/2026-11-29-agent-workflow-overhaul.md): the clean slate, then the grilling decisions behind spec #75 and its four tickets.
-- [2026-11-30 setup-review round 1](claude-setup/2026-11-30-setup-review-round-1.md): 41 confirmed findings, the 5 important problems as #82 to #86, the plugin-install decision.
+- [2026-11-30 setup-review round 1](claude-setup/2026-11-30-setup-review-round-1.md): 41 confirmed findings, the 5 important problems as #82 to #86, the plugin-install decision, merged as PR #87 and installed.
 - [Demo window captures](claude-setup/demo-window-captures.md): how a real Claude Code window gets screenshotted, from hand captures (2026-10) to the live-check skill and stop-demo.ps1.
 - [session-cards mod](claude-setup/session-cards-mod.md): how the mod is loaded and live-checked, and the changes the engine's surfaces forced (2026-10).
 

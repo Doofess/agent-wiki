@@ -28,3 +28,22 @@ Two problems were each found by two factors.
 ## Not yet triaged
 
 The remaining nits (33 in all, two of them duplicates of #84 and of #81 item 5): lead-only text loading into subagents, agent bodies that repeat their preloaded skills, `advisor-switch` naming the deleted `worker` agent, the live-checker's 24 unused Playwright tool schemas, Bash-only commands in agents that hold both shells, manual and wiki drift (protected-main flow, no `.mcp.json`), and more.
+
+## Built, reviewed, merged and installed (2026-11-30)
+
+- **Built.** Five builders ran in parallel, one per ticket, and the merger landed them one at a time on `setup-review-r1`. Each builder's tests failed first. Two extra fixes rode along:
+  - #86 also sets `$OutputEncoding`, because 5.1 sent non-ASCII as `?`. The lead added it to the ticket.
+  - #82's probes (2.1.332, scratch configs) showed that a fresh config has no marketplace, so the install needs `marketplace add` first. One install covers the clone and its worktrees, and the install rewrites the tracked `.claude/settings.json`, so the installer puts its bytes back.
+- **Reviewed.** PR #87 went through three `/code-review high` rounds: 7, 7 and 6 findings, of which 2, 3 and 0 were important. Rounds 1 and 2 were fixed.
+  - Round 2's fixes include checking `projectPath`, because `claude plugin list` lists other clones' installs too, and `pskill`, `pskill64` and `gkill` as demo_guard stop words.
+  - The suite-timeout finding was left unchanged in rounds 2 and 3: today's overlapping runs took about half of 600000 ms.
+  - So was round 3's `TerminateProcess`-through-P/Invoke finding, as a crafted bypass outside the guards' promise.
+  - After round 3 the user chose to merge and defer its four nits (failure-path messages and one doc line) to #88.
+- **Merged** as Doofess/claude-setup@2011798; #82 to #86 closed.
+- **Installed.** `install.ps1` from main passed every row, the new `Matt Pocock plugin` row included, and left the checkout clean.
+  - The machine-checker found every setup-check step ok, the shell matrix matching in all 4 shells, and the plugin entry's `projectPath` under the clone.
+  - The #86 live check passed: `powershell -ExecutionPolicy Bypass -File install.ps1 -Check` from Git Bash at code page 65001 ended `DONE: all checks passed`.
+- **Friction the builders reported.**
+  - `git_guard.py builder` refused ordinary compound commands that mix in git (`cd <sub> && git ...`, a heredoc containing the text `git checkout`, `git clone` to an 8.3 short path). Five of seven builders hit this.
+  - The Bash tool moved whole-suite runs to the background after about 180 s, despite the 600000 ms timeout.
+  - `python -m unittest tests.test_clean_slate` fails to import from the repo root.

@@ -30,6 +30,6 @@ opened: 2026-11-29
 - why: attempt 2's observed result at setup-review round 1. `% CloseMainWindow` is a plausible next try after a Stop-Process refusal, and it closes the Windows Terminal window that hosts the user's own session.
 - predicted: setup-review round 2 finds no member-name or other in-scope way to stop a process past demo_guard. Any demo_guard finding is a false refusal (usability), not a bypass.
 - accepted: yes, by the user, 2026-11-30 ("file the 5 problems as issues through gh and send them to builders in parallel").
-- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builder: skill-writer on #85, integration branch `setup-review-r1`.
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builder: skill-writer on #85, integration branch `setup-review-r1`. Merged in Doofess/claude-setup@2011798 (PR #87). The PR's round-2 review added `pskill`, `pskill64` and `gkill` to the word list. Round 3 raised `TerminateProcess` through Add-Type P/Invoke, which was judged a crafted bypass outside the promise and left as is.
 - observed:
 - status: current

@@ -17,7 +17,7 @@ The user set it on 2026-11-29. Context is cleared between projects, and each pro
     7. speed and cost;
     8. drift, docs and rollout.
    Each reviewer is piped into its own adversarial verifier, about 16 agents per run. It runs after #80 merges, `install.ps1` runs from main, and the user restarts in `C:\dev\claude-setup`. Each run: the lead triages the confirmed findings, the roster fixes them, the next run reviews the fixes. It stops when a run comes back clean, at the latest after five. The workflow is installed globally, so marshell, omnichannel-platform and Inwire each end their setup with the same review. The context is cleared before marshell.
-   Round 1 ran on 2026-11-30: 41 of 60 findings confirmed, 8 important, fixed as #82 to #86 ([round 1](../claude-setup/2026-11-30-setup-review-round-1.md)).
+   Round 1 ran on 2026-11-30: 41 of 60 findings confirmed, 8 important, fixed as #82 to #86 and merged as Doofess/claude-setup@2011798 (PR #87), with four review nits deferred to #88 ([round 1](../claude-setup/2026-11-30-setup-review-round-1.md)).
 2. **marshell.**
 3. **omnichannel-platform.** Normally worked on from the laptop; the desktop has a clone at `C:\dev\omnichannel-platform`. Push laptop work before its session. After this step, everything must be on GitHub main, so the laptop can clone claude-setup, run the installer, and continue omnichannel-platform there.
 4. **Inwire.**

@@ -14,6 +14,6 @@ opened: 2026-11-30
   - The same round's nits found more copies of this kind: agent bodies repeating their preloaded skill, global rules repeating chief-of-staff, and installer-dev's settings-merge line missing `skillOverrides`.
 - predicted: setup-review round 2 finds no stale setup-check step mapping or suite timing, and a later change to either fails `test_roster.py` before review. Copies that no test pins keep drifting, so round 2 still reports some duplication nits.
 - accepted: yes, by the user, 2026-11-30 ("file the 5 problems as issues through gh and send them to builders in parallel").
-- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builders: skill-writer on #83 and #84, integration branch `setup-review-r1`.
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@3d1d8a5. Builders: skill-writer on #83 and #84, integration branch `setup-review-r1`. Merged in Doofess/claude-setup@2011798 (PR #87).
 - observed:
 - status: current
