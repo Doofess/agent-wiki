@@ -10,7 +10,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 
 ## marshell
 
-- [2026-11-30 agent workflow rollout](marshell/2026-11-30-agent-workflow-rollout.md): step 2 of the rollout. Covers the starting state at f3d163f2 and the user's ruling that marshell keeps its setup committed while claude-setup stays generic.
+- [2026-11-30 agent workflow rollout](marshell/2026-11-30-agent-workflow-rollout.md): step 2 of the rollout. The starting state at f3d163f2, the user's ruling that marshell keeps its setup committed, Matt's per-repo setup (0ed4eb0c) and the grilling's decisions: road map as GitHub issues, product-area builders, superpowers removed, a live-checker agent, the switch before phase 8.
 
 ## claude-setup
 

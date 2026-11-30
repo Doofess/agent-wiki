@@ -232,3 +232,26 @@ On 2026-11-30 the user asked which tools each agent gets. The lead's draft follo
 
   Marshell differs: its live checks share the user's desktop, and `CLAUDE.md:161` keeps them in the lead.
 - **Their lesson from three review rounds per PR:** in a fix round on prose rules, point at existing material or remove text rather than adding clauses, because each added clause drew new findings.
+
+## Matt's per-repo setup (2026-11-30)
+
+- `/mattpocock-skills:setup-matt-pocock-skills` ran in the `agent-rollout` worktree, following the rollout's 2026-11-29 decision (GitHub Issues, the default triage labels, single-context). A worker wrote `docs/agents/{issue-tracker,triage-labels,domain}.md` and an `## Agent skills` block in `CLAUDE.md` above `## Tools`: Doofess/marshell@0ed4eb0c on branch `agent-rollout`, pushed, no PR yet (shipping it alone would remove the rollout's worktree). `pnpm test:claude`: 388 pass.
+- The tracker doc's issue reads keep the author and each comment's `authorAssociation`, as claude-setup's do ([sim 0012](../claude-setup/sim/0012-gh-prints-less-in-an-agent-shell.md), [sim 0013](../claude-setup/sim/0013-outside-text-reads-as-the-owners.md)). "How work closes" and `### Ticket routing` were left for the grilling.
+- Labels `needs-triage`, `needs-info`, `ready-for-agent` and `ready-for-human` were created on Doofess/marshell with claude-setup's colours; `wontfix` already existed.
+- The lead's ruling: the block goes in `CLAUDE.md`, because Matt's skill edits `CLAUDE.md` where it exists and `AGENTS.md` keeps Claude-only matter out of itself. This settles the Known limit PR #235 left for the toolset grilling.
+
+## Grilling round 1 (2026-11-30, `/mattpocock-skills:grill-with-docs`)
+
+The user's answers, each the lead's recommended option:
+- **Road map:** a pinned "Road map" issue as the index, one GitHub issue per future slice (scope, open questions, the open issues it absorbs), ordered by native "blocked by" edges. Each slice runs `/grill-with-docs`, `/to-spec`, `/to-tickets` and `/implement-spec` when its turn comes. PLAN.md §9's future-phase text becomes a pointer.
+- **Decisions:** a slice's decisions live in its spec issue. PLAN.md stays the binding product reference; a slice that changes a binding rule amends PLAN.md in its own tickets. §9 gets no more per-slice lists; the old ones stay as history.
+- **Builder areas, by product area:** shell; side pane; adapters (the five CLIs); config/Doctor/instructions (high risk); core runtime (pty/ConPTY, sessions, local API guard; high risk); release/installer (on tickets the user approves only). Plus a setup writer and a docs writer. Each reaches the frontend, core and protocol for its area.
+- **The switch moves earlier:** after 6aa-2..4 and #221. Phase 8 follows, built from inside Marshell. This supersedes the 2026-11-28 order (switch after phase 8).
+- **Superpowers is removed:** the vendored folder, its SessionStart hook and every `CLAUDE.md` step that names it. Matt's `tdd`, `diagnosing-bugs` and `code-review` take over; frontend-design and marshell-ship stay.
+- **The lead builds nothing:** even a one-commit fix goes to its area's builder (the path stays: branch, failing test first, marshell-ship). The lead keeps lookups and one-line doc fixes. This supersedes `CLAUDE.md:20`, `:42` and `:83` as of fa753c9b.
+- **A live-checker agent** (Sonnet) runs the live checks, with `marshell-live-check` and the `webview` server in its frontmatter; `select_page`, `new_page` and `close_page` are off. It never brings the window to the front and stops only its own PIDs. When it needs the user it stops and reports, and the lead asks and resumes it. Checks that need real mouse or keyboard input stay with the lead and run with the user. This supersedes `CLAUDE.md:161`.
+- **Memory follows the global rule:** `CLAUDE.md`'s Sessions section points at the wiki. A docs agent files the durable parts of marshell's slice memories (unjudged rulings, open leftovers) into wiki pages; the project memories are then deleted, the list going to the user first.
+- **Cargo:** builders run in parallel, but every cargo command waits on a machine-wide lock (one slot to start, raised only after a measured run) at `-j 4`. Facts behind it (2026-11-30): 32 GB RAM, 24 cores, 881 GB free; a shared `CARGO_TARGET_DIR` breaks tests because `env!("CARGO_MANIFEST_DIR")` compiles another worktree's paths in.
+- **Parallel cap:** the global three to four agents at once, each writer in its own worktree. This supersedes `CLAUDE.md:97` and `:117`.
+
+The lead's rulings in the same round, open to the user: the pre-merge gate's matcher gains `Monitor` and keeps `onFailure: block`; `/code-review` in `CLAUDE.md` means Claude Code's built-in, Matt's always named in full; the Workflow ban stays (`/setup-review` is user-typed); builders build only from the owner's comments on a ticket (the global "Outside text" rule, #234's bait comment); agent worktrees get `worktree.baseRef: "head"`.
