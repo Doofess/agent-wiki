@@ -73,3 +73,19 @@ Moved here on 2026-11-30 from the lead's auto-memory. What the project did with 
   - Picker (`local-jsx`) commands that close with the default display (`/model`, `/effort`, `/mcp`, `/plugin`, `/theme`, `/login`, `/advisor`) store their output as a plain user message with no `commandRun`. The engine draws its own `⎿` row and raises neither `CommandOutput` nor `UserMessage`. In the binary: `case"local-jsx"` → `w?.display==="system"`.
   - `/clear` raises none (empty output), and skills none (no output row). `/context`, `/color`, `/usage`, `/memory`, `/skills` and `/reload-plugins` raise it.
 - **dev-mods hot load (October 2026):** a mod copied into `~/.claude/dev-mods/<session id>/<mod>/` makes the engine ask the user once; it loads at turn end and reloads on each save. The transcript JSONL carries `<mod>: This mod reloaded…` or `…didn't load` lines. A copy left behind makes a restart load the mod twice.
+
+## Background-task labels (2.1.332, read from the binary on 2026-11-30 by mod-dev for Doofess/claude-setup#116)
+
+The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds for shells. Each label is `1 <thing>` or `N <things>`.
+- Shells, joined with `, ` to monitors: `1 shell, 2 monitors`.
+- Agents: `background agent`. 2.1.310's `local agents` is no longer produced.
+- Workflows: `background dynamic workflow`.
+- Teams: `team`.
+- MCP: `MCP task`.
+- Monitors: `Artifact comment monitor`, otherwise `monitor`.
+- Scheduled: `N scheduled task(s)`.
+- Cloud, behind `◇`: `cloud session`, `cloud dynamic workflow`.
+- Ultraplan: `◆ ultraplan ready`, `◇ ultraplan needs your input`, `◇ ultraplan`.
+- No count: `dreaming`, `auto-mode scan`, `saving memories`. Not proven: whether these three reach the footer pill (the filter function is opaque in the minified code).
+- Anything else: `N background task(s)`.
+- The changelog says the `/tasks` header and the footer's count became one number across shells, monitors, MCP calls, agents, workflows and scheduled tasks.
