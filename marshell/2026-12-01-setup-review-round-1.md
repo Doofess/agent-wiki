@@ -77,3 +77,12 @@ None.
 - The user confirmed the test seams (recommended option), all existing ones from #250: (A) the contract test in `test:claude`; (B) hook payload tests; (C) the SessionStart suite; (D) the lead's live proof that a fresh bypass-mode lead lists no project MCP tools while the live checker and a builder keep theirs.
 - `/mattpocock-skills:to-spec` published Doofess/marshell#266, "Spec: setup-review round 1 fixes: guard reach, a fail-closed gate, no MCP servers in the lead, new-PC state and drifted lists", labelled `ready-for-agent`, no parent slice issue (like #250). 48 user stories. The lead's routing notes in it: most tickets are the setup writer's; README, `SCOPE.md` and Antigravity's rule file are unlisted in the roster table, so the lead routes them in to-tickets; guard and router tickets are high risk.
 - Next: the user types `/mattpocock-skills:to-tickets 266`; the lead holds its breakdown to one area per ticket. The scout's branch `research-mcp-disable` reaches the integration branch through the merger.
+- **Tickets** (`/mattpocock-skills:to-tickets 266`, 2026-12-01; the user approved the breakdown with the recommended options: ticket 4 stays one ticket, #270 and #271 run side by side with the merger keeping both appended contract-test blocks, #270 and #272 stay separate): 7 sub-issues of #266, labelled `ready-for-agent`, native edges checked with `gh`.
+  - #267 Setup: no MCP servers in the lead, a fail-closed gate, the SessionStart warnings (and the agy-ask runner test). High risk.
+  - #268 Docs: README's new-PC steps and wording that doesn't age (README unlisted in the roster; the lead routed it to the docs writer).
+  - #269 Side pane: source-scan tests pass from a path with a space (the Browser's cover scan plus three shared `src/styles` tests).
+  - #270 Setup: the shell guard reaches Monitor, every app start, uninstall and every sign-in file. Blocked by #267. High risk.
+  - #271 Setup: agent files and skills. Blocked by #267.
+  - #272 Setup: every session refuses discards and global git config writes. Blocked by #270. High risk.
+  - #273 Setup: the instruction files agree (`SCOPE.md` and Antigravity's rule routed here), and the lead's live proof. Blocked by #267, #268, #269, #271, #272.
+  - Frontier at the start: #267, #268, #269.
