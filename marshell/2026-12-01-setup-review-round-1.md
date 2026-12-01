@@ -152,3 +152,10 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
 - **`marshell-reviewer` built probe git repos through a node script** that its git guard would refuse from the shell, and stopped when the guard refused a direct `git init` ([0010](../sim/0010-scouts-cannot-build-probe-fixtures.md)).
 - **#269's builder ran vitest in a copy whose `node_modules` was a junction**, and pnpm's pre-run install through it emptied the builder's own worktree `node_modules` ([0011](../sim/0011-agents-write-into-shared-places.md)).
 - **#268 and #269 stayed open briefly** although the PR body had `Closes` lines: GitHub's auto-close lagged.
+- **The user accepted all three friction offers (2026-12-01).** They're filed as one setup ticket, Doofess/marshell#276, and recorded as [0005](../sim/0005-text-guards-get-bypassed.md) attempt 9 (a guard-PR round budget), [0010](../sim/0010-scouts-cannot-build-probe-fixtures.md) attempt 2 (reviewer probe repos) and [0011](../sim/0011-agents-write-into-shared-places.md) attempt 5 (no `node_modules` junctions).
+
+### Cleanup (2026-12-01, the user's OK)
+- Removed: six agent worktrees and their branches, and the two spaced-path test checkouts. Their deep `node_modules` passed Windows' path limit, so `rmdir /s /q` with the `\\?\` prefix was needed.
+- Left in place:
+  - #272's worktree `agent-a0b0e9cebacc12d08`, locked by a running `claude` process (PID 58960);
+  - the integration worktree `setup-review-r1`, which was this session's own folder.

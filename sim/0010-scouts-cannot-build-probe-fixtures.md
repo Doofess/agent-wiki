@@ -12,3 +12,12 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Builder: skill-writer on #95.
 - observed: held (2026-11-30): engine-scout's resume probe built and used a scratch repo under the temp folder, reported an observed `pwd`, and wrote nothing in the repo or the wiki but its notes (engine facts, "Resuming an isolated agent"). Filled 2026-12-01.
 - status: current
+
+## Attempt 2 (2026-12-01, marshell)
+- what: a sanctioned way for marshell's `marshell-reviewer` (git guard role `reviewer`, an allowlist of git reads) to build a scratch repo for a probe. Either a fixture helper in the hook tests' shared code, or `git init`/`add`/`commit` allowed for the reviewer only inside a folder under the system temp folder, with the reason beside the rule. Its file names the way and forbids running git through another program. Built in Doofess/marshell#276.
+- why: on 2026-12-01, reviewing spec #266's #272 (PR #274), `marshell-reviewer`'s probe script ran `git init` and `git commit` through node in its scratchpad to build a test repo. Its guard refuses those commands from the shell. When the guard refused a direct `git init`, it stopped and left a finding unrun ([the round's page](../marshell/2026-12-01-setup-review-round-1.md), Friction). It's the same root cause as attempt 1, for a read-only reviewer.
+- predicted: in the next spec with a high-risk ticket, the reviewer builds any probe repo it needs the sanctioned way. Its reports show no git run through node or another program, and no finding left unrun for want of a repo.
+- accepted: yes, by the user, 2026-12-01 (friction offer after spec #266, "Reviewer probe repos").
+- provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
+- observed: due at the next marshell spec with a high-risk ticket.
+- status: current

@@ -79,3 +79,12 @@ opened: 2026-11-29
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
 - observed: due at omnichannel-platform's setup-review round 1.
 - status: current
+
+## Attempt 9 (2026-12-01, marshell)
+- what: a round budget for PRs that change a guard's parser (marshell's `.claude/hooks/` guard-shell, git-guard, git-calls, shell-words, route-cargo). The pre-merge review fixes everything for two fix rounds. After that it fixes only regressions and Important findings, files the rest on the known-limits issue (#265), and the next round only records. The rule goes in one place (`marshell-ship` step 3, or `CLAUDE.md` Flow), with a pointer from the other. Built in Doofess/marshell#276. Linked: [0016](0016-prose-review-rounds-do-not-converge.md), the same shape for prose.
+- why: spec #266's PR #274 ran five `/code-review high` rounds (6, 8, 10, 7 and 9 findings), each finding new edge forms in `git-calls.mjs` and S6. Round 3's heredoc fix alone opened three regressions, which `marshell-reviewer` caught. The owner set this rule by hand after round 3, and set "round 5 only records" after round 4 ([the round's page](../marshell/2026-12-01-setup-review-round-1.md)).
+- predicted: the next guard-parser PR in marshell merges after at most four review rounds, two of them fixing everything. No round after the second fixes a Minor or a nit, and each such finding has a #265 comment.
+- accepted: yes, by the user, 2026-12-01 (friction offer after spec #266, "Guard-PR round budget").
+- provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
+- observed: due at the next marshell PR that changes a guard's parser.
+- status: current

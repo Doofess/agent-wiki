@@ -44,4 +44,13 @@ opened: 2026-11-30
 - observed: partly (2026-12-01): in the live proof, `test-runner` waited on the supabase slot, then got it. The batch-wide events (no clobbered db, no lost scratch file) are due at the first slice's implement-spec run.
 - status: current
 
+## Attempt 5 (2026-12-01, marshell)
+- what: one line in marshell's `ticket-loop` and `test-runner.md`: a copy of a checkout made for a path test gets its own `pnpm install --frozen-lockfile`, never a junction or link to another checkout's `node_modules`. Pinned by a contract test. Built in Doofess/marshell#276.
+- why: on 2026-12-01, #269's builder (spec #266) copied its worktree to a path with a space and junctioned its own `node_modules` into the copy. `pnpm exec vitest` there ran pnpm's pre-run install through the junction and emptied the worktree's real `node_modules`. The builder reinstalled them ([the round's page](../marshell/2026-12-01-setup-review-round-1.md), Friction). It's a write through a shared place, the same root cause as the earlier attempts.
+- predicted: no agent's report in the next marshell specs mentions a junctioned or linked `node_modules`, or an emptied one. Path-test copies run their own install, as the lead's test-runner runs for #266 did.
+- accepted: yes, by the user, 2026-12-01 (friction offer after spec #266, "No node_modules junctions").
+- provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
+- observed: due at the next marshell spec that runs a path-dependent test from a copy.
+- status: current
+
 ---
