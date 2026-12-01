@@ -31,6 +31,7 @@ Step 3 of the [agent workflow rollout](../shared/agent-workflow-rollout.md). It 
 - **Merged** as Doofess/omnichannel-platform@dbe7ce5b (2026-12-01 10:26 UTC; CI `check` passed in 16m59s). The lead fast-forwarded the main checkout and ran `install.ps1 -Project C:\dev\omnichannel-platform` (claude-setup@3a7845e): "installed … at project scope for C:\dev\omnichannel-platform", all checks passed; `claude plugin list` then showed it enabled.
 - **The lead's miss in round 2:** `.claude/rules/docs.md` (a path rule, loaded only when a docs file is read) says "`docs/STATUS.md` gets one line per change", so round 2's STATUS finding held and the "not changed" verdict, which reasoned only from the dated line, was wrong. The STATUS line for #239 goes into the rollout branch's first docs commit. Lesson: check a docs finding against `docs.md` too.
 - **Rollout worktree:** `C:\dev\omnichannel-platform\.claude\worktrees\agent-rollout`, branch `agent-rollout` from dbe7ce5b, `settings.local.json` copied, `pnpm install` run by the lead.
+- **Cleanup** (the user's OK, 2026-12-01): `git worktree remove` of `matt-plugin` and `git branch -d setup/matt-plugin` (GitHub had deleted the remote branch). The folder stayed behind holding only ignored `node_modules` under the root, `apps/` and `packages/` (2,156 junctions, none pointing outside it, by a PowerShell scan), and was deleted with `Remove-Item -LiteralPath … -Recurse -Force`. The same leftover pattern as marshell's worktrees.
 
 ## Next session (set 2026-12-01)
 
