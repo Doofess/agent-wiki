@@ -4,6 +4,9 @@ name: text guards refuse ordinary commands that only mention a guarded word
 opened: 2026-11-30
 ---
 
+## Declined offers
+- [setup-review round 1](../claude-setup/2026-11-30-setup-review-round-1.md), "Declined offers": builders and the merger get the scout's gh rule (offered 2026-11-30).
+
 ## Attempt 1 (2026-11-30)
 - what: #81 item 9, added to skill-writer's #81 ticket on integration branch `setup-review-r1-nits`. `git_guard.py builder` stops refusing `cd <sub> && git ...`, a heredoc whose body mentions `git checkout`, and `git clone` to an 8.3 short path (`HOMEOF~1`), with a hook-JSON test for each, keeping the push and gh-write refusals beside them. Same class as #81 item 2 (scout: `grep -c git README.md`) and item 5 (demo_guard: `-Encoding` read as `-EncodedCommand`).
 - why: in the PR #87 batch (2026-11-30), five of seven builders hit one of these refusals and worked around it (see [round 1](../claude-setup/2026-11-30-setup-review-round-1.md), "Friction the builders reported"). Distinct from [sim 0005](0005-text-guards-get-bypassed.md): that one is commands that slip past a guard; this one is honest commands a guard stops.
@@ -26,7 +29,7 @@ opened: 2026-11-30
 Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.py builder` already allowed all three item 9 shapes. The refusals were the engine's isolation check ("too complex to verify"), so item 9 only pins them as passing. Attempt 1's guard-side change was not needed.
 
 ## Attempt 3 (2026-11-30)
-- moved (2026-12-01): a declined offer, not an attempt. By the user's decision of 2026-12-01, SIM attempts hold accepted changes only, and declined offers go on the session page: [setup-review round 1](../claude-setup/2026-11-30-setup-review-round-1.md), "Declined offers".
+- moved (2026-12-01): a declined offer, not an attempt; now under Declined offers above.
 
 ## Attempt 4 (2026-11-30)
 - what: the scout profile's fix for #81 item 2 (`grep -c git README.md` refused) is turned around. #81 had made git count only where a command starts. Now every `git` word counts as a call again, except as plain data to a known reader (grep, rg, findstr, Select-String, echo, cat, Get-Content and the like). Unknown heads fail closed. Built by skill-writer as PR #96's review round-2 fix.
