@@ -27,6 +27,7 @@ opened: 2026-11-30
   - PR #130 (#129): round 3 had 1 important finding;
   - PR #133 (#119, #127, #131, #132): round 3 found nits only, the one that held;
   - PR #137 (#135): round 3 had 3 important findings, all in clauses round 2 had added; round 4 had 3 more, filed as #138.
+  - PR #139 (#138): round 3 found nits only, so this PR held (2026-12-01).
   Fix rounds did remove and point more often, as predicted. The clauses the lead still added each drew the next round's findings. Filled 2026-12-01 by the lead's sweep before #138.
 - status: current
 

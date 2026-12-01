@@ -63,3 +63,12 @@ The lead added a merge rule in the same spirit as the paper's: identical root ca
   - the sweep covers only five events.
 - **Lead lesson:** the wiki clone is shared by every project's lead session on a PC, so stage named files, never `git add -A`, or another session's half-done edit can ride along in your commit.
 
+## #138 merged (2026-12-01)
+
+- **What merged:** Doofess/claude-setup#138 merged as Doofess/claude-setup@0c20431 (PR #139, three review rounds) and was installed. It fixed #137's regressions:
+  - the store is read before the lead changes or offers a change to any rule, hook, agent or skill, and at every retro;
+  - the template's `merged_into` line is gone; the merge bullet names it as frontmatter;
+  - due outcomes are swept at a session's first wiki read and at every retro, and each other one is filled right after its event;
+  - records hold a `## Declined offers` section, and records 0007 and 0016 were moved to that shape (agent-wiki 2171b81).
+- **What remains:** round 3's nits are #140 (ready-for-agent): the heading note that would be copied, naming the section in the declined-offer bullet, and marking a replaced attempt `revised`.
+
