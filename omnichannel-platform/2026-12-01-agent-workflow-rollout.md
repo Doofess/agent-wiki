@@ -215,3 +215,14 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
 - **Published** as Doofess/omnichannel-platform#251 (label `ready-for-agent`), a sub-issue of slice 0 (#241). It synthesises rounds 1 to 5 and adds: agent names `clients`, `server`, `setup-writer`, `docs-writer`, `scout`, `live-checker`, `merger`, `test-runner`, `omni-reviewer`; the merger without Edit or Write (conflicts git can't settle go back to the builder); the gate's registration losing its trailing `; exit 0` ([sim 0009](../sim/0009-guard-reach-has-gaps.md) attempt 4; as of 95edb1d8 this repo's Bash and PowerShell gate commands end in `; exit 0`); the shell guard gaining Monitor; per-ticket scratch subfolders; builders acting only on owner, member or collaborator text; the bootstrap order (`worker` builds the roster ticket first; agent definitions load at session start, so the user restarts in the `agent-rollout` worktree before the rest go to the new agents).
 - **SIM records it cites:** 0001, 0004, 0005, 0006, 0007, 0008, 0009, 0011, 0012, 0013, 0015, 0016, 0017, 0018, read for the spec by a Haiku Explore agent (all 19 files). No record covers shared databases or ports; the Supabase lock is new ground.
 - **Next:** the user types `/mattpocock-skills:to-tickets` for #251.
+
+## The setup tickets (2026-12-01, `/mattpocock-skills:to-tickets`)
+
+- **Approved by the user** as drafted (recommended options for granularity, edges and publishing). Thirteen tickets, each in one builder's area, as `roster-routing.md` asks; edges between tickets that edit the same shared file are deliberate, because the merger can't settle conflicts by hand (settings.json orders #254 → #255 → #256 → #257 → #258; the session-start hook orders #258 → #260).
+- **Published** by `worker` as #252 to #264, sub-issues of the spec #251, each labelled `ready-for-agent`; the lead checked the sub-issue order, labels and a sample of edges with `gh`:
+  - #252 hook tests pass on this PC; #253 short-path migration guard (after #252); #254 the new roster (after #253);
+  - #255 writers' ready worktrees; #256 every shell tool guarded (role git guard, Monitor, gate without `; exit 0`); #257 after-edit check; #258 superpowers gone (a chain after #254);
+  - #259 the Supabase and Android locks (after #252); #260 Android in CI and on this desktop (after #258, #259);
+  - #261 `CLAUDE.md` and the rules (after #255 to #260); #262 `AGENTS.md` (no blockers); #263 the freeze and agent docs (no blockers); #264 the lead's live proof (after all).
+- **Bootstrap:** `worker` builds #252, #253 and #254 one after another in the `agent-rollout` worktree; after #254 merges, the user restarts there so the new agents load; then #255, #259, #262 and #263 can run at once.
+- **Next:** the user types `/mattpocock-skills:implement-spec` for #251.
