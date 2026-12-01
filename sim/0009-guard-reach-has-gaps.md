@@ -39,3 +39,12 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at marshell's setup-review round 2.
 - status: current
+
+## Attempt 5 (2026-12-01, omnichannel-platform)
+- what: in omnichannel-platform: (a) a writer's Edit or Write outside its own worktree is refused (the area hook judged a file only against the repo holding it); (b) a writer may switch only to a branch it creates or the one its worktree started on, and `--ignore-other-worktrees` is refused; (c) the pre-commit hook (gitleaks, manifest) is registered on Monitor too. Fix-pass group A on #251.
+- why: omni-reviewer's review of #251 (2026-12-01) verified `clients` allowed to write in the main checkout, the lead's worktree and a sibling worktree, and a writer's `git switch agent-rollout` allowed by the guard (git refused it only because the lead had that branch checked out); the spec review found the pre-commit hook missing on Monitor. Matched: the guards missed failure modes they were meant to cover.
+- predicted: omnichannel-platform's setup-review round 1 finds no writer edit or commit outside its own worktree and branch, and no commit through Monitor that skips the pre-commit hook.
+- accepted: the user, 2026-12-01 ("Own worktree only (Recommended)", "Own branches only (Recommended)"; the Monitor registration is a spec gap, fixed without a question).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
+- observed: due at omnichannel-platform's setup-review round 1.
+- status: current

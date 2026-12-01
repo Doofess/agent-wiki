@@ -24,3 +24,12 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at marshell's setup-review round 2.
 - status: current
+
+## Attempt 3 (2026-12-01, omnichannel-platform)
+- what: omnichannel-platform's git guard always protects the main checkout from discards (reset --hard, checkout -- <path>, stash, clean and the like), besides the lead's current folder, for every session. Fix-pass group A on #251.
+- why: omni-reviewer's review of #251 (2026-12-01): while the lead worked in the `agent-rollout` worktree, `git -C C:/dev/omnichannel-platform reset --hard`, `checkout -- AGENTS.md` and `stash` passed for the lead and built-in subagents. Matched: the main checkout is a shared place holding the owner's uncommitted work.
+- predicted: omnichannel-platform's setup-review round 1 finds no discard that reaches the main checkout from any session.
+- accepted: the user, 2026-12-01 ("Always protect it (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
+- observed: due at omnichannel-platform's setup-review round 1.
+- status: current

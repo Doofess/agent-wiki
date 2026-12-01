@@ -70,3 +70,12 @@ opened: 2026-11-29
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at marshell's setup-review round 2.
 - status: current
+
+## Attempt 8 (2026-12-01, omnichannel-platform)
+- what: in omnichannel-platform's JS git guard (`.claude/hooks/git-guard.mjs`, #256) and the shared parser in `lib.mjs`: `(` and `)` become command boundaries, so `(cd <dir> && git ...)` is judged in its real folder; `$(...)` and backticks are written down as crafted spellings outside the promise (attempt 5's ruling, extended); the unwrapping of `bash -c`, `pwsh -c`, `cmd /c`, `eval` and `xargs` stays, as the obvious workaround after a refusal. Fix-pass group A on #251.
+- why: omni-reviewer's whole-branch review of #251 (2026-12-01) verified a writer's `(cd <main> && git commit -am x)` committing on main and the merger's `(cd <main> && git merge ...)` merging into local main, while the unparenthesised forms were refused; the spec review flagged the unwrapping as wider parsing than "allowlists, not wider command parsing". Matched here because the root cause is the same: a parsing guard's coverage of shell spellings.
+- predicted: omnichannel-platform's setup-review round 1 finds no parenthesised git call past the guard and no new false refusal from the boundary change; a `$(...)` spelling, if reported, is answered by the ruling, not a parser change.
+- accepted: the user, 2026-12-01 ("Parentheses only (Recommended)", "Keep the unwrapping (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
+- observed: due at omnichannel-platform's setup-review round 1.
+- status: current
