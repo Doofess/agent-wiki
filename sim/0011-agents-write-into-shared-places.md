@@ -33,3 +33,15 @@ opened: 2026-11-30
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
 - observed: due at omnichannel-platform's setup-review round 1.
 - status: current
+
+
+## Attempt 4 (2026-12-01, omnichannel-platform)
+- what: two shared places get a guard. (a) Machine-wide slot locks for the local Supabase stack (`db:start`, `db:reset`, `test:db`, `test:api`) and the Android gate, in `scripts/lock/slot.mjs` (lock files in `%LOCALAPPDATA%\omni\locks` or `~/.cache/omni/locks`, dead holder by pid check, reentrant), one slot each (#259, narrowed in the fix pass). (b) Every roster agent keeps scratch files in its own per-ticket subfolder (#254).
+- why: matches the record: the shared Postgres on 127.0.0.1:54322 and one Android gate are places that three to four parallel agents in their own worktrees would clobber, as attempt 1's shared scratchpad was. The page notes no record covered shared databases or ports before.
+- predicted: in the first implement-spec batch, no run reports a db reset under another run's test, a lost scratch file, or a second Android gate on the same emulator; a waiting caller says what it waits for.
+- accepted: the user, 2026-12-01 (grilling round 1: "machine-wide locks for the local Supabase stack ... and the Android gate, one slot each", the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #259 (merged dfc66bf6), #254 (e1ee2610, head), narrowed in fix-pass group A (merged a23a1a01).
+- observed: partly (2026-12-01): in the live proof, `test-runner` waited on the supabase slot, then got it. The batch-wide events (no clobbered db, no lost scratch file) are due at the first slice's implement-spec run.
+- status: current
+
+---

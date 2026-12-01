@@ -32,3 +32,14 @@ opened: 2026-11-30
 - observed: due at the first implement-spec run (marshell's reworked roadmap or claude-setup's next spec).
 - status: current
 - related (2026-11-30, from the marshell lead): of marshell's 150 merged PRs, 90 touch both the frontend and crates/core. It will likely draw builder areas by product area, not by layer, so most vertical slices stay in one area and few need the per-area split. The user had not yet ruled on this. See [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
+
+## Attempt 2 (2026-12-01, omnichannel-platform)
+- what: `CLAUDE.md`'s `### Ticket routing` (#261, merged ca3bd06a): one builder's area per ticket, named under the ticket's `## Area`; a vertical ticket splits at most in two, `server` first and then `clients`, linked by "blocked by"; the areas are the area hook's (`.claude/hooks/agent-areas.mjs`). Steps come from claude-setup's `roster-routing.md` (attempt 1).
+- why: matches the record: Matt's `to-tickets` cuts vertical slices and names no builder. Grilling round 1 chose clients plus server (by layer) over marshell's product areas: 120 of 189 merged PRs cross areas, 75 of them Android plus desktop, and the OpenAPI contract is the seam both apps use.
+- predicted: at the first implement-spec run under the roster, every ticket names one area, no builder stops on a seam outside its area, review fixes go out per area, and the lead dispatches without asking who takes it.
+- accepted: the user, 2026-12-01 (grilling round 1: "Builders: clients + server", the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #261 (merged ca3bd06a).
+- observed: partly (2026-12-01, #251's own run): the thirteen tickets #252 to #264 each stayed in one area and the lead routed each without asking. No clients or server vertical ticket has run yet: the server-then-clients split is due at the first slice's implement-spec run (slice 1, #242).
+- status: current
+
+---

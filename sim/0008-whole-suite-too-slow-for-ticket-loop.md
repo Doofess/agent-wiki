@@ -48,3 +48,14 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at the first spec built after this lands.
 - status: current
+
+## Attempt 6 (2026-12-01, omnichannel-platform)
+- what: the `test-runner` agent runs CI's checks and the Android gate, moves long checks to the background and waits for the completion notice, and has turn limit 100 (#254). Haiku at low, as grilling round 3 drafted.
+- why: matches the record: attempts 4 and 5 found marshell's Haiku-at-low test runner polling a backgrounded check until its 40-turn limit; the same model and effort are chosen here, and omnichannel's whole `check` (typecheck, `test:hooks`, `test`, `test:desktop`, `test:db`, `test:api`, Android gate) passes 180 s.
+- predicted: the first spec's `test-runner` run finishes the full list in one run without hitting its turn limit, and its transcript shows no read of a running check's output file.
+- accepted: the user, 2026-12-01 (grilling round 3: "Models as drafted ... test runner Haiku low", the lead's recommended option; the turn limit under "`maxTurns` on every agent").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head; merge commit not on the page).
+- observed: partly: on #256's merged tip the `test-runner` returned "484 pass, 0 fail" (2026-12-01). Whether it polled or hit a limit is not on the page; due at the first spec's whole-spec test run (step 6).
+- status: current
+
+---

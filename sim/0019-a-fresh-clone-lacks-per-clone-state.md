@@ -12,3 +12,14 @@ opened: 2026-12-01
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at the first marshell session on a fresh clone (the laptop).
 - status: current
+
+## Attempt 2 (2026-12-01, omnichannel-platform)
+- what: (a) ticket #265 "The laptop reproduces the setup exactly", blocked by #264, closing after the laptop run, after #240 merges. (b) The session-start note warns when the pre-merge gate script is missing, when Python won't run (it runs `python --version`, since the Store stub is on PATH) and when the enabled Matt plugin is missing from Claude Code's undocumented `installed_plugins.json` (#258, merged 281ed12c); #260 (merged 1020f3da) adds the Android SDK warning; fix pass B5.
+- why: matches the record: this clone had no `.claude/settings.local.json`, no `node_modules`, no kotlin-lsp and no gitleaks (the commit hook refused a wiki commit); the plugin installs per clone; and #256's fail-closed gate refuses every shell command on a PC without the skill or Python. The user: "make sure the laptop will be able to clone this setup exactly before i continue working from there".
+- predicted: the laptop run of #265 shows the SessionStart warnings for each missing piece until it is fixed, and after that the first builder commit and the Android gate pass with nothing set by hand.
+- accepted: the user, 2026-12-01 ("A closing check ticket" for #265; the session-start warning decided in PR #239's round 2 and the spec).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #258 (merged 281ed12c), #260 (merged 1020f3da), fix pass B5 (integration tip 924d3715), #265 (filed, not built).
+- observed: due at the laptop run of #265.
+- status: current
+
+---

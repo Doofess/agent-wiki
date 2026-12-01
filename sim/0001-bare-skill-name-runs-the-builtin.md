@@ -21,3 +21,14 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
 - observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
 - status: current
+
+## Attempt 3 (2026-12-01, omnichannel-platform)
+- what: the agent files and `CLAUDE.md` name Matt's skills with the plugin prefix: `mattpocock-skills:tdd` and `mattpocock-skills:diagnosing-bugs` in the builders' preloads (#254) and in `CLAUDE.md`'s "Bugs and failures" line and Agent skills block (#261); `environment.md` and `CLAUDE.md` say which `code-review` is which.
+- why: matches the record: PR #239's round 1 confirmed a bare `code-review` still runs the built-in once Matt's plugin is on (engine facts), and grilling round 1 had Matt's `tdd`, `diagnosing-bugs` and `code-review` replace superpowers, so every file that preloads or names them would hit the same ambiguity.
+- predicted: no omnichannel-platform agent file or instruction file names one of Matt's skills bare, and in the first implement-spec run under the roster the spec-branch review runs Matt's two-axis review. Checked by setup-review round 1 and that run's review step.
+- accepted: the user, 2026-12-01 (grilling round 1: "Superpowers is removed ... Matt's `tdd`, `diagnosing-bugs` and `code-review` take over", the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head; merge commit not on the page) and #261 (merged ca3bd06a).
+- observed: due at omnichannel-platform's setup-review round 1 and the first slice's implement-spec run.
+- status: current
+
+---

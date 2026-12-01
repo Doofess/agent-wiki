@@ -23,3 +23,14 @@ opened: 2026-11-29
 - outcome (2026-11-30): merged as Doofess/claude-setup@64d5464 (PR #121). #122 moves the line above the end-of-plan line and marks it in GLOSSARY.md as this setup's own, not Matt's.
 - observed: due at the first plan shown after #120 is installed.
 - status: current
+
+## Attempt 3 (2026-12-01, omnichannel-platform)
+- what: the standing rule reaches the project: `CLAUDE.md` says the lead runs three to four agents at once, each writer (`clients`, `server`, `setup-writer`, `docs-writer`, `scout`) in its own worktree (#261, merged ca3bd06a); the worktrees come from a `WorktreeCreate` hook (#255, merged cb4a4396).
+- why: matches the record: the old omnichannel `CLAUDE.md:41` ran dispatches in parallel only when their files didn't overlap and set no cap, and the lead built (`:19`, `:43`, `:47`). Grilling round 1 ruled "three to four at once, each writer in its own worktree".
+- predicted: in omnichannel-platform's first slice's implement-spec run, three to four agents run at once whenever tickets have no edge between them; setup-review round 1 finds the cap stated once and not contradicted. (The #251 run itself was bounded by its deliberate ticket edges, e.g. the settings.json chain #254 to #258.)
+- accepted: the user, 2026-12-01 (grilling round 1: "Parallel: three to four at once, each writer in its own worktree", the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #255 (merged cb4a4396) and #261 (merged ca3bd06a).
+- observed: due at the first slice's implement-spec run (slice 1, #242).
+- status: current
+
+---

@@ -41,3 +41,14 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at marshell's setup-review round 2.
 - status: current
+
+## Attempt 4 (2026-12-01, omnichannel-platform)
+- what: copies become pointers. (a) `AGENTS.md` shrinks from 25,283 to 10,825 bytes: the product sections that repeat `docs/pilot/README.md` and the D-rows point at them, each removed passage mapped to its D-rows, five rules with no single D-row kept (#262, Opus). (b) `CLAUDE.md`'s roster table has one line per agent and points at `.claude/agents/`, where each file sets model, tools and turn limit (#261). Always-loaded instructions go from 39.7 KB to 27,954 bytes.
+- why: matches the record's root cause (copied facts drift): the pre-rollout setup repeated the pilot scope, the roster and the plan flow across `CLAUDE.md`, `AGENTS.md`, `STATUS.md` and the rules, and STATUS's header and "Next step" had already drifted from the merges.
+- predicted: omnichannel-platform's setup-review round 1 finds no copied fact in `AGENTS.md` or `CLAUDE.md` that disagrees with its source, and no roster fact in `CLAUDE.md` beyond the table. Unpinned prose copies still yield a few drift nits (the spec chose no text-pinning tests, sim 0018).
+- accepted: the user, 2026-12-01 (grilling round 3: "`AGENTS.md`'s product sections that repeat `docs/pilot/README.md` and the D-rows shrink to pointers", the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #262 (merged 00626f19) and #261 (merged ca3bd06a).
+- observed: due at omnichannel-platform's setup-review round 1. Already known: `docs.md` says edit docs through a Python script while `CLAUDE.md` says Edit and Write, a leftover for that round.
+- status: current
+
+---

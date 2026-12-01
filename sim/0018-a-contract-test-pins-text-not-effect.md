@@ -12,3 +12,14 @@ opened: 2026-12-01
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at the lead's first marshell session after the fix merges.
 - status: current
+
+## Attempt 2 (2026-12-01, omnichannel-platform)
+- what: no test pins agent-file, settings or instruction text. Seams: the hook suite (`pnpm test:hooks`) with allow and deny payloads and a lock contention test; a live proof of each agent in a fresh session as the only check of roster shape (#264); CI's own run for the Android job. Spec #251 as published.
+- why: matches the record: the lead cited sim 0018 at the spec and the user chose the seams (recommended option); marshell's #250 contract test passed while its settings had no effect.
+- predicted: setup-review round 1 finds no setting whose test passes while its effect is missing, and the #264 live proof shows every roster agent's tools, MCP servers and guards as its file says.
+- accepted: the user, 2026-12-01 (the setup spec: "Seams", recommended option, after the lead cited sim 0018).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251 and #264 (merge commit not on the page).
+- observed: 2026-12-01, held and paid off: #264's live proof found the lead still loading context7 from the main checkout's `.mcp.json` one folder up (Claude Code reads parent folders' `.mcp.json`), an effect a text test of the worktree's `.mcp.json` would have passed. The other agents' shape is due at setup-review round 1.
+- status: current
+
+---

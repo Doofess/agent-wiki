@@ -17,3 +17,14 @@ opened: 2026-11-30
   Engine-scout probed the mechanism the same day: a resumed isolated agent keeps its worktree, and the resume is refused if the worktree is gone (engine facts, 2.1.332).
   The rule merged as Doofess/claude-setup@0422ce8. The same day, the user also sent a failed pre-merge live check back to the resumed builder (comment on #129, revising #124 decision 3). Round 4's leftovers are #131.
 - status: current
+
+## Attempt 2 (2026-12-01, omnichannel-platform)
+- what: `CLAUDE.md` says fix rounds resume the same builder in its worktree (#261, merged ca3bd06a): one builder per ticket, kept until the ticket merges, then the worktree is removed with `git worktree remove`.
+- why: matches the record: without it each review round respawns a builder; 105 of 189 merged PRs had review-fix commits and 67 had two or more, so the volume is high here.
+- predicted: at the first spec's review fix pass and in the first slice, every fix goes to the ticket's own resumed builder in its worktree, at about a third of a fresh spawn's tokens.
+- accepted: the user, 2026-12-01 (grilling round 3: "a failure becomes a fix ticket for that builder, failing test first", the lead's recommended option; the resume rule itself is accepted in sim 0017 attempt 1).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #261 (merged ca3bd06a).
+- observed: 2026-12-01, held in the #251 run: the lead resumed builders with SendMessage for #263, #253 and fix-pass groups A and B, each in its own worktree.
+- status: current
+
+---

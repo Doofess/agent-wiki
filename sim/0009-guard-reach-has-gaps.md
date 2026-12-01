@@ -48,3 +48,15 @@ opened: 2026-11-30
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
 - observed: due at omnichannel-platform's setup-review round 1.
 - status: current
+
+
+## Attempt 6 (2026-12-01, omnichannel-platform)
+- what: #256 (setup-writer): `git-guard.mjs`, an allowlist of git verbs per role, on Bash, PowerShell and Monitor; the pre-merge gate's registration is fail-closed (`onFailure: block`) with its trailing `; exit 0` removed, on all three tools.
+- why: matches the record: attempt 4 found marshell's gate's `; exit 0` made `onFailure` never fire, and attempt 2 found Monitor outside the gate's matcher; this repo's Bash and PowerShell gate commands ended in `; exit 0` and had no Monitor group.
+- predicted: setup-review round 1 finds no shell-running tool outside the gate's and the guards' matchers, and no guard that lets a command through when it can't run.
+- accepted: the user, 2026-12-01 (grilling round 3: "the pre-merge gate on `Monitor` too, role git guards ... `maxTurns` on every agent", the lead's recommended option; the `; exit 0` removal from the setup spec).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #256 (2fee8a7c; merged 08201cda).
+- observed: 2026-12-01, the live proof refused a merge command and a forced push through Monitor; #256 itself proved the gate fail-closed with four settings variants.
+- status: current
+
+---

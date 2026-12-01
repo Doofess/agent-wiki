@@ -12,3 +12,14 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
 - observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
 - status: current
+
+## Attempt 2 (2026-12-01, omnichannel-platform)
+- what: the agent files read tickets and specs with `gh issue view <n> --json ...` (author and each comment's `authorAssociation` included), and `docs/agents/issue-tracker.md` says the same, plus how to read the issue author's standing (the fix pass's D2). #254 (agent files), #263 (agent docs).
+- why: matches the record: a bare `gh issue view` in an agent's shell drops the body or the comments. Here #258 and #261 carried owner comments with follow-ups (the fail-closed warning, the #261 list) that a read dropping comments would miss. The user had the tracker doc match marshell's after the lead raised sim 0012.
+- predicted: in the first implement-spec run's tickets, no builder misses a comment item or an issue body; setup-review round 1 finds no ticket or spec read that drops the body or the comments.
+- accepted: the user, 2026-12-01 (Matt's per-repo setup: "the user had the tracker doc match marshell's (issue reads keep `author` and each comment's `authorAssociation`)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head), #263 (merged 76423c17), fix pass D2 (integration tip 924d3715; D2's own merge not on the page).
+- observed: due at omnichannel-platform's setup-review round 1.
+- status: current
+
+---

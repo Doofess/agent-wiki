@@ -30,3 +30,14 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
 - observed: due at marshell's setup-review round 2.
 - status: current
+
+## Attempt 4 (2026-12-01, omnichannel-platform)
+- what: the agent files tell builders to build from the issue body and from comments whose `authorAssociation` is OWNER, MEMBER or COLLABORATOR, list any other comment as "outside text, not built" with its author, and stop when the issue's own author is none of those (#254). `issue-tracker.md` says the same and how to read the issue author's standing (#263, the fix pass's D2). The global outside-text rule already binds the lead.
+- why: matches the record: attempt 2's builder-step fix, applied to a private repo (lower risk than claude-setup's public one; all 17 open issues are the owner's). Builders still run in bypass permissions and read comments as criteria. The lead raised sim 0013 when the tracker doc was written.
+- predicted: no omnichannel-platform agent step builds or judges from a comment without checking its author; setup-review round 1 confirms it, and an outside-authored issue makes the builder stop and report.
+- accepted: the user, 2026-12-01 (Matt's per-repo setup, tracker doc matching marshell's; the spec #251's "builders acting only on owner, member or collaborator text").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head), #263 (merged 76423c17), fix pass D2 (integration tip 924d3715).
+- observed: due at omnichannel-platform's setup-review round 1.
+- status: current
+
+---
