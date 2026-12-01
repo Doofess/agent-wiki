@@ -12,3 +12,44 @@ Step 3 of the [agent workflow rollout](../shared/agent-workflow-rollout.md). It 
 - **No auto-memory** files existed for this project.
 - **This PC:** the SessionStart note said `.claude/settings.local.json` lacks the `syncClaudeAiSkills` and `syncClaudeAiPlugins` keys and kotlin-lsp 271.2085.0 is not installed.
 - **The global layer:** claude-setup's main at Doofess/claude-setup@3a7845e.
+
+## The setup against the global layer (as of Doofess/omnichannel-platform@85977d78; read 2026-12-01 by an Explore agent)
+
+The grilling agenda. Line numbers are in the project's files at that commit; "judgement" marks the agent's reading.
+
+- **Parallel cap.** None set. `CLAUDE.md:41` runs dispatches in parallel only when their files don't overlap, lets one reset the local database, and runs the generators alone. The global rules say three to four in the background.
+- **Planning method.** All superpowers: `CLAUDE.md:15-21` (writing-plans into `docs/superpowers/plans/`, executing-plans by default, subagent-driven-development with a `.superpowers/sdd/` ledger, then `omni-reviewer`). The vendored superpowers SessionStart hook (`.claude/skills/superpowers/hooks/hooks.json:3-14`) loads `using-superpowers` in every session. `android.md:10`, `backend.md:10` and `desktop.md:11` preload superpowers' TDD. No `docs/agents/`, `GLOSSARY.md`, `docs/adr/`, `## Agent skills` block or Ticket routing.
+- **Workflows.** No file mentions the Workflow tool.
+- **MCP servers.** `.mcp.json:3-10` gives `whatsapp_biz` and `context7` to the lead; `settings.json:178-180` approves only `context7`. The domain agents reach Context7 by `tools: mcp__context7__*`, not their own `mcpServers:`; `desktop.md:13-21` already carries chrome-devtools in its frontmatter.
+- **Memory.** No file mentions the wiki. `CLAUDE.md:9` and `AGENTS.md:7`, `:90` keep project history in `docs/WORKLOG.md`, `docs/DECISIONS.md` and `docs/STATUS.md`.
+- **Who builds.** The lead builds: `CLAUDE.md:19` (executing-plans by default; only a task that edits more than a couple of files is dispatched), `:43` (the lead runs the tests), `:47` (the lead makes worktrees by hand from origin/main).
+- **Gates.** The pre-merge gate is in the `Bash` and `PowerShell` matcher groups (`settings.json:35`, `:74`), without `Monitor`, fail-open as in claude-setup. `environment.md:36` names `/code-review high` bare, which turns ambiguous once Matt's plugin brings its own `code-review`. `guard-bash.mjs` covers `Bash|PowerShell` only; the agents' `agent-scope` hook covers `Edit|Write|NotebookEdit` and fails closed (`android.md:20`).
+- **Isolation.** No agent has `isolation:`, and `settings.json` has no `worktree.baseRef`. `.worktreeinclude:1` lists only `.claude/settings.local.json`. `agent-areas.mjs:90` already judges a file against its own worktree's top level.
+- **Codex.** `AGENTS.md:1` and `docs/COLLABORATION.md:1` are titled for Claude and Codex, but `COLLABORATION.md:74` says Codex no longer works in this repo. The last Codex WORKLOG entry is 2026-10-20 (`docs/WORKLOG.md:262`).
+- **The roster** (agent files at 85977d78; none sets `omitClaudeMd`, `maxTurns`, `isolation`, `permissionMode` or `memory`):
+  - `android`, `desktop`: Sonnet at high; Read, Edit, Write, Grep, Glob, Bash, PowerShell, LSP, Skill, Context7 (desktop also chrome-devtools); frontend-design, superpowers TDD and verification preloaded; the `agent-scope` hook.
+  - `backend`: Opus at high; the same tools; supabase-postgres, TDD and verification preloaded; `agent-scope`.
+  - `worker`: Sonnet at medium, no tools list (every tool), no hooks.
+  - `omni-reviewer`: Opus at xhigh; Read, Grep, Glob, Bash, LSP; no git guard.
+  - Git rules are text only (`android.md:35`, `backend.md:37`, `desktop.md:51`, `worker.md:13`); no hook guards git per role.
+- **Missing** against claude-setup's and marshell's rosters: a merger (here the lead merges, `environment.md:36`), a scout, a test runner, a live checker (the `desktop` agent does live checks, `desktop.md:42-46`; Android has none), docs and setup writers (`worker` covers them), role git guards with `Monitor`, an after-edit check hook, `maxTurns`.
+- **Instruction bytes per subagent:** `CLAUDE.md` 6,495 + `AGENTS.md` 25,283 + `environment.md` 2,819 + `tools.md` 5,150, about 39.7 KB (marshell's was 27.7 KB), plus path rules on file open and preloaded skills (about 16 KB for `desktop`). `AGENTS.md:7` also sends every session to read `COLLABORATION.md` (18,738 bytes) and other docs.
+
+## How work is tracked (as of 85977d78; read 2026-12-01 by an Explore agent)
+
+- **`docs/DECISIONS.md`**: a table ledger, D001 to D556, cited across the repo, issues and PRs. The agent's judgement: keep it; a `docs/adr/` beside it would split the citation scheme.
+- **`docs/STATUS.md`** (349 lines): one bullet per plan, S-slice or Q-row; its header is dated 2026-10-28 and many lines lag the merges (plans 14 to 22 "not built", "Next step" pointing at done plans).
+- **`docs/WORKLOG.md`** (9,441 lines): about 224 Claude entries and 4 Codex ones; the recent ones are all Claude.
+- **`docs/COLLABORATION.md`**: the handoff format and a P-row ownership table last used 2026-10-19 (Codex claims).
+- **Plans:** 115 files in `docs/superpowers/plans/`, 6 specs. About 38 merged plans still have only unticked boxes, so plan files can't tell done from pending. No `.superpowers/sdd/` ledgers are tracked.
+- **Labels:** GitHub's defaults only; no triage labels.
+- **Open issues** (17, all by the owner, every comment by the owner, all unlabelled): all are review leftovers, none a feature. #238 (status-bar icons follow the phone's dark mode), #237 (date picker, PR #235), #236 (register reveal, PR #234), #232 (Q1: legacy name inputs and SQL overloads, waits for the installed apps), #228 (S31 search), #226 (`providerKindFor` ignores the acting branch, a bug), #225 (phone calendar title), #209 (bidi at sentence edges), #205 (S07), #202 (S06), #198 (S08 role icons), #195 and #194 (branch chooser, apps and server halves, possibly stale), #192 (`GET /operations/{id}` ignores the acting role, security-adjacent), #189 (city field), #172 (member-import's tunnel skips `--confirm`), #85 (desktop installer minors; STATUS:110 says PR #87 fixed them, still open).
+
+## Future plans (as of 85977d78; read 2026-12-01 by an Explore agent)
+
+- **Slice 2** (`docs/superpowers/plans/2026-11-22-changes-slice-2.md:41-78`, 36 rows): S01 to S36, W1 to W3 and Q1 to Q3 built. Queued, phone-only (D534, so no D431 pair), one at a time in D556's order with the Android gate and no hand check: Q4 solid surfaces (D546), Q5 ripple and flat buttons (D547), Q6 snackbar (D548), Q7 rounded list groups (D550), Q8 extended add button and full-page forms (D549), Q9 month swipe (D551), Q10 birth-date picker (D553), Q11 predictive back (D552, tried with the user), Q12 Google Sans with Hebrew (D554, licence check). Then one hand check of the whole slice file. No plan file exists for Q4 to Q12.
+- **Waiting on the user:** the slice hand check (many S-rows); S02's check; Hebrew drafts and rulings in D517 to D530; `compileSdk` 37.1 for BOM 2026.11.01 (D555 note, `DECISIONS.md:1183`), not installed here or in CI.
+- **Launch gates** (`docs/pilot/LAUNCH_READINESS.md`, all unticked but O17): Windows W1 to W3 (signing, installer, auto-update); operations O1 to O18 (support, backups, keys, hosted Auth, push, worker host, deploy); O11 passkeys stubbed; store and brand O19 to O26 and D445 notices; privacy O28, O29; O30 TLS check; Meta business verification and the `gymbro_verify_code` template.
+- **Older open choices:** `docs/pilot/DATA_MODEL_AND_API.md` §8 rows Q01 to Q19 (a numbering clash with slice 2's Q1 to Q12) and `END_TO_END_AUDIT.md:75-99`, much of it overtaken by later decisions.
+- **Outside the pilot** (preserved, not authorised): classes, employee scheduling, hours display and announcements, gate/QR entry, promotions, the main application, payments.
+- **Stale text found:** STATUS's header and "Next step", the WORKLOG tail ("then Q4" after PR #235 merged), Twilio/SMS text superseded by D200.
