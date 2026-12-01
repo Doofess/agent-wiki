@@ -32,7 +32,7 @@ How the agents' self-improvement memory follows arXiv 2611.18856, "Self-Improvem
 ## The user's decisions (2026-12-01)
 
 1. **One flat store:** `sim/NNNN-<slug>.md` at the wiki root, one record per root cause, for every project. The project is named in each attempt's provenance, and `index.md` has one SIM section. The user added: update the project-specific setups too.
-2. **Read all:** the lead reads every record before offering an environment fix and at every retro.
+2. **Read all:** the lead reads every record before offering an environment fix and at every retro. The option the user chose said to revisit this only if the store grows large; on 2026-12-01 it was 17 records, about 56 KB (about 14k tokens).
 3. **Accepted attempts only:** a declined offer goes on the session's wiki page, not into a record.
 4. **Observed at the predicted event:** each prediction names a checkable event, and the lead fills `observed` when it happens. Retros sweep what is still due.
 
