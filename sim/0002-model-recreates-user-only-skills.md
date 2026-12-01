@@ -10,7 +10,7 @@ opened: 2026-11-29
 - predicted: no phase skill is run by the model; the user starts each phase on the lead's cue.
 - accepted: yes, by the user, 2026-11-29 ("You type them, lead cues you").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1662370 (T1, #76).
-- observed: due at the next spec in marshell.
+- observed: 2026-12-01, held: marshell's spec #266 ran as `/mattpocock-skills:implement-spec 266`, typed by the user. The lead ran no phase skill by other means ([the round's page](../marshell/2026-12-01-setup-review-round-1.md)).
 - status: current
 
 ## Attempt 2 (2026-11-30)

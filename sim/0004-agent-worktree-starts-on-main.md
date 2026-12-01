@@ -10,7 +10,7 @@ opened: 2026-11-29
 - predicted: builder worktrees start at the integration tip, and the reset step no longer fires.
 - accepted: yes, by the user, 2026-11-29 (roster grill, Q8).
 - provenance: claude-setup, T3 (Fable) design, worktree probe c5. Lands in T3 Stage 2 (#78).
-- observed: due at the first implement-spec run.
+- observed: 2026-12-01, held in marshell's #266 run. Every builder spawned with `isolation: worktree` started at the lead's integration tip: #268's and #273's merges of the tip were "Already up to date", and #269's brought only an earlier merge. No reset was needed.
 - status: current
 
 ## Attempt 2 (2026-12-01, omnichannel-platform)

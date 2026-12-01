@@ -10,7 +10,7 @@ opened: 2026-11-29
 - predicted: Matt's loop runs his two-axis review (standards plus spec); merges still get Claude Code's correctness review.
 - accepted: yes, by the user, 2026-11-29 ("Both, each where best").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@6173f7e (T1, #76).
-- observed: due at the first implement-spec run under the installed rules (review round 5).
+- observed: 2026-12-01, held in marshell's #266 run ([the round's page](../marshell/2026-12-01-setup-review-round-1.md)). The end review ran as `mattpocock-skills:code-review` (Standards and Spec axes, in parallel). The pre-merge review ran Claude Code's `/code-review high` five times on PR #274. No bare `code-review` ran the wrong skill.
 - status: current
 
 ## Attempt 2 (2026-11-30)

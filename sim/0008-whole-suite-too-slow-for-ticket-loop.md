@@ -37,7 +37,7 @@ opened: 2026-11-30
 - predicted: the next spec's test runner finishes marshell-ship's full list in one run without hitting its turn limit, and its transcript shows no reads of a running check's output file.
 - accepted: yes, by the user, 2026-12-01 ("Fold into setup-review").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296 (PR #264 merged).
-- observed: due at the next marshell spec's test run.
+- observed: 2026-12-01, held as far as its reports show. #266's test runner (Haiku, `maxTurns` 100) ran marshell-ship's ten commands at 9375664f in one run. When `cargo test --workspace` and `pnpm tauri build` moved to the background, it said so and ended its turn to wait for the completion notice. It hit no turn limit, and was resumed once only to sum cargo's counts. The transcript wasn't audited for file reads.
 - status: current
 
 ## Attempt 5 (2026-12-01, marshell)
@@ -46,7 +46,7 @@ opened: 2026-11-30
 - predicted: in the first spec built after this lands, no builder, merger, reviewer or live checker transcript shows a read of a running check's output file, and none stops at its turn limit while waiting on one.
 - accepted: yes, by the user, 2026-12-01 ("Rule in all four").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed: due at the first spec built after this lands.
+- observed: 2026-12-01, held as far as the reports show, in #266's run. The builders (#272 several times, #267), the merger and `marshell-reviewer` each said when a call moved to the background, then reported only after its completion notice. None hit its turn limit. The transcripts weren't audited.
 - status: current
 
 ## Attempt 6 (2026-12-01, omnichannel-platform)

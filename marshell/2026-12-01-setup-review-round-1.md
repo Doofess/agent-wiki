@@ -86,3 +86,69 @@ None.
   - #272 Setup: every session refuses discards and global git config writes. Blocked by #270. High risk.
   - #273 Setup: the instruction files agree (`SCOPE.md` and Antigravity's rule routed here), and the lead's live proof. Blocked by #267, #268, #269, #271, #272.
   - Frontier at the start: #267, #268, #269.
+
+## The build (`/mattpocock-skills:implement-spec 266`, 2026-12-01)
+
+The lead session ran in the worktree `setup-review-r1`, from `df841296`, with draft PR #274 opened after the first merge.
+
+### Tickets and merges
+Each ticket went to its area's builder in its own worktree, and the merger merged it.
+- The scout's `research-mcp-disable` (e7a848b5) became 73186f4c.
+- #268 (docs-writer) became cc33df60.
+- #269 (side-pane-builder) became b977f4ca.
+- #267 (setup-writer, high risk) became e30e3505, after `marshell-reviewer` passed it with three minors fixed.
+- #271 became 6eaa0393.
+- #270 became 6569c09c, after one Important finding: unexported Bash assignments counted as set.
+- #273 (instruction files, started early beside #272) became 1ce8458e.
+- #272 became 8b02d9f4, after two fix rounds. The first opened an Important hole: `*>` was dropped in Bash, so a glob discard passed.
+
+### The owner's rulings during the build (each recorded on #266)
+- `cargo run` of the app crate joins S6, while `Start-Process … -ArgumentList` goes to #265.
+- `MARSHELL_DOWNLOADS` and `QWEN_HOME` join the scratch set, in S6, `AGENTS.md` and `live-check.ps1`.
+- S6's `tauri dev` reading is **split by runner**: JS runners read broadly, as `main` did, and cargo reads narrowly. The lead took this design to the owner after three rounds on the reading kept finding gaps (`CLAUDE.md`'s guard rule).
+- After pre-merge round 3: fix three findings, and round 4 fixes only a regression or an important finding.
+- After round 4: S10/S11 **ask** when the command names git the guard can't read, and round 5 **only records**.
+
+### The lead's rulings
+- S4 refuses scratch copies of sign-in files.
+- `reset --merge` joins S7's ask.
+- The merger keeps HEAD on a branch.
+- After the pre-merge review, HEAD stays on a branch for builders and scouts too. This reversed the lead's own earlier ruling, because a builder's commits after a detach land on no branch.
+
+### The lead's live proof (#273, recorded in its comment)
+- Run on 1ce8458e with Claude Code 2.1.333.
+- A fresh `claude -p` bypass lead session listed 0 `mcp__` tools. The control on main at df841296 listed 5.
+- `claude mcp get` showed the servers Rejected, also in an untrusted copy of the settings.
+- The live checker and `shell-builder`, spawned from a fresh session, listed 43 and 5 tools.
+
+### The end review (`/mattpocock-skills:code-review`, Standards and Spec)
+- Fixes went one builder per area, each resumed in its own worktree. Among them: S6 ignored PowerShell order, the discard rule existed in two drifted copies, and the Compact instructions lacked their marker.
+- The path-dependent suites passed from a checkout at a spaced path under the temp folder, at 8b02d9f4 and again at 9375664f.
+- The test runner ran CI's full list at 9375664f: cargo 4946 passed and 7 ignored, `pnpm test` 8534, `test:claude` 2415, and the tauri build.
+
+### The pre-merge review
+`/code-review high` ran **five rounds**:
+- **Rounds 1 and 2:** 6 and 8 findings, the fixes resumed to the ticket builders, and each guard delta re-read by `marshell-reviewer`.
+- **Round 3:** 10 findings, two of them Important. The lead stopped and asked the owner, per the pre-merge skill.
+- **Round 4:** 7 findings, three of them Important. The owner ruled on the ask design.
+- **Round 5:** 9 findings, recorded only.
+
+Its fix rounds kept reopening the guards: three regressions came out of round 3's heredoc fix alone, each caught by `marshell-reviewer` before the merge.
+
+Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twice on Rust timing tests the branch doesn't touch (`agents::tests::tree::run_*_timeout_ends_the_whole_process_tree`, `new_creates_then_fills`), then passed at ec7bd7c6 in 32 min.
+
+### Filed
+- **#265, known limits:** many comments of 2026-12-01. **Fix first:** round 5's item 1 (comment 7317616813). A heredoc fed to a wrapped shell takes the next shell's body, so a role's git guard passes what `main` refused.
+- **#275, leftovers** (needs-triage):
+  - a SessionStart flake risk;
+  - safe-side false refusals;
+  - README's new-PC steps unverified;
+  - the S7 `+refspec` gap;
+  - the CI flakes;
+  - review nits.
+
+### Friction (2026-12-01)
+- **Guard parser fix rounds did not converge** ([0005](../sim/0005-text-guards-get-bypassed.md), [0016](../sim/0016-prose-review-rounds-do-not-converge.md)): five pre-merge rounds, each finding new edge forms in `git-calls.mjs` and S6.
+- **`marshell-reviewer` built probe git repos through a node script** that its git guard would refuse from the shell, and stopped when the guard refused a direct `git init` ([0010](../sim/0010-scouts-cannot-build-probe-fixtures.md)).
+- **#269's builder ran vitest in a copy whose `node_modules` was a junction**, and pnpm's pre-run install through it emptied the builder's own worktree `node_modules` ([0011](../sim/0011-agents-write-into-shared-places.md)).
+- **#268 and #269 stayed open briefly** although the PR body had `Closes` lines: GitHub's auto-close lagged.
