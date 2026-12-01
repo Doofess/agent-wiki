@@ -383,4 +383,18 @@ The lead's reading against marshell's decisions (not put to the user): marshell'
   - Pre-existing: the API refusal "A sign-in or update tab …".
 - **The user decided** (2026-12-01, recommended options): fix only the brace regression, and after round 3 anything new in the guard goes to #265 unless it's Critical; route-cargo drops `allow` entirely and only rewrites, since 2.1.333 applies a rewrite with no decision; `git rm -f` stays allowed (#265). The lead also had the sign-in string fixed (core-builder, 78cbdd44, merged as ac21a134).
 - **Brace rule churn:** 34be39d8 counted a brace only at a token's edge, and bb634000 added `)` and nested braces. `marshell-reviewer` then found that `| %{git …}` and `?{…}` pass (the edge list missed `%` and `?`), plus the compact forms `}else{` and `catch{`. That's the third regression in a row on the PowerShell brace reader. **The user decided** (recommended option): flip the rule. A `{` opens a script block unless it directly follows `@`, `$` or `/`, and then it and its partner `}` are text. This is evidence for claude-setup [sim 0005](../claude-setup/sim/0005-text-guards-get-bypassed.md): character lists keep missing a case, and a rule that names the few text forms is shorter.
+- ff58a397 (the owner's rule) passed `marshell-reviewer`. Merged as **0c7ecdc2** (1357 tests). CI passed on 53ee2d9d.
+- **Pre-merge round 3** (head 0c7ecdc2): 7 findings, all confirmed, none Critical, so all went to #265 under the user's rule.
+  - The merger's main check follows the wrong folder after `(cd …)` or `env -C`; it yields a local commit only.
+  - False refusals: `find . -name git` and `xargs grep -l git`.
+  - Unrouted forms: `pnpm exec cargo`, `exec cargo`, `pnpm --dir`.
+  - `nice -n` (already ruled).
+  - Monitor's `ws` form is refused, though no roster agent has Monitor.
+  - Read-only cargo commands wait on the lock.
+  - Also seen in use: the merger's `git push … 2>&1 | tail` was refused.
+- The rounds' arc for claude-setup [sim 0005](../claude-setup/sim/0005-text-guards-get-bypassed.md):
+  - round 1: 10 guard findings;
+  - round 2: 10 (one regression from round 1's fix);
+  - the brace rule then regressed twice more before the user set a rule that names the text forms;
+  - round 3: 7, all outside the promise or friction.
 - The test runner's turn-limit friction matches claude-setup [sim 0008](../claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md) attempt 3. Marshell's `test-runner.md` already says to wait for the completion notice after the 180 s move to the background, and it still polled until its 40 turns ran out.
