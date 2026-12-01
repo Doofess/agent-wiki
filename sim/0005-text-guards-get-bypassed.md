@@ -88,3 +88,12 @@ opened: 2026-11-29
 - provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
 - observed: due at the next marshell PR that changes a guard's parser.
 - status: current
+
+## Attempt 10 (2026-12-01, marshell)
+- what: in marshell's git reader (`.claude/hooks/git-calls.mjs`, with `shell-words.mjs`), the guards fail closed when the heredoc stripper (`stripBodies`) and the tokenizer disagree about a `<<`. That covers a `<<` the stripper opens that the tokenizer doesn't read as a redirect word of a command: one in a comment, inside an open `${…}`, in a quoted word outside `$(…)`, or in a blanked PowerShell `<# #>`. Such a command gets a can't-read problem, so the roles refuse and S10 does what it does with a readGit problem. A `<<` inside `$(…)` or backticks stays with the substitution's reading. Built by `setup-writer` on #265 item 1's branch, on top of the tie-each-body-to-its-segment fix. Matched here, as attempts 5 and 8 of [0007](0007-text-guards-refuse-ordinary-commands.md) were, because it trades one more contextual reading for a refusal.
+- why: #265 item 1 (comment 7317616813), a regression of PR #274's heredoc queue. Its fix (`403d9bfe`, then `cfb2780a`) drew two `marshell-reviewer` rounds, and each found a narrow new path that `main` refused: round 1 `| bash;#<<A` and `bash -s"$(true <<A…)"`, round 2 `| bash -s${x:+<<A}` and PowerShell `| bash <# <<A #>`. Every one came from the two readers disagreeing. The lead took the design to the owner under `CLAUDE.md`'s Flow rule, and the ruling is recorded on #265 (comment 7320257918).
+- predicted: `marshell-reviewer`'s next review of the heredoc reading, and the fix PR's pre-merge review, find no `<<` form where the two readers disagree that passes a role or S10 while `main` refuses it. The known cost is a false ask or refusal on odd honest text, such as an arithmetic `<<`. Claude Code's `git commit -m "$(cat <<'EOF' …)"` form is unchanged.
+- accepted: yes, by the user, 2026-12-01 ("Fail closed (Recommended)").
+- provenance: marshell, lead, claude-opus-5-5. The branch `fix-heredoc-wrapped-shell` off Doofess/marshell@d39a398b, with the builder's branch at `cfb2780a`.
+- observed: due at `marshell-reviewer`'s re-review of the fail-closed build, and at the fix PR's pre-merge review.
+- status: current
