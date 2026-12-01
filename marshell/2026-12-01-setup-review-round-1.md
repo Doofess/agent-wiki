@@ -159,3 +159,4 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
 - Left in place:
   - #272's worktree `agent-a0b0e9cebacc12d08`, locked by a running `claude` process (PID 58960);
   - the integration worktree `setup-review-r1`, which was this session's own folder.
+- PID 58960 was the lead's own session (started 13:03), so its lock lifts when that session exits. Also still there on 2026-12-01 after the user pulled `main` to d39a398b: the scout's worktree `agent-a8a2332c034a0d12e` (branch `research-mcp-disable`), the local branches `worktree-agent-a0b0e9cebacc12d08` and `worktree-agent-a8a2332c034a0d12e`, and the remote branches `origin/setup-review-r1` and `origin/research-mcp-disable`. All of them were merged into `main` and clean.
