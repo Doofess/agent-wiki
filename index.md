@@ -20,6 +20,10 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [2026-11-28 Claude Code setup rebuild (PR #232)](marshell/2026-11-28-claude-code-setup-pr-232.md): what was built, the user's token-cost stance, open items, and the per-session Workflow-tool rule.
 - [Live-check, worktree and build lessons](marshell/live-check-and-worktree-lessons.md): findings about real CLI homes, WSL checks, cargo and worktrees, the worktree guard, and review tooling, each dated.
 
+## omnichannel-platform
+
+- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78 (private repo, ruleset with an admin bypass on pull requests, Matt's plugin off, five agents, superpowers vendored).
+
 ## claude-setup
 
 - [2026-11-29 agent workflow overhaul](claude-setup/2026-11-29-agent-workflow-overhaul.md): the clean slate, then the grilling decisions behind spec #75 and its four tickets.
