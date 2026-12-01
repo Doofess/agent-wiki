@@ -369,4 +369,18 @@ The lead's reading against marshell's decisions (not put to the user): marshell'
   - `marshell-reviewer` sent it back: one Important (a quoted redirect target such as `>"$HOME/.bashrc"` still got route-cargo's `allow`) and one Minor (an apostrophe in a PowerShell comment or here-string hid a later `{git …}`). The writer, resumed in its worktree, fixed both in c3d22e3b with one code-only scan in `shell-words.mjs` (1345 tests).
   - The scoped re-review passed. Its two Minors (a `#` after `}` taken for a comment, in PowerShell and in Bash) are crafted forms and went to #265.
   - The lead's ruling, also in #265: the merger's `rebase --onto` and `commit --amend` stay allowed. They touch committed history, which the reflog recovers and which can't reach origin without a forced push.
+- **Merged** 53ee2d9d (the hooks fix, by the `merger`; 1345 tests). Pre-merge review **round 2** on 53ee2d9d: 10 findings.
+  - Confirmed by the lead's probe:
+    - route-cargo's `allow` covers `cargo publish` and `RUSTC_WRAPPER=… cargo`;
+    - a new hole from round 1's own brace fix-up: PowerShell `git reset HEAD@{1} --hard` passes;
+    - `git rm -rf .` passes;
+    - `nice -n 5`/`wsl -d` wrappers hide git;
+    - the reviewer may run `git diff --output`.
+  - Wrong:
+    - the live checker's `tools:` hides its MCP tools (#262's live proof showed them);
+    - the builder files cite a missing "Areas and ownership" heading (it's #250's own section).
+  - Already in #265: pnpm global options and `-j 4`.
+  - Pre-existing: the API refusal "A sign-in or update tab …".
+- **The user decided** (2026-12-01, recommended options): fix only the brace regression, and after round 3 anything new in the guard goes to #265 unless it's Critical; route-cargo drops `allow` entirely and only rewrites, since 2.1.333 applies a rewrite with no decision; `git rm -f` stays allowed (#265). The lead also had the sign-in string fixed (core-builder, 78cbdd44, merged as ac21a134).
+- **Brace rule churn:** 34be39d8 counted a brace only at a token's edge, and bb634000 added `)` and nested braces. `marshell-reviewer` then found that `| %{git …}` and `?{…}` pass (the edge list missed `%` and `?`), plus the compact forms `}else{` and `catch{`. That's the third regression in a row on the PowerShell brace reader. **The user decided** (recommended option): flip the rule. A `{` opens a script block unless it directly follows `@`, `$` or `/`, and then it and its partner `}` are text. This is evidence for claude-setup [sim 0005](../claude-setup/sim/0005-text-guards-get-bypassed.md): character lists keep missing a case, and a rule that names the few text forms is shorter.
 - The test runner's turn-limit friction matches claude-setup [sim 0008](../claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md) attempt 3. Marshell's `test-runner.md` already says to wait for the completion notice after the 180 s move to the background, and it still polled until its 40 turns ran out.
