@@ -21,6 +21,12 @@ Step 3 of the [agent workflow rollout](../shared/agent-workflow-rollout.md). It 
 - **2026-12-01, the user (recommended option):** the closing `/setup-review` gets 3 rounds, as for marshell and claude-setup.
 - **2026-12-01, the user (recommended option):** this PC's gaps are fixed now. The lead created `.claude/settings.local.json` with `syncClaudeAiSkills` and `syncClaudeAiPlugins` false (the clone had none, and no `node_modules` either), ran `setup:kotlin-lsp` and `pnpm install` in the main checkout, and installed gitleaks with winget after the project's pre-commit hook refused a wiki commit without it (the hook judges whichever repo a commit targets).
 
+## Matt's plugin (2026-12-01)
+
+- **Built:** PR #239 by `worker` on branch `setup/matt-plugin` (head bb9fdfac): the `enabledPlugins` line in `.claude/settings.json`, a `tools.md` bullet, a WORKLOG entry and the manifest.
+- **Six hook tests fail on this PC on main itself** (85977d78, `pnpm test:hooks`: 242 pass, 6 fail, confirmed by the lead): `guard-bash` "denies an absolute path outside cwd", three `lib.resolveRepo` cases (a leading `cd`, `git -C`, Git Bash `/c/...` paths) and two `pre-commit: target repo` cases (the worktree a leading `cd` names, `/c/...` paths). All are path handling; CI runs `pnpm test:hooks` too. Not diagnosed yet; a grilling agenda item, since the pre-commit hook may judge the wrong repo on this PC.
+- **Pre-merge review round 1** (`/code-review high`, bb9fdfac): 7 findings. Checked against the plugin: the phase skills the bullet names carry `disable-model-invocation: true` in 1.3.1; tdd, diagnosing-bugs, pr, code-review, research, prototype, codebase-design, domain-modeling, grilling, writing-for-agents and a few others stay model-invocable. A bare `code-review` still runs the built-in (engine facts). **The user decided** (recommended options): the overlap of Matt's model-invocable skills with superpowers stays until the grilling; a session-start warning for a clone with the plugin enabled but not installed goes to the rollout spec. Prose fixes (the `tools.md` header names the exception, `CLAUDE.md:53`'s "no install" sentence removed, the WORKLOG entry's verification and references) went back to the resumed worker.
+
 ## The setup against the global layer (as of Doofess/omnichannel-platform@85977d78; read 2026-12-01 by an Explore agent)
 
 The grilling agenda. Line numbers are in the project's files at that commit; "judgement" marks the agent's reading.
