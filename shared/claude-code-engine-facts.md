@@ -140,3 +140,10 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - A PreToolUse hook's `updatedInput` for a Bash call is applied when the hook returns **no** `permissionDecision`: with marshell's cargo lock held by a background command, `cargo --version && echo mixed-done` (routed by `route-cargo.mjs`, which answers `allow` only for an all-cargo command and no decision otherwise) printed "Waiting for the cargo lock, held by PID …", ran after 24 s and echoed. So a router can rewrite without auto-approving the rest of a compound command. Source: [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
 - A hook in project `settings.json` and agent files in `.claude/agents/` merged into the session's own worktree take effect in the running session without a restart (marshell, 2026-12-01: new agent types and the cargo router applied as soon as their merges landed in the lead's checkout).
 - A subagent's preloaded `skills:` arrive as invocation blocks before its task; asked to "list the preloaded skills", two Sonnet agents answered "none" and corrected it when asked to quote the skill's first sentence. Prove a preload by quoting, not listing.
+
+## Local settings in a worktree (2.1.333, probed 2026-12-01 by engine-scout, source: [notes](notes/claude-code/2026-12-01-worktree-local-settings-automemory.md))
+
+- **A worktree session reads only its own local settings.** A session whose cwd is a git worktree reads that worktree's `.claude/settings.local.json`. The main checkout's file, and so its `autoMemoryDirectory`, does not apply; the session falls back to the default memory folder under the main checkout's project key.
+- **`settings.local.json` is found from the project cwd** (read from the binary). There is no lookup through the git common dir. `.worktreeinclude` copies gitignored matches into worktrees Claude Code creates.
+- **Not probed:** whether `isolation: worktree` subagents use auto-memory.
+
