@@ -147,3 +147,12 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **`settings.local.json` is found from the project cwd** (read from the binary). There is no lookup through the git common dir. `.worktreeinclude` copies gitignored matches into worktrees Claude Code creates.
 - **Not probed:** whether `isolation: worktree` subagents use auto-memory.
 
+
+## Language servers, MCP config and agents in a worktree session (2.1.333, observed 2026-12-01 by omnichannel-platform's lead)
+
+- **Language servers are per session, shared by subagents.** In omnichannel-platform's lead session (in the `agent-rollout` worktree), the TypeScript bridge (node, 57 MB) and the Kotlin `intellij-server` (330 MB) both ran as children of the session's `claude.exe` (Get-CimInstance parent PIDs), not of any subagent. So splitting builders by language keeps each builder's own work in one language but doesn't stop both servers running together once any agent touched each language. Omnichannel-platform's owner kept its language split anyway ([rollout page](../omnichannel-platform/2026-12-01-agent-workflow-rollout.md)).
+- **A worktree session also reads the `.mcp.json` of the folders above it.** The worktree's own `.mcp.json` listed only `whatsapp_biz`, yet the session loaded `context7`, which `claude mcp get context7` reported as "Project config (shared via .mcp.json)": it came from the main checkout one folder up, still on main. Under bypass mode it was approved without a prompt (compare [sim 0018](../sim/0018-a-contract-test-pins-text-not-effect.md)).
+- **MCP server instructions reach every subagent**, including agents with no MCP tools: the session's servers' instruction blocks arrived in each roster agent's context in #264's live proof, without their tools.
+- **Subagents read the lead's `CLAUDE.md`**, from the session's folder, not from their own isolated worktree's copy (#264's live proof).
+- **New agent definitions load without a restart:** after `.claude/agents/` changed on the checked-out branch, the session announced the new agent types and dropped the removed ones, twice on 2026-12-01.
+- **A stopped background agent can't be resumed:** SendMessage to it returns "was stopped and was not resumed"; its committed work stays in its worktree, and a fresh agent can continue from its branch.
