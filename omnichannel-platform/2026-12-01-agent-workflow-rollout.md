@@ -13,6 +13,14 @@ Step 3 of the [agent workflow rollout](../shared/agent-workflow-rollout.md). It 
 - **This PC:** the SessionStart note said `.claude/settings.local.json` lacks the `syncClaudeAiSkills` and `syncClaudeAiPlugins` keys and kotlin-lsp 271.2085.0 is not installed.
 - **The global layer:** claude-setup's main at Doofess/claude-setup@3a7845e.
 
+## Decisions
+
+- **2026-12-01, the user:** the desktop's existing clone is the working copy; it matched GitHub's `main` (the user asked whether it had been cloned fresh, and the lead showed both at 85977d78).
+- **2026-12-01, the user (recommended option):** Matt's plugin is turned on in its own small PR first, as marshell's PR #235 did, then `install.ps1 -Project` runs for this clone.
+- **2026-12-01, the user:** slice 2's queue (Q4 to Q12) pauses until the setup overhaul finishes, "and then we change the future planning to match the new setup better. as asked for Marshell". The road-map rework is part of this step's grilling, as in marshell's.
+- **2026-12-01, the user (recommended option):** the closing `/setup-review` gets 3 rounds, as for marshell and claude-setup.
+- **2026-12-01, the user (recommended option):** this PC's gaps are fixed now. The lead created `.claude/settings.local.json` with `syncClaudeAiSkills` and `syncClaudeAiPlugins` false (the clone had none, and no `node_modules` either), ran `setup:kotlin-lsp` and `pnpm install` in the main checkout, and installed gitleaks with winget after the project's pre-commit hook refused a wiki commit without it (the hook judges whichever repo a commit targets).
+
 ## The setup against the global layer (as of Doofess/omnichannel-platform@85977d78; read 2026-12-01 by an Explore agent)
 
 The grilling agenda. Line numbers are in the project's files at that commit; "judgement" marks the agent's reading.
