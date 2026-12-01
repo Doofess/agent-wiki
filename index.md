@@ -4,7 +4,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 
 ## SIM records
 
-One flat store for every project (`sim/`), one record per root cause; each attempt's provenance names its project. Read every record before offering an environment fix and at every retro. Layout and rules since 2026-12-01: [SIM records](shared/sim-records.md).
+One flat store for every project (`sim/`), one record per root cause; each attempt's provenance names its project. Read every record before offering an environment fix and at every retro. The procedure is the `chief-of-staff` skill's `sim-records.md`; the design's history and the paper comparison are [SIM design history](shared/sim-design-history.md).
 
 - [0001 a bare skill name runs Claude Code's built-in](sim/0001-bare-skill-name-runs-the-builtin.md): skills, code-review, collisions.
 - [0002 the model works around user-only phase skills](sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro, grill-with-docs.
@@ -28,7 +28,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 
 ## Shared
 
-- [SIM records](shared/sim-records.md): the paper (arXiv 2611.18856) against our implementation, and the user's 2026-12-01 decisions: one flat `sim/`, read all, accepted attempts only, observed at the predicted event.
+- [SIM design history](shared/sim-design-history.md): the paper (arXiv 2611.18856) against our implementation, and the user's 2026-12-01 decisions: one flat `sim/`, read all, accepted attempts only, observed at the predicted event.
 - [Agent workflow rollout](shared/agent-workflow-rollout.md): the order projects get the new setup, and why (2026-11-29).
 - [Claude Code engine facts](shared/claude-code-engine-facts.md): engine behaviour proven by probes, with version and date (subagents, skills, project config, mod surfaces).
 - [Desktop health baseline](shared/desktop-health-2026-10.md): the desktop PC's 2026-10-09 health pass, its open items and what was changed.

@@ -81,7 +81,7 @@ The remaining nits (33 in all, two of them duplicates of #84 and of #81 item 5):
 
 ## Declined offers
 
-Offers the user declined, moved out of the SIM records on 2026-12-01 (attempts there hold accepted changes only; see [SIM records](../shared/sim-records.md)).
+Offers the user declined, moved out of the SIM records on 2026-12-01 (attempts there hold accepted changes only; see [SIM records](../shared/sim-design-history.md)).
 
 - **Builders and the merger get the scout's gh rule** (offered 2026-11-30), for [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md):
   - what: offered: give builders and the merger #81 item 2's scout rule (git and gh count only where a command starts), in #95.

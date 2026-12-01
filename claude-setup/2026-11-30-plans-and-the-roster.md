@@ -76,7 +76,7 @@ On 2026-11-30 the user asked to work on the open follow-ups. #119 was split unde
 
 ## Declined offers
 
-Offers the user declined, moved out of the SIM records on 2026-12-01 (attempts there hold accepted changes only; see [SIM records](../shared/sim-records.md)).
+Offers the user declined, moved out of the SIM records on 2026-12-01 (attempts there hold accepted changes only; see [SIM records](../shared/sim-design-history.md)).
 
 - **A repeated review finding keeps its earlier verdict** (offered 2026-11-30), for [sim 0016](../sim/0016-prose-review-rounds-do-not-converge.md):
   - what: in `pre-merge-review` step 4, a finding that repeats one judged in an earlier round keeps that verdict, citing the round, with no re-check unless the lines it names changed.

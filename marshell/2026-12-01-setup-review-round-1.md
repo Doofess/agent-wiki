@@ -38,7 +38,7 @@ Several factors found the same problem, so the 17 important findings come to 11.
 4. **New PC:** a New PC section in README's Develop (pnpm through corepack, the MSVC build tools, PowerShell 7, `install.cmd -Project <clone>`); the SessionStart note warns when the clone has no commit identity or no project-scope plugin install; a generic claude-setup issue for `-Project` to set the identity (filed as Doofess/claude-setup#136).
 5. **The leftover `agent-rollout` folder** (only `node_modules`, 642 junctions all inside it) is deleted once the peer session `agent-rollout-ee` has ended.
 6. **Auto-memory:** the `skillOverrides` line dropped; the status-line rule kept without a file name. Done the same day.
-7. **SIM records to `shared/sim/`:** answered yes, then overtaken the same day by the user's decision in claude-setup: one flat `sim/` store ([SIM records](../shared/sim-records.md)).
+7. **SIM records to `shared/sim/`:** answered yes, then overtaken the same day by the user's decision in claude-setup: one flat `sim/` store ([SIM records](../shared/sim-design-history.md)).
 8. **The docs writer** loses `context7`, `microsoft-learn` and the Rust after-edit hook; the setup writer keeps the servers; the contract test narrows.
 9. **`SCOPE.md` lines 9-10** (the user's file) become "The research notes in `docs/research/` for the work at hand" and "`docs/PLAN.md`, only where a ticket changes a binding rule"; the contract test's sweep for the retired method reads `SCOPE.md`.
 10. **Discards of uncommitted work** (`checkout -- <path>`, `restore` without `--staged` and the like) are refused in every session, the lead and general-purpose agents included.

@@ -1,4 +1,4 @@
-# SIM records: the paper and our implementation
+# SIM design history: the paper and our implementation
 
 How the agents' self-improvement memory follows arXiv 2611.18856, "Self-Improvement Memory Enables Continual Recursive Self-Improvement" (Yu et al., submitted 2026-11-13). History of the design, with dates. The procedure itself lives in the `chief-of-staff` skill (Doofess/claude-setup, `skills/chief-of-staff/`).
 
