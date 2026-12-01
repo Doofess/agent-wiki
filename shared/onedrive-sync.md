@@ -26,3 +26,18 @@ Which parts of the setup sync between the user's PCs through OneDrive, and why. 
 5. **Keybindings:** kept in step with `<OneDrive>\Claude\keybindings.json`, the newer copy winning at each install. There's no file link, because Developer Mode is off.
 
 Built as Doofess/claude-setup#143 (installer-dev). The marshell and omnichannel-platform leads were told the same day.
+
+## Built, merged and installed (2026-12-01)
+
+- **What merged:** Doofess/claude-setup#143, #144 and #145 merged as Doofess/claude-setup@1fe3d52 (PR #146, four review rounds). Round 4's edge cases are #147 (ready-for-agent). One of them is a drive-root memory value making the first sync copy the whole drive.
+- **The desktop's first sync:**
+  - `install.ps1` created and pinned `OneDrive\Claude`, and copied claude-setup's 7 memory files;
+  - `install.ps1 -Project C:\dev\Airport` (marshell) copied 19 files and 19 index lines, with no clash;
+  - omnichannel-platform had no memory yet;
+  - keybindings went up from this PC.
+  `-Check`: OneDrive folder pinned, Shared memory set in 3 clones, Keybindings in step, Memory conflicts none. The shared folder holds 26 files, with 25 index lines.
+- **What remains:**
+  - sessions load the shared memory after a restart;
+  - the laptop picks it up at its next `install.ps1`, and `-Project` for each of its clones;
+  - the old per-PC folders stay in place, untouched.
+
