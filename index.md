@@ -23,6 +23,8 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0015 the plan chain does not route work to the roster](sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
 - [0016 review fix rounds on prose rules do not converge](sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds.
 - [0017 review fix rounds respawn builders from scratch](sim/0017-fix-rounds-respawn-builders-from-scratch.md): builders, fix rounds, SendMessage, worktree tidy, tokens.
+- [0018 a contract test pins a setting's text, not its effect](sim/0018-a-contract-test-pins-text-not-effect.md): contract tests, disabledMcpjsonServers, bypass mode, the gate's exit status.
+- [0019 a fresh clone lacks per-clone state the setup assumes](sim/0019-a-fresh-clone-lacks-per-clone-state.md): commit identity, project-scope plugin install, new PC, install.ps1 -Project.
 
 ## Shared
 
@@ -33,6 +35,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 
 ## marshell
 
+- [2026-12-01 setup-review round 1](marshell/2026-12-01-setup-review-round-1.md): 43 confirmed findings on df841296 (11 important problems: MCP servers in the lead, the gate failing open, guard reach, the test runner, new-PC state), the facts gathered, the user's 18 grilling decisions and the SIM attempts; claude-setup#136.
 - [2026-11-30 agent workflow rollout](marshell/2026-11-30-agent-workflow-rollout.md): step 2 of the rollout. The starting state at f3d163f2, the user's ruling that marshell keeps its setup committed, Matt's per-repo setup (0ed4eb0c) and the grilling's decisions: road map as GitHub issues, product-area builders, superpowers removed, a live-checker agent, the switch before phase 8.
 - [2026-10 phases 1 to 5](marshell/2026-10-phases-1-to-5.md): the rename (2026-10-09), CI and branch protection, the 2026-10-16 roadmap decisions, slices 2a to 5d with their PRs and open leftovers.
 - [2026-11 slices 6m to 7d](marshell/2026-11-slices-6m-to-7d.md): the Doctor (7a to 7d), Copilot CLI (6n1 to 6n3), the launcher and menu (6o, 6p), the History copy guard (6s); unjudged rulings and open leftovers.

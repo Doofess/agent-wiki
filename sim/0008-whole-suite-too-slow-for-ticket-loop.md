@@ -39,3 +39,12 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296 (PR #264 merged).
 - observed:
 - status: current
+
+## Attempt 5 (2026-12-01, marshell)
+- what: attempt 4's rule reaches the rest of marshell's roster: one line in `ticket-loop` (all builders and writers), `merger.md`, `marshell-reviewer.md` and the `marshell-live-check` skill says a call still running at 180 s moves to the background, and its output file is never read before the completion notice. Pinned by the contract test beside its cargo-lock assertion. In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 (Speed and cost, Drift; [the round's page](../marshell/2026-12-01-setup-review-round-1.md)). Those files told agents to run cargo "in the foreground", but a fresh worktree's `cargo test -p marshell-core` passes 180 s every time seen, longer behind the one-slot cargo lock, so each agent improvised and polled. Claude Code 2.1.333 still has the cap.
+- predicted: in the first spec built after this lands, no builder, merger, reviewer or live checker transcript shows a read of a running check's output file, and none stops at its turn limit while waiting on one.
+- accepted: yes, by the user, 2026-12-01 ("Rule in all four").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current

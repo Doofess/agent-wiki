@@ -61,3 +61,12 @@ opened: 2026-11-29
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
 - observed:
 - status: current
+
+## Attempt 7 (2026-12-01, marshell)
+- what: marshell's shell guard rule S6 (no dev app outside scratch homes) reads through the cargo-lock wrapper (`node <path>/cargo-lock.mjs pnpm tauri dev`), and route-cargo's refusal for a `tauri dev` command points at `live-check.ps1` instead of the bare wrapper. Payload tests for the wrapped form in Bash, PowerShell and Monitor. Kept inside the guards' promise: the user's 2026-12-01 rulings on #264 stand (crafted forms go to #265; the PowerShell brace rule; no new parsing beyond the wrapper). In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 (Correctness, Safety; [the round's page](../marshell/2026-12-01-setup-review-round-1.md)). The wrapper is the form `AGENTS.md:40` gives other CLIs and the hint route-cargo prints, so it is the obvious next command after a refusal, and it started the dev app with no S6 check.
+- predicted: marshell's setup-review round 2 finds no plain or obvious-retry form that starts the dev app past S6. Any S6 finding is a crafted form (to #265) or a false refusal.
+- accepted: yes, by the user, 2026-12-01 ("Patch inside the promise").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current

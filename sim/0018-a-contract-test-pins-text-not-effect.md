@@ -1,0 +1,14 @@
+---
+id: 0018
+name: a contract test pins a setting's text, not what the engine does with it
+opened: 2026-12-01
+---
+
+## Attempt 1 (2026-12-01, marshell)
+- what: two of marshell's settings get a test of their effect beside the text pin. (a) `.claude/settings.json` lists the three `.mcp.json` servers in `disabledMcpjsonServers`; the contract test asserts every `.mcp.json` name is listed, and a live check in a fresh bypass-mode lead session confirms no project server loads while each roster agent still gets its inline servers. (b) The pre-merge gate's command no longer swallows its exit status; the contract test asserts that, and a payload test with the gate's script missing expects a refusal. `CLAUDE.md:128` and `AGENTS.md:84` are corrected to match. In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 ([the round's page](../marshell/2026-12-01-setup-review-round-1.md)), four factors. #251's contract test checked that `settings.json` held no MCP approval keys and that the gate had `onFailure: block`, and both passed while neither held: Claude Code 2.1.333 approves pending project servers by itself under `bypassPermissions` with `skipDangerousModePermissionPrompt` (both set on the desktop), and the gate's `; exit 0` meant `onFailure` never fired. The scout's note `docs/research/2026-12-01-mcp-disable.md` (branch `research-mcp-disable`, e7a848b5) read the disable order in the binary.
+- predicted: after the fix merges, the lead's first session in marshell lists no `mcp__webview`, `mcp__context7` or `mcp__microsoft-learn` tools, the live checker and a builder still list theirs, and marshell's setup-review round 2 finds no setting whose test passes while its effect is missing.
+- accepted: yes, by the user, 2026-12-01 ("Fail closed"; the shared summary for the MCP fix).
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current

@@ -30,3 +30,12 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
 - observed:
 - status: current
+
+## Attempt 4 (2026-12-01, marshell)
+- what: in marshell, five reach gaps closed. (a) `guard-shell.mjs` (S1 to S9) is wired on `Bash|PowerShell|Monitor` and reads Monitor's command as Bash, as the git guard and route-cargo already do. (b) The pre-merge gate's project command loses `; exit 0`, so a missing python or `gate.py` trips `onFailure: block`; the SessionStart note names the cause. Unlike claude-setup's own gate (attempt 1), marshell's fails closed: the PC never installs from marshell. (c) S6 covers every start of the app (`tauri dev`, `marshell-app` run directly, `marshell new|focus --start`) and requires the full scratch set `AGENTS.md` lists. (d) `marshell uninstall` with `--yes`, `-y` or piped input is refused in every session, whatever the env. (e) S4 and the Read deny list cover `~/.gemini/oauth_creds.json` and `~/.qwen/oauth_creds.json`. In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 (Toolset load, Correctness, Safety, Drift; [the round's page](../marshell/2026-12-01-setup-review-round-1.md)). The lead and general-purpose agents hold Monitor; the gate's `; exit 0` made #250's fail-closed decision false while the contract test passed; S6 knew one start form and four variables; uninstall writes Antigravity's, Codex's skill and the WSL distros' files, which no variable but `USERPROFILE` (or none, for WSL) redirects; the credential lists named two of the five CLIs.
+- predicted: marshell's setup-review round 2 finds no shell-running tool outside `guard-shell`'s matcher, no guard hook that lets a command through when it can't run, no app start or uninstall form past S6 that an honest agent would type, and no CLI sign-in file outside S4.
+- accepted: yes, by the user, 2026-12-01 ("Fail closed"; "Patch inside the promise"; "Every app start, full set"; "Refuse it always").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current

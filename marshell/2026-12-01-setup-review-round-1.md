@@ -1,0 +1,77 @@
+# 2026-12-01: setup-review round 1 (marshell)
+
+The first of marshell's three setup-review rounds (decided 2026-11-30, [the rollout](2026-11-30-agent-workflow-rollout.md)), run by the user with `/setup-review round 1 spec 250` on Doofess/marshell@df841296, the merge of PR #264.
+
+## The run
+
+- 19 agents, none failed: 8 Opus factor reviewers, 8 Sonnet verifiers, 2 snapshot agents, 1 report writer. About 34 minutes, about 2.65M subagent tokens, 705 tool uses.
+- 50 findings raised, 43 confirmed (17 important, 26 nit), 7 refuted. All five of the Matt Pocock workflow fidelity factor's findings were refuted; that factor noted it could not check builder preloads, AskUserQuestion, a re-run of `/setup-matt-pocock-skills` or the retro rate without spawning agents or reading session history.
+- Integrity: the tree was already dirty at the start (an untracked `pf-ctrlshifttab-state.png`), and nothing changed during the run.
+- The report was written to the desktop's temp folder (`%TEMP%\setup-review\setup-review-Airport-round-1-20261201-122016.md`). It is not durable; the spec carries the evidence.
+
+## The important findings: 11 problems
+
+Several factors found the same problem, so the 17 important findings come to 11.
+
+1. The lead loads all three `.mcp.json` servers (48 tools). Bypass mode plus `skipDangerousModePermissionPrompt` approves pending project servers, so removing the approval keys in #251 changed nothing. #250's stories 24 and 25 unmet; `CLAUDE.md:128` and `AGENTS.md:84` false; the contract test green. (Toolset load, Correctness, Drift.)
+2. The pre-merge gate's command ends in `; exit 0`, so a missing python or `gate.py` exits 0 and `onFailure: block` never fires: fail-open, against #250's decision. (Correctness, Safety, Drift.)
+3. `guard-shell.mjs` (S1 to S9) is wired on `Bash|PowerShell` only; the lead and general-purpose agents hold Monitor. (Toolset load, Safety.)
+4. S6 misses `pnpm tauri dev` behind the cargo-lock wrapper, the form `AGENTS.md:40` gives other CLIs and route-cargo's Monitor refusal hints at. (Correctness, Safety.)
+5. S6 does not cover `marshell uninstall --yes`, which edits real CLI configs. (Safety.)
+6. The credential guards miss Antigravity's `~/.gemini/oauth_creds.json` (present on the desktop) and Qwen's. (Safety.)
+7. The scout has `omitClaudeMd: true`, so the global outside-text rule doesn't reach it, while it reads web pages with Bash and a push. (Context focus, Safety.)
+8. `test-runner.md` still had `maxTurns: 40` and the old wait line: [sim 0008](../sim/0008-whole-suite-too-slow-for-ticket-loop.md) attempt 4 was accepted but not yet built. (Speed and cost, Drift.)
+9. `ticket-loop`'s shared-file list leaves out core's `lib.rs` and `paths`, `crates/core/tests/`, `src-tauri/src/main.rs` and more, so a builder would report those edits as another builder's. (Context focus.)
+10. A fresh clone has no commit identity; the desktop works only through `C:\dev\Airport\.git\config`. (Reproducible.)
+11. Matt's plugin is never installed for a new clone, and nothing in marshell says to run `install.ps1 -Project`. (Reproducible.)
+
+## Facts gathered during the grilling (2026-12-01)
+
+- **MCP servers** (scout, note `docs/research/2026-12-01-mcp-disable.md` on branch `research-mcp-disable` at e7a848b5, from df841296, pushed; binary and docs read, no live run): in Claude Code 2.1.333 a name in `disabledMcpjsonServers` is "rejected" before the bypass auto-approval step, which runs only for pending servers; the docs say the list blocks a server in every permission mode. Inline agent `mcpServers` get scope "agent" and skip the list (a bare string entry would not). Copilot CLI 1.0.106 and Qwen Code 0.26.5 read no MCP key from `.claude/settings.json`. `enableAllProjectMcpServers: false` does nothing under bypass. Still open, with an acceptance check proposed in the note: the list in an untrusted folder, and inline servers beside a disabled name, live.
+- **What the marshell binaries write** (Explore, as of df841296): `marshell uninstall` writes each CLI's hooks, skill and instruction copies. `MARSHELL_CLAUDE_SETTINGS`, `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `QWEN_HOME` and `COPILOT_HOME` redirect parts of it; Codex's `~/.agents` skill and every `~/.gemini` path move only with `USERPROFILE`; the WSL distros' files can't be redirected at all. Without `--yes` it reads stdin and treats end of input as no. `marshell new|focus --start` launches `marshell-app` with the caller's env. The app creates `~/Marshell` at start and writes CLI configs only through preview and apply in the UI. Tests call uninstall in-process, never the binary; the release smoke test refuses to run off GitHub Actions. S6 checked four variables (`MARSHELL_HOME`, `CLAUDE_CONFIG_DIR`, `MARSHELL_CLAUDE_SETTINGS`, `MARSHELL_DEFAULT_FOLDER`).
+
+## Decisions (the user, 2026-12-01, `/mattpocock-skills:grill-with-docs`, each the lead's recommended option)
+
+1. **Scope:** every confirmed finding whose fix is in the repo, in one spec, with sim 0008 attempt 4.
+2. **The gate fails closed** in marshell: `; exit 0` goes; the SessionStart note names the cause; a payload test with the script missing. claude-setup keeps its own gate open because the PC installs from that repo ([sim 0009](../sim/0009-guard-reach-has-gaps.md) attempt 1); that reason doesn't hold here.
+3. **S6 patched inside the guards' promise:** `guard-shell` on Monitor; S6 reads through the cargo-lock wrapper; route-cargo's refusal for `tauri dev` points at `live-check.ps1`.
+4. **New PC:** a New PC section in README's Develop (pnpm through corepack, the MSVC build tools, PowerShell 7, `install.cmd -Project <clone>`); the SessionStart note warns when the clone has no commit identity or no project-scope plugin install; a generic claude-setup issue for `-Project` to set the identity (filed as Doofess/claude-setup#136).
+5. **The leftover `agent-rollout` folder** (only `node_modules`, 642 junctions all inside it) is deleted once the peer session `agent-rollout-ee` has ended.
+6. **Auto-memory:** the `skillOverrides` line dropped; the status-line rule kept without a file name. Done the same day.
+7. **SIM records to `shared/sim/`:** answered yes, then overtaken the same day by the user's decision in claude-setup: one flat `sim/` store ([SIM records](../shared/sim-records.md)).
+8. **The docs writer** loses `context7`, `microsoft-learn` and the Rust after-edit hook; the setup writer keeps the servers; the contract test narrows.
+9. **`SCOPE.md` lines 9-10** (the user's file) become "The research notes in `docs/research/` for the work at hand" and "`docs/PLAN.md`, only where a ticket changes a binding rule"; the contract test's sweep for the retired method reads `SCOPE.md`.
+10. **Discards of uncommitted work** (`checkout -- <path>`, `restore` without `--staged` and the like) are refused in every session, the lead and general-purpose agents included.
+11. **Global and system git config writes** are refused in every session; reads stay allowed.
+12. **The scout's Bash writes** stay unguarded: `scout.md` says it writes files only with Write or Edit, and the spec records #250's story 46 as enforced for the file tools only.
+13. **`marshell uninstall`** with `--yes`, `-y` or piped input is refused in every session, whatever the env.
+14. **S6 reaches every app start** (`tauri dev`, `marshell-app` run directly, `marshell new|focus --start`) and requires the scratch set `AGENTS.md` lists for a live check, checked against what `live-check.ps1` sets.
+15. **Lead-only lines** in `CLAUDE.md` (`:29`, `:110`, `:143` at df841296) get the scope marker; no lead-only skill.
+16. **The 180 s rule** (never read a running check's output file; wait for the completion notice) goes into `ticket-loop`, the merger, `marshell-reviewer` and `marshell-live-check`.
+17. **`AGENTS.md`** says CI runs what `ci.yml` runs; a contract test compares marshell-ship's step-1 commands with `ci.yml`'s run steps.
+18. **README:** no counts; line 120 points at the road map (#236) and the spec issues, with PLAN.md §9 as history.
+
+## Following from the facts or earlier decisions (the lead, confirmed in the shared summary)
+
+- `"disabledMcpjsonServers": ["webview", "microsoft-learn", "context7"]`, a contract assertion, `CLAUDE.md:128` and `AGENTS.md:84` corrected, and a live check that the lead has no project server while each roster agent keeps its own.
+- S4 and the Read deny list gain `~/.gemini/oauth_creds.json` and `~/.qwen/oauth_creds.json`.
+- The scout's outside-text line; `ticket-loop` points at `CLAUDE.md`'s shared list, with a contract test; the test runner's sim 0008 attempt 4.
+- `CLAUDE.md:29` says the lead keeps lookups and one-line doc fixes (the user's decision of 2026-11-30, round 1).
+- The merger's messages take the `merge: #<ticket> …` form (the lead's ruling during #250's end review).
+- The reviewer reads named PLAN.md sections, §9 by grep only; `setup-writer.md:42` names the two vendored folders; `.agents/rules/marshell-development.md` points at `AGENTS.md`; the live-check skill's attach fallback becomes stop and report; marshell-ship has the lead name the two S6 throughput tests when a branch touches the pty; builder bodies keep only area facts; `agy-ask-run.test.mjs` and the four `.pathname` tests stop depending on the checkout's path.
+
+## The handoff from #250's lead session (2026-12-01, by message)
+
+The rulings this round's fixes must keep: crafted forms go to #265, not into more parsing; the PowerShell brace rule (a `{` is text only directly after `@`, `$` or `/`); route-cargo only rewrites, with no permission decision; no role runs `git branch -d/-D/-f/-m/-M/-C`; `merge --abort` stays allowed; `git rm -f`, option-valued wrappers and the reviewer's `git diff --output` stay known limits in #265.
+
+## SIM attempts from this round
+
+Matched after reading the whole store: [0005](../sim/0005-text-guards-get-bypassed.md) attempt 7, [0006](../sim/0006-agent-text-copies-drift.md) attempt 3, [0008](../sim/0008-whole-suite-too-slow-for-ticket-loop.md) attempt 5, [0009](../sim/0009-guard-reach-has-gaps.md) attempt 4, [0011](../sim/0011-agents-write-into-shared-places.md) attempt 2, [0013](../sim/0013-outside-text-reads-as-the-owners.md) attempt 3. New: [0018](../sim/0018-a-contract-test-pins-text-not-effect.md), [0019](../sim/0019-a-fresh-clone-lacks-per-clone-state.md).
+
+## Declined offers
+
+None.
+
+## Next
+
+The user types `/mattpocock-skills:to-spec` in this session. The scout's branch `research-mcp-disable` reaches the integration branch through the merger.

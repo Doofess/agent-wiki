@@ -26,3 +26,18 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f. Builders: skill-writer on #101 and #103.
 - observed:
 - status: current
+
+## Attempt 3 (2026-12-01, marshell)
+- what: in marshell, copies become pointers where a pointer serves, and the copies that stay get a contract-test pin (`.claude/hooks/setup-contract.test.mjs`):
+  - `ticket-loop`'s list of shared files points at `CLAUDE.md`'s "Shared, no owner" line, with a test comparing the two;
+  - `AGENTS.md` says CI runs what `ci.yml` runs; a test compares marshell-ship's step-1 commands with `ci.yml`'s run steps (the `-j 4` difference allowed);
+  - README drops its code counts and points at the road map and spec issues;
+  - `SCOPE.md` drops the retired plan-file and §9 lines, and the test's sweep for the retired method reads it;
+  - builder bodies keep only area facts that `AGENTS.md` lacks; Antigravity's rule file points at `AGENTS.md`.
+  In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 (Context focus, Drift; [the round's page](../marshell/2026-12-01-setup-review-round-1.md)). `ticket-loop:11` missed shared files that `CLAUDE.md:47` lists, so a builder would refuse its own route's test; three copies of CI's list disagreed; README's counts and `SCOPE.md`'s lines outlived #250. The contract test checked only five of the shared files.
+- predicted: marshell's setup-review round 2 reports none of these copies drifted, and a later change to `CLAUDE.md`'s shared line or to `ci.yml` fails `pnpm test:claude` before review. Unpinned prose copies still yield a few drift nits.
+- accepted: yes, by the user, 2026-12-01 ("All confirmed, one spec"; "Point at ci.yml, test it"; "Wording that doesn't age"; "Replace as worded").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current

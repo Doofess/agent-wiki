@@ -15,3 +15,12 @@ opened: 2026-11-30
 - provenance: claude-setup, lead, claude-opus-5-5; integration branch `setup-review-r1-nits` at af32917. Builder: skill-writer on #94.
 - observed:
 - status: current
+
+## Attempt 2 (2026-12-01, marshell)
+- what: two shared places get a guard in every marshell session, the lead and general-purpose agents included. (a) The lead's checkout: discards of uncommitted work (`git checkout -- <path>` or `.`, `git restore` without `--staged`, and the like) are refused. (b) Machine-wide git config: `git config --global` and `--system` writes are refused; reads stay allowed. Tests for each. In the fix spec of marshell's setup-review round 1.
+- why: marshell setup-review round 1 (Safety; [the round's page](../marshell/2026-12-01-setup-review-round-1.md)). The roster's git guard covers its own agents only; general-purpose agents work in the lead's checkout, where a worker once wiped the lead's uncommitted edits (the user's auto-memory, 2026-11). Global git config is shared by every repo on the PC, claude-setup and the wiki included.
+- predicted: marshell's setup-review round 2 finds no plain discard or global config write that a session without a roster git guard can run, and the next spec's lead reports no lost uncommitted edit.
+- accepted: yes, by the user, 2026-12-01 ("Refuse in every session", both).
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
+- observed:
+- status: current
