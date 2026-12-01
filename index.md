@@ -25,6 +25,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0017 review fix rounds respawn builders from scratch](sim/0017-fix-rounds-respawn-builders-from-scratch.md): builders, fix rounds, SendMessage, worktree tidy, tokens.
 - [0018 a contract test pins a setting's text, not its effect](sim/0018-a-contract-test-pins-text-not-effect.md): contract tests, disabledMcpjsonServers, bypass mode, the gate's exit status.
 - [0019 a fresh clone lacks per-clone state the setup assumes](sim/0019-a-fresh-clone-lacks-per-clone-state.md): commit identity, project-scope plugin install, new PC, install.ps1 -Project.
+- [0020 a test that reads PowerShell's output flakes under the parallel runner](sim/0020-a-pwsh-test-flakes-under-the-parallel-runner.md): tests/run.py, NewPcTest_pwsh, BrokenProcessPool, reruns.
 
 ## Shared
 
