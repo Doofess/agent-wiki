@@ -226,3 +226,18 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
   - #261 `CLAUDE.md` and the rules (after #255 to #260); #262 `AGENTS.md` (no blockers); #263 the freeze and agent docs (no blockers); #264 the lead's live proof (after all).
 - **Bootstrap:** `worker` builds #252, #253 and #254 one after another in the `agent-rollout` worktree; after #254 merges, the user restarts there so the new agents load; then #255, #259, #262 and #263 can run at once.
 - **Next:** the user types `/mattpocock-skills:implement-spec` for #251.
+
+## implement-spec for #251, before the restart (2026-12-01)
+
+- **Advisor** set to opus for this project (advisor-switch) at the run's start; switch it off when the run ends.
+- **PR #240** retitled "Slice 0: agent setup rollout (spec #251)", made a draft, with "Closes" lines for #251 and #252 to #264 (GitHub linked all 14).
+- **Built by `worker` in its own worktrees, merged by `worker` as merger** (the new roster didn't exist yet):
+  - #263 freeze and agent docs (44496ca8, then 925810ed: minors go to the pull request's Known limits section, the lead's catch), merged 76423c17;
+  - #252 hook tests quoted (75622896), merged 9ef733fd; `test:hooks` 298 pass, 0 fail on this PC;
+  - #262 `AGENTS.md` 25,283 → 10,825 bytes (Opus; each removed passage mapped to its D-rows; five rules without a single D-row kept), merged 00626f19;
+  - #259 machine-wide slot lock (Opus; `scripts/lock/slot.mjs`, lock files in `%LOCALAPPDATA%\omni\locks` or `~/.cache/omni/locks`, dead holder by pid check, reentrant), merged dfc66bf6;
+  - #253 short paths (`realPathOf` in the shared hook library; then, at the lead's catch, the migration check fails closed when a dangling link can't be resolved, since a crashing PreToolUse hook doesn't block), merged 697e9d5f; `test:hooks` 309 pass;
+  - #254 the nine-agent roster (Opus; e1ee2610): `clients`, `server`, `setup-writer`, `docs-writer`, `scout`, `live-checker`, `merger`, `test-runner`, `omni-reviewer`; `.mcp.json` keeps `whatsapp_biz` only; `server` may write only the Kotlin models `openapi:kotlin` generates in client folders; `test:hooks` 310 pass.
+- **Carried to later tickets:** `tools.md` and `migrations.md` still name the retired agents (#261); `server` can no longer edit `packages/strings` error text, as decided, so `migrations.md` needs updating (#261); `live-checker` denies `select_page`, `new_page` and `close_page` (copied from marshell's webview), which the Windows app's live check may need (#264 will show).
+- **#265 "The laptop reproduces the setup exactly"** filed by the lead at the user's choice ("A closing check ticket"), blocked by #264, not among #240's Closes lines: it closes after the laptop run, after #240 merges. The user, 2026-12-01: "when we finish this setup and Marshell's we will make sure the laptop will be able to clone this setup exactly before i continue working from there" (also on the shared rollout page).
+- **OneDrive (claude-setup lead's heads-up, 2026-12-01):** the user is weighing OneDrive to sync parts of the setup between PCs; nothing decided; until the layout arrives, no Claude Code state, memory or repo moves into OneDrive. #265's list may change with it.
