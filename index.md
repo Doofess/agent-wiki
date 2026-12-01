@@ -2,8 +2,31 @@
 
 The agents' wiki: dated history of decisions, findings and lessons, kept by each project's team-lead session (chief-of-staff). History, not the present: every claim carries a date or a commit.
 
+## SIM records
+
+One flat store for every project (`sim/`), one record per root cause; each attempt's provenance names its project. Read every record before offering an environment fix and at every retro. Layout and rules since 2026-12-01: [SIM records](shared/sim-records.md).
+
+- [0001 a bare skill name runs Claude Code's built-in](sim/0001-bare-skill-name-runs-the-builtin.md): skills, code-review, collisions.
+- [0002 the model works around user-only phase skills](sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro, grill-with-docs.
+- [0003 the main session spawns too few subagents](sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism, the Plans rule.
+- [0004 an agent's worktree starts on main](sim/0004-agent-worktree-starts-on-main.md): worktree.baseRef, builders.
+- [0005 text guards get bypassed round after round](sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, the pre-merge gate, branch protection.
+- [0006 agent files copy facts, and the copies drift](sim/0006-agent-text-copies-drift.md): agent files, setup-check steps, suite timing, roster tests.
+- [0007 text guards refuse ordinary commands](sim/0007-text-guards-refuse-ordinary-commands.md): git_guard, demo_guard, false refusals, builder friction.
+- [0008 the whole suite is too slow for the ticket loop](sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding, marshell's test runner.
+- [0009 a guard misses agents or failure modes](sim/0009-guard-reach-has-gaps.md): demo_guard wiring, fail-closed hooks.
+- [0010 read-only scouts can't build probe fixtures](sim/0010-scouts-cannot-build-probe-fixtures.md): git_guard scout, scratch repos, engine probes.
+- [0011 parallel agents clobber shared places](sim/0011-agents-write-into-shared-places.md): scratchpad, Playwright output, the lead's checkout.
+- [0012 gh prints less in an agent's shell](sim/0012-gh-prints-less-in-an-agent-shell.md): gh issue view, builders' ticket loop, the setup-review spec read.
+- [0013 outside text reads as the owner's](sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
+- [0014 a saved workflow guesses at args it cannot read](sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
+- [0015 the plan chain does not route work to the roster](sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
+- [0016 review fix rounds on prose rules do not converge](sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds.
+- [0017 review fix rounds respawn builders from scratch](sim/0017-fix-rounds-respawn-builders-from-scratch.md): builders, fix rounds, SendMessage, worktree tidy, tokens.
+
 ## Shared
 
+- [SIM records](shared/sim-records.md): the paper (arXiv 2611.18856) against our implementation, and the user's 2026-12-01 decisions: one flat `sim/`, read all, accepted attempts only, observed at the predicted event.
 - [Agent workflow rollout](shared/agent-workflow-rollout.md): the order projects get the new setup, and why (2026-11-29).
 - [Claude Code engine facts](shared/claude-code-engine-facts.md): engine behaviour proven by probes, with version and date (subagents, skills, project config, mod surfaces).
 - [Desktop health baseline](shared/desktop-health-2026-10.md): the desktop PC's 2026-10-09 health pass, its open items and what was changed.
@@ -33,23 +56,3 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [2026-11-30 plans and the roster](claude-setup/2026-11-30-plans-and-the-roster.md): whether plans fit the roster; #120 (PR #121, 64d5464), #122 (PR #123, 557b7f6), the user's live-check decisions in #124, and the lesson that fix-round clauses draw new findings.
 - [Demo window captures](claude-setup/demo-window-captures.md): how a real Claude Code window gets screenshotted, from hand captures (2026-10) to the live-check skill and stop-demo.ps1.
 - [session-cards mod](claude-setup/session-cards-mod.md): how the mod is loaded and live-checked, and the changes the engine's surfaces forced (2026-10).
-
-### claude-setup SIM records
-
-- [0001 a bare skill name runs Claude Code's built-in](claude-setup/sim/0001-bare-skill-name-runs-the-builtin.md): skills, code-review, collisions.
-- [0002 the model works around user-only phase skills](claude-setup/sim/0002-model-recreates-user-only-skills.md): chief-of-staff, to-spec, to-tickets, retro, grill-with-docs.
-- [0003 the main session spawns too few subagents](claude-setup/sim/0003-lead-spawns-too-few-agents.md): lead rules, parallelism, the Plans rule.
-- [0004 an agent's worktree starts on main](claude-setup/sim/0004-agent-worktree-starts-on-main.md): worktree.baseRef, builders.
-- [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, the pre-merge gate, branch protection.
-- [0006 agent files copy facts, and the copies drift](claude-setup/sim/0006-agent-text-copies-drift.md): agent files, setup-check steps, suite timing, roster tests.
-- [0007 text guards refuse ordinary commands](claude-setup/sim/0007-text-guards-refuse-ordinary-commands.md): git_guard, demo_guard, false refusals, builder friction.
-- [0008 the whole suite is too slow for the ticket loop](claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding, marshell's test runner.
-- [0009 a guard misses agents or failure modes](claude-setup/sim/0009-guard-reach-has-gaps.md): demo_guard wiring, fail-closed hooks.
-- [0010 read-only scouts can't build probe fixtures](claude-setup/sim/0010-scouts-cannot-build-probe-fixtures.md): git_guard scout, scratch repos, engine probes.
-- [0011 parallel agents clobber shared places](claude-setup/sim/0011-agents-write-into-shared-places.md): scratchpad, Playwright output, the lead's checkout.
-- [0012 gh prints less in an agent's shell](claude-setup/sim/0012-gh-prints-less-in-an-agent-shell.md): gh issue view, builders' ticket loop, the setup-review spec read.
-- [0013 outside text reads as the owner's](claude-setup/sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
-- [0014 a saved workflow guesses at args it cannot read](claude-setup/sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
-- [0015 the plan chain does not route work to the roster](claude-setup/sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
-- [0016 review fix rounds on prose rules do not converge](claude-setup/sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds.
-- [0017 review fix rounds respawn builders from scratch](claude-setup/sim/0017-fix-rounds-respawn-builders-from-scratch.md): builders, fix rounds, SendMessage, worktree tidy, tokens.

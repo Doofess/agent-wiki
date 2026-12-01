@@ -10,7 +10,7 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no read path that shows an outsider's text without its author, and no session left without the rule.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed: 2026-11-30, setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): partly held. The tracker's reads keep authors, and the global rule binds every session. But step 1 of the five builders says to build every item in the body and the comments, with no author filter, and that more specific step overrides the global rule (attempt 2).
+- observed: 2026-11-30, setup-review round 3 ([the round's page](../claude-setup/2026-11-30-setup-review-round-3.md)): partly held. The tracker's reads keep authors, and the global rule binds every session. But step 1 of the five builders says to build every item in the body and the comments, with no author filter, and that more specific step overrides the global rule (attempt 2).
 - status: revised
 
 ## Attempt 2 (2026-11-30)

@@ -1,6 +1,6 @@
 # 2026-11-30 plans and the roster
 
-On 2026-11-30 the user asked whether the way plans are written fits the roster. This page covers the review that followed, the three tickets it led to, and the user's decisions. The problem and its predictions are in [sim 0015](sim/0015-plan-chain-does-not-route-to-the-roster.md); the plan line is under [sim 0003](sim/0003-lead-spawns-too-few-agents.md), attempt 2.
+On 2026-11-30 the user asked whether the way plans are written fits the roster. This page covers the review that followed, the three tickets it led to, and the user's decisions. The problem and its predictions are in [sim 0015](../sim/0015-plan-chain-does-not-route-to-the-roster.md); the plan line is under [sim 0003](../sim/0003-lead-spawns-too-few-agents.md), attempt 2.
 
 ## The finding (2026-11-30, as of Doofess/claude-setup@16a95f3, mattpocock-skills 1.3.1)
 
@@ -42,7 +42,7 @@ In review fix rounds on prose rules, every clause the lead added to answer a fin
 
 What converged was removing text or pointing at material that already exists (the roster table, `NO_BUILDER`). A process question hiding under the wording (the live-check flow) went to the user instead. The #124 brief told the builder to say each decision once, at the place an agent acts on it.
 
-The user accepted this lesson as [sim 0016](sim/0016-prose-review-rounds-do-not-converge.md) on 2026-11-30. Its environment fix, #126, is a line in `pre-merge-review`'s fix step. A workflow or policy finding goes to the user, whose decision is its verdict's reason, in step 4. It was merged as Doofess/claude-setup@9a522b4 (PR #128) on 2026-11-30, after three review rounds whose third found only nits.
+The user accepted this lesson as [sim 0016](../sim/0016-prose-review-rounds-do-not-converge.md) on 2026-11-30. Its environment fix, #126, is a line in `pre-merge-review`'s fix step. A workflow or policy finding goes to the user, whose decision is its verdict's reason, in step 4. It was merged as Doofess/claude-setup@9a522b4 (PR #128) on 2026-11-30, after three review rounds whose third found only nits.
 
 ## Marshell
 
@@ -52,8 +52,8 @@ The marshell lead session got the findings and both merges by message on 2026-11
 
 The user ran `/mattpocock-skills:retro` on this session. The lead offered four environment fixes; the user chose the first.
 
-1. Accepted: review fixes resume the ticket's own builder instead of a fresh spawn ([sim 0017](sim/0017-fix-rounds-respawn-builders-from-scratch.md)).
-2. Declined: a repeated review finding keeps its earlier verdict ([sim 0016](sim/0016-prose-review-rounds-do-not-converge.md), attempt 2).
+1. Accepted: review fixes resume the ticket's own builder instead of a fresh spawn ([sim 0017](../sim/0017-fix-rounds-respawn-builders-from-scratch.md)).
+2. Declined: a repeated review finding keeps its earlier verdict (sim 0016's root cause; see Declined offers below).
 3. Declined: move CLAUDE.md's lead-only sections out of builders' context. As of Doofess/claude-setup@9a522b4, CLAUDE.md was 16.5 KB, with `## Agents` 9.0 KB and `## Flow` 1.8 KB, and all five builders load it.
 4. Declined: a CLAUDE.md line naming where Matt's installed skills live (`~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/<version>/skills/`).
 
@@ -74,3 +74,15 @@ On 2026-11-30 the user asked to work on the open follow-ups. #119 was split unde
 - **dontAsk and Agent:** the review found dontAsk does not block Agent. Read from the 2.1.332 binary, `--disallowedTools` is honoured in any mode and takes every word up to the next option. Every documented `claude -p` session (engine-scout probes, the prompted demo, the skill-name check) now passes `--disallowedTools Agent` before another option.
 - **Installed:** the install on 2026-12-01 passed every check.
 
+## Declined offers
+
+Offers the user declined, moved out of the SIM records on 2026-12-01 (attempts there hold accepted changes only; see [SIM records](../shared/sim-records.md)).
+
+- **A repeated review finding keeps its earlier verdict** (offered 2026-11-30), for [sim 0016](../sim/0016-prose-review-rounds-do-not-converge.md):
+  - what: in `pre-merge-review` step 4, a finding that repeats one judged in an earlier round keeps that verdict, citing the round, with no re-check unless the lines it names changed.
+  - why: in PRs #121 to #128 the same "not changed" findings came back 2 to 4 times (title prefixes, the Plans line's scope, the failed builder's worktree). `/code-review` reads only the diff, so it cannot see earlier verdicts (engine facts, Code review, 2.1.332).
+  - predicted: the lead's re-checks of repeated findings drop to none, though the reviewer's tokens do not.
+  - accepted: no, by the user, 2026-11-30 (retro: only candidate 1 chosen).
+  - provenance: claude-setup, lead, claude-opus-5-5, retro of the plans-and-roster session.
+  - observed: n/a.
+  - status: removed

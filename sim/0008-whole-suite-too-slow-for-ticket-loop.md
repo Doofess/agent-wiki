@@ -6,7 +6,7 @@ opened: 2026-11-30
 
 ## Attempt 1 (2026-11-30)
 - what: two changes, one ticket for the lead to file on integration branch `setup-review-r1-nits`. (a) The ticket loop skips a rerun when the tree didn't change (a builder's step 8 after a no-op merge of the integration tip; the merger's run on a tree a builder already ran). (b) The Python suite gets faster, for example by running test modules in parallel.
-- why: setup-review round 1 measured the Python suite at about 250-333 s, three full runs per ticket, and the Bash tool moved whole-suite runs to the background after about 180 s in the PR #87 batch (see [round 1](../2026-11-30-setup-review-round-1.md)). [sim 0006](0006-agent-text-copies-drift.md) attempt 1 only raised the stated timeout to match.
+- why: setup-review round 1 measured the Python suite at about 250-333 s, three full runs per ticket, and the Bash tool moved whole-suite runs to the background after about 180 s in the PR #87 batch (see [round 1](../claude-setup/2026-11-30-setup-review-round-1.md)). [sim 0006](0006-agent-text-copies-drift.md) attempt 1 only raised the stated timeout to match.
 - predicted: a ticket pays at most two whole-suite runs when its integration tip didn't move. One whole run finishes in the foreground, under the Bash tool's background threshold, even with three builders running at once.
 - accepted: yes, by the user, 2026-11-30 ("Cut reruns and speed it up").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
@@ -19,7 +19,7 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds no per-cycle command in an agent file that outruns its shell's timeout.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed: 2026-11-30, setup-review round 3 ([the round's page](../2026-11-30-setup-review-round-3.md)): held. Serial per-cycle commands measured at 1a1111d: the slowest test_install class 51 s, test_pre_merge 27 s; none reaches 120 s. A new gap: four whole-suite runs at once take about 192 s each (three at once, 134 s). That passes the 180 s cap 2.1.332 puts on a background subagent's foreground command, which the agent files' "timeout 600000" advice can't lift (attempt 3).
+- observed: 2026-11-30, setup-review round 3 ([the round's page](../claude-setup/2026-11-30-setup-review-round-3.md)): held. Serial per-cycle commands measured at 1a1111d: the slowest test_install class 51 s, test_pre_merge 27 s; none reaches 120 s. A new gap: four whole-suite runs at once take about 192 s each (three at once, 134 s). That passes the 180 s cap 2.1.332 puts on a background subagent's foreground command, which the agent files' "timeout 600000" advice can't lift (attempt 3).
 - status: current
 
 ## Attempt 3 (2026-11-30)
@@ -28,7 +28,7 @@ opened: 2026-11-30
 - predicted: in the next batch, no agent polls a suite run the engine moved, or reports before it ends. The confirming round finds the files' timings consistent with a measurement.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
-- observed: 2026-12-01, in marshell (matched by marshell's lead). marshell's `test-runner.md` (Haiku at low, `maxTurns: 40`) already carried attempt 3's line: a check that moves to the background is waited for through its completion notice. On #250's ship run (head f8229354) it still polled the backgrounded `cargo test --workspace` until its 40 turns ran out, and it was resumed to finish ([the rollout page](../../marshell/2026-11-30-agent-workflow-rollout.md)). So the line didn't hold for a Haiku agent at low effort (attempt 4).
+- observed: 2026-12-01, in marshell (matched by marshell's lead). marshell's `test-runner.md` (Haiku at low, `maxTurns: 40`) already carried attempt 3's line: a check that moves to the background is waited for through its completion notice. On #250's ship run (head f8229354) it still polled the backgrounded `cargo test --workspace` until its 40 turns ran out, and it was resumed to finish ([the rollout page](../marshell/2026-11-30-agent-workflow-rollout.md)). So the line didn't hold for a Haiku agent at low effort (attempt 4).
 - status: revised
 
 ## Attempt 4 (2026-12-01, marshell)

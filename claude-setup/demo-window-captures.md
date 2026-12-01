@@ -1,6 +1,6 @@
 # Capturing a demo Claude Code window
 
-How the lead and its agents learned to screenshot a real Claude Code window, from October 2026 on. Moved here on 2026-11-30 from the lead's auto-memory (entry `demo-session-screenshots`, written 2026-10-23 to 2026-10-24). Related: [session-cards mod](session-cards-mod.md), [sim 0005](sim/0005-text-guards-get-bypassed.md).
+How the lead and its agents learned to screenshot a real Claude Code window, from October 2026 on. Moved here on 2026-11-30 from the lead's auto-memory (entry `demo-session-screenshots`, written 2026-10-23 to 2026-10-24). Related: [session-cards mod](session-cards-mod.md), [sim 0005](../sim/0005-text-guards-get-bypassed.md).
 
 ## By hand (2026-10-23, Doofess/claude-setup PR #23, the README pictures)
 
@@ -28,4 +28,4 @@ The project skill `live-check` (`.claude/skills/live-check/capture.ps1`, `-Out <
 
 ## Superseded on 2026-11-29: how a demo is stopped
 
-#80 (Doofess/claude-setup@3d1d8a5) replaced "kill the demo's `claude.exe`". A demo is stopped only by `.claude/skills/live-check/stop-demo.ps1` as the whole command, with the literal `livecheck-<32 hex>` token that `capture.ps1 -Keep` prints, and `demo_guard.py` refuses every other way of stopping a process for the agents that preload live-check. Why: [sim 0005](sim/0005-text-guards-get-bypassed.md), attempt 2. On 2026-11-30 setup-review round 1 found the old line still in the lead's auto-memory, which contradicted this; the memory entry was rewritten the same day.
+#80 (Doofess/claude-setup@3d1d8a5) replaced "kill the demo's `claude.exe`". A demo is stopped only by `.claude/skills/live-check/stop-demo.ps1` as the whole command, with the literal `livecheck-<32 hex>` token that `capture.ps1 -Keep` prints, and `demo_guard.py` refuses every other way of stopping a process for the agents that preload live-check. Why: [sim 0005](../sim/0005-text-guards-get-bypassed.md), attempt 2. On 2026-11-30 setup-review round 1 found the old line still in the lead's auto-memory, which contradicted this; the memory entry was rewritten the same day.

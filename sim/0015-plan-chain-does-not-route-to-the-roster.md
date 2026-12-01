@@ -22,7 +22,7 @@ opened: 2026-11-30
   - review fixes go out as one builder per area;
   - the lead dispatches each ticket without asking which builder takes it.
 - accepted: yes, by the user, 2026-11-30 ("yes", to filing the ticket).
-- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120. The findings were sent the same day to the lead session running the marshell rollout ([marshell rollout](../../marshell/2026-11-30-agent-workflow-rollout.md)).
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120. The findings were sent the same day to the lead session running the marshell rollout ([marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md)).
 - outcome (2026-11-30): merged as Doofess/claude-setup@64d5464 (PR #121) after three `/code-review high` rounds. Review moved the change from the first plan:
   - the lead's steps went to a new `skills/chief-of-staff/roster-routing.md`, because `SKILL.md` hit its 7168-byte budget;
   - the end-to-end check became an acceptance criterion of the last per-area ticket, not a ticket that crosses areas;
@@ -31,4 +31,4 @@ opened: 2026-11-30
   The user chose to merge at round 3 and file its valid findings as #122 (the live-check route, codebase research, a global fallback, the plan lines' order and attribution). The marshell lead session was sent the findings and the merged text the same day.
 - observed: due at the first implement-spec run (marshell's reworked roadmap or claude-setup's next spec).
 - status: current
-- related (2026-11-30, from the marshell lead): of marshell's 150 merged PRs, 90 touch both the frontend and crates/core. It will likely draw builder areas by product area, not by layer, so most vertical slices stay in one area and few need the per-area split. The user had not yet ruled on this. See [marshell rollout](../../marshell/2026-11-30-agent-workflow-rollout.md).
+- related (2026-11-30, from the marshell lead): of marshell's 150 merged PRs, 90 touch both the frontend and crates/core. It will likely draw builder areas by product area, not by layer, so most vertical slices stay in one area and few need the per-area split. The user had not yet ruled on this. See [marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md).
