@@ -195,3 +195,16 @@ The user's answers, each the lead's recommended option:
 - **Shared understanding confirmed** by the user on 2026-12-01 ("Yes, go ahead"), ending the grilling.
 - **`GLOSSARY.md`** written by `worker` from round 4's answers and the survey's concepts: Doofess/omnichannel-platform@ac85e675 on `agent-rollout` (64 terms, 133 cited D-rows checked to exist). Hebrew left out where the app shows none (member card, profile card, theme, organization, appointment kind, booking notice, lock, offered start, guest, admission).
 - **Before slice 1:** the user pushes Q4's branch from the laptop.
+
+## The road map on GitHub (2026-12-01)
+
+Built by `worker` the same day; the lead checked the pin, the sub-issues, the "blocked by" edges and #85's state with `gh`.
+- **#250 "Road map"**, pinned, with sub-issues #241 to #249 (label `slice`, created then): #241 slice 0 "Agent setup rollout"; #242 slice 1 "Slice-2 Android look (Q4–Q12)" (absorbs #238, #237, #236, #225); #243 slice 2 "Slice-2 hand check and close-out" (absorbs #198, #202, #205, #209, plus round 4's copy tickets); #244 slice 3 "Hygiene and security debt" (absorbs #172, #192, #194, #226, #228, #195, #189, #232); #245 slice 4 launch build items; #246 slice 5 outside parties; #247 slice 6 counsel and accessibility; #248 slice 7 cutover and release; #249 iOS app (SwiftUI), waiting for a Mac with no edge.
+- **Edges:** every slice blocked by #241; #243 also by #242; #248 also by #245, #246 and #247.
+- **Clean-up:** #85 closed (its two live checks moved to W3); #189 retitled to its retry item; #195 got a dated "Remaining" note above its original text (the worker's reading of PR #196's comment, not re-verified item by item).
+- **Doc edits** Doofess/omnichannel-platform@ccb165b9 on `agent-rollout`: `LAUNCH_READINESS.md` W3 gains #85's two live checks; `DATA_MODEL_AND_API.md` §8's rows become OQ01-OQ19 with a dated note, and the references in `LAUNCH_READINESS.md`, `AUTHENTICATION.md` and `pilot/README.md` follow. The lead checked the diff: only the rename and the note. Left as they were: `STATUS.md` (frozen), dated specs and plans (history), and four code comments, listed for slice 3 in a comment on #244.
+- **Pushed:** PR #240 holds 95edb1d8, ac85e675 and ccb165b9.
+
+## Next session (set 2026-12-01)
+
+In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for the setup rebuild (slice 0, #241), from rounds 1 to 5 above; then `/to-tickets` and `/implement-spec`, `worker` building until the new roster exists; then setup-review's three rounds; then #240 merges and everything is on main for the laptop. Before slice 1 the user pushes Q4's branch from the laptop.
