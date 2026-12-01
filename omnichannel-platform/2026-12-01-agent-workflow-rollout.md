@@ -163,3 +163,25 @@ The user's answers, each the lead's recommended option unless noted:
 - **Slice 1 skips the grilling** and builds Q5-Q12 in the slice file's table order.
 - **Issue clean-up:** close #85 after moving its two live checks into LAUNCH_READINESS W3; retitle #189 (retry only); trim #195 to what PR #196 left; every other open issue goes under its slice issue as "Absorbs"; DATA_MODEL §8's Q01-Q19 become OQ01-OQ19.
 - **Overtaken:** the agenda's "Hebrew drafts and rulings in D517 to D530" (this page, "Future plans"): D517-D530 are all decided and built (`docs/DECISIONS.md:676-689` at 95edb1d8); nothing is pending there.
+
+## Grilling round 4: the glossary (2026-12-01)
+
+The user's answers to the 16 ambiguities of the glossary survey (and four follow-ups), each the lead's recommended option. Glossary entries carry the canonical English term and the Hebrew word the app shows (round 1).
+- **Session credit** is the countable unit a package holds; **session** alone is a trainer appointment; "workout" and bare "credit" are avoided in prose; code names stay.
+- **Member** = a person with a member record at a branch; **trainee** = a member assigned to a trainer, relative to that trainer; **customer** = the organization-wide identity record behind members; "client" and "subscriber" avoided, except **client number** (D286), which keeps its name.
+- **A tour is not an appointment**: its own thing (a guest recorded by name and phone, its own rules), offered by the booking form beside appointment types (D450).
+- **Membership status** (active or inactive) says whether a member can be booked; **Activity** is only the tab of notifications and requests (D529); **acting role** everywhere (the English label "Active role" becomes "Acting role").
+- **Notification** = a message (push plus Activity); **booking notice** = the trainer's 6-36 h minimum; **appointment reminder** (automatic, to members), **WhatsApp reminder** (the trainer's manual one), **lock reminder** (to providers before the Friday lock).
+- **Availability week** (not "period"); **free window** = open bookable time; **offered start** = a start a member can pick; **standing time** = a weekly recurring time; "slot" retired in prose; code names stay.
+- Verbs: **move** (change the time), **hand off** (give an appointment to another trainer), **reassign** (change a member's assigned trainer), **cancel** (remove an appointment); "delete" and "reschedule" avoided. Hebrew: move = הוזז, hand off = הועבר ל<trainer's name>.
+- **Provider** = a trainer or consultant who gives appointments, never all staff; Hebrew נותן שירות, with איש צוות avoided for it.
+- **Branch manager** = the one role; **manager roles** = the family (branch, vice, fitness and area manager, and the CEO); the glossary says which roles a power covers where it matters.
+- **Organization** = one business running one or more branches; "company", "chain" and "tenant" avoided in prose (code names stay).
+- **CEO** (מנכ״ל) is the top role's term, as the app shows it; `chain_admin` stays the code name; "chain admin" avoided in prose.
+- **Fitness manager** pairs with מנהל מקצועי (the usual title in Israeli gyms).
+- **Appointment type** = an editable catalog entry; **appointment kind** and **package kind** = the fixed sets in code; English copy may keep "type" for users.
+- Hebrew nouns: appointment = תור; trainer session = אימון, its credit אימון too; consultant meeting = פגישת ייעוץ.
+- **Admission** = staff pre-registering a phone; **desk approval** = the in-person ID check for someone without WhatsApp (D378).
+- **Calendar colour** (a person's own, per appointment type or trainee) and **theme** (the organization's look, D370); prose spells "colour".
+- **Profile card** (staff) and **member card** (members); "client card" dropped.
+- **Copy tickets** go into road-map slice 2 (hand check and close-out), before the hand check, as clients-builder tickets: "Active role" to "Acting role"; הוזז versus הועבר ל…; the appointment form's provider label to נותן שירות; the calendar filter סוגי פגישות to סוגי תורים; the desk queue's title to "Waiting at reception"; the "client card" message; and a check whether `package.kind.other` is unused, removing it if so.
