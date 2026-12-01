@@ -41,3 +41,10 @@ Built as Doofess/claude-setup#143 (installer-dev). The marshell and omnichannel-
   - the laptop picks it up at its next `install.ps1`, and `-Project` for each of its clones;
   - the old per-PC folders stay in place, untouched.
 
+## Declined offers
+
+Offered by the lead after the merge, 2026-12-01; the user said "not now":
+- build #147, the round-4 edge cases, including a drive-root memory value copying a whole drive;
+- sort marshell's 19 merged memory entries with the user, moving project history to marshell's wiki pages;
+- a builder pitfall line: a `$(cygpath ...)` inside a git command is refused by the worktree check, so pass the long path (it hit two builders on 2026-12-01).
+
