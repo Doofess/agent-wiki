@@ -13,7 +13,7 @@ opened: 2026-11-30
 - predicted: in the next batch with three or more agents, no agent reports a lost or overwritten scratch file, and the lead's checkout shows no untracked or ignored file a live check left behind.
 - accepted: yes, by the user, 2026-11-30 ("Per-ticket subfolder"; "Temp output folder").
 - provenance: claude-setup, lead, claude-opus-5-5; integration branch `setup-review-r1-nits` at af32917. Builder: skill-writer on #94.
-- observed:
+- observed: held (2026-11-30 to 12-01): in PR #133's batch, four builders in parallel on one integration branch, no agent reported a lost or overwritten scratch file, and the lead's checkout stayed clean at every merge. Filled 2026-12-01.
 - status: current
 
 ## Attempt 2 (2026-12-01, marshell)
@@ -22,5 +22,5 @@ opened: 2026-11-30
 - predicted: marshell's setup-review round 2 finds no plain discard or global config write that a session without a roster git guard can run, and the next spec's lead reports no lost uncommitted edit.
 - accepted: yes, by the user, 2026-12-01 ("Refuse in every session", both).
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at marshell's setup-review round 2.
 - status: current

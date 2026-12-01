@@ -10,5 +10,5 @@ opened: 2026-12-01
 - predicted: after the fix merges, the lead's first session in marshell lists no `mcp__webview`, `mcp__context7` or `mcp__microsoft-learn` tools, the live checker and a builder still list theirs, and marshell's setup-review round 2 finds no setting whose test passes while its effect is missing.
 - accepted: yes, by the user, 2026-12-01 ("Fail closed"; the shared summary for the MCP fix).
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at the lead's first marshell session after the fix merges.
 - status: current

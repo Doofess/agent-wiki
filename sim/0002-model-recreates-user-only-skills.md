@@ -19,5 +19,5 @@ opened: 2026-11-29
 - predicted: at the next large work (marshell's setup), the lead cues grill-with-docs, the user types it, and the glossary or an ADR changes during grilling. The lead never chains grilling and domain-modeling itself.
 - accepted: yes, by the user, 2026-11-30 ("Cue grill-with-docs first").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798.
-- observed:
+- observed: held (2026-11-30): marshell's rollout grilling ran as `/mattpocock-skills:grill-with-docs`, typed by the user, and wrote marshell's GLOSSARY.md (Doofess/marshell@fa596b28) ([marshell rollout](../marshell/2026-11-30-agent-workflow-rollout.md), Grilling round 1). Filled 2026-12-01.
 - status: current

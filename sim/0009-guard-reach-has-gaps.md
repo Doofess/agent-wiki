@@ -28,7 +28,7 @@ opened: 2026-11-30
 - predicted: the confirming round finds no roster agent that edits code without the edit check, and no documented step that starts an unguarded bypass session.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
-- observed:
+- observed: due at the next setup-review of claude-setup. The confirming round 4 did not run (the user's decision, 2026-11-30).
 - status: current
 
 ## Attempt 4 (2026-12-01, marshell)
@@ -37,5 +37,5 @@ opened: 2026-11-30
 - predicted: marshell's setup-review round 2 finds no shell-running tool outside `guard-shell`'s matcher, no guard hook that lets a command through when it can't run, no app start or uninstall form past S6 that an honest agent would type, and no CLI sign-in file outside S4.
 - accepted: yes, by the user, 2026-12-01 ("Fail closed"; "Patch inside the promise"; "Every app start, full set"; "Refuse it always").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at marshell's setup-review round 2.
 - status: current

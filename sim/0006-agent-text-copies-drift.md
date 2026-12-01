@@ -24,7 +24,7 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds none of these three drifted. Prose copies with no pin (the manual, README) still yield drift nits.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f. Builders: skill-writer on #101 and #103.
-- observed:
+- observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
 - status: current
 
 ## Attempt 3 (2026-12-01, marshell)
@@ -39,5 +39,5 @@ opened: 2026-11-30
 - predicted: marshell's setup-review round 2 reports none of these copies drifted, and a later change to `CLAUDE.md`'s shared line or to `ci.yml` fails `pnpm test:claude` before review. Unpinned prose copies still yield a few drift nits.
 - accepted: yes, by the user, 2026-12-01 ("All confirmed, one spec"; "Point at ci.yml, test it"; "Wording that doesn't age"; "Replace as worded").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at marshell's setup-review round 2.
 - status: current

@@ -20,7 +20,7 @@ opened: 2026-11-30
 - predicted: in the next builder batch after #94 merges, no builder reports a chained-git refusal or a workaround for one.
 - accepted: under the user's 2026-11-30 acceptance of attempt 1 ("Add to #81 now"), which asked for the false refusals to be fixed; the lead moved the fix to the cause and told the user at the next relay.
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Source: engine-scout, `shared/notes/claude-code/2026-11-30-isolated-worktree-shell-check-2.1.332.md`.
-- observed:
+- observed: missed (2026-11-30): in the round-2 builder batch, the first after #94 merged, builders reported chained-git refusals, from the engine's worktree-isolation check rather than git_guard ([setup-review round 2](../claude-setup/2026-11-30-setup-review-round-2.md), "Friction the builders reported"). Filled 2026-12-01.
 - status: current
 
 Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.py builder` already allowed all three item 9 shapes. The refusals were the engine's isolation check ("too complex to verify"), so item 9 only pins them as passing. Attempt 1's guard-side change was not needed.

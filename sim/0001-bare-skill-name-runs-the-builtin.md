@@ -19,5 +19,5 @@ opened: 2026-11-29
 - predicted: setup-review round 3 finds no bare `code-review` meant as Matt's in the global rules, the lead skill or the roster.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed:
+- observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
 - status: current

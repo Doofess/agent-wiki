@@ -10,5 +10,5 @@ opened: 2026-12-01
 - predicted: the first marshell session on a fresh clone (the laptop) shows the SessionStart warnings until `install.cmd -Project` runs, and after it the first builder commit succeeds with no hand-set identity.
 - accepted: yes, by the user, 2026-12-01 ("Steps, warnings, installer").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at the first marshell session on a fresh clone (the laptop).
 - status: current

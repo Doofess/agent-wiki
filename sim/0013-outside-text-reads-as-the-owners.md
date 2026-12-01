@@ -19,7 +19,7 @@ opened: 2026-11-30
 - predicted: the confirming round (round 4) finds no agent step that builds or judges from a comment without checking its author.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
-- observed:
+- observed: due at the next setup-review of claude-setup. The confirming round 4 did not run (the user's decision, 2026-11-30).
 - status: current
 
 ## Attempt 3 (2026-12-01, marshell)
@@ -28,5 +28,5 @@ opened: 2026-11-30
 - predicted: marshell's setup-review round 2 finds no roster agent that reads outside text without the rule in its context.
 - accepted: yes, by the user, 2026-12-01 (the shared summary of the round's fixes).
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296.
-- observed:
+- observed: due at marshell's setup-review round 2.
 - status: current

@@ -10,5 +10,5 @@ opened: 2026-11-30
 - predicted: the next scout question that needs a scratch repo comes back with an observed probe, not a binary read, and no scout writes to the repo, a worktree or the wiki outside its notes folder. setup-review round 2's safety factor finds no way to use the allowance on the real checkout with an honest command.
 - accepted: yes, by the user, 2026-11-30 ("Allow git init in scratch only").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@2011798. Builder: skill-writer on #95.
-- observed:
+- observed: held (2026-11-30): engine-scout's resume probe built and used a scratch repo under the temp folder, reported an observed `pwd`, and wrote nothing in the repo or the wiki but its notes (engine facts, "Resuming an isolated agent"). Filled 2026-12-01.
 - status: current
