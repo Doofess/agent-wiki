@@ -185,3 +185,13 @@ The user's answers to the 16 ambiguities of the glossary survey (and four follow
 - **Calendar colour** (a person's own, per appointment type or trainee) and **theme** (the organization's look, D370); prose spells "colour".
 - **Profile card** (staff) and **member card** (members); "client card" dropped.
 - **Copy tickets** go into road-map slice 2 (hand check and close-out), before the hand check, as clients-builder tickets: "Active role" to "Acting role"; הוזז versus הועבר ל…; the appointment form's provider label to נותן שירות; the calendar filter סוגי פגישות to סוגי תורים; the desk queue's title to "Waiting at reception"; the "client card" message; and a check whether `package.kind.other` is unused, removing it if so.
+
+## Grilling round 5 and the end of the grilling (2026-12-01)
+
+The user's answers, each the lead's recommended option:
+- **D-rows:** every product rule the user decides (what the app does, who may do what) still gets a D-row, cited by the spec issue; setup, process and implementation choices live only in the spec issue and this wiki. `docs/agents/domain.md` (95edb1d8) maps every "write an ADR" to a D-row, so the rollout spec narrows it to product decisions.
+- **Build order:** a worker puts the road map and issue clean-up on GitHub right away; then the user types `/mattpocock-skills:to-spec` for the setup rebuild (roster, superpowers out, `CLAUDE.md`/`AGENTS.md` rewrite and trim, the freeze, guards, locks, CI's Android job, the SDK and emulator, the hook fixes, `domain.md`'s D-row scope), then `/to-tickets` and `/implement-spec` on `agent-rollout`; then setup-review's three rounds.
+- **Lead's rulings, open to the user:** the missing-plugin warning (decided for the rollout spec on 2026-12-01, round 2 of PR #239) is attempted in the spec, though no documented hook detects it; `tools.md:28`'s rule and `CLAUDE.md:54`'s "Once per PC" line are rewritten with those files.
+- **Shared understanding confirmed** by the user on 2026-12-01 ("Yes, go ahead"), ending the grilling.
+- **`GLOSSARY.md`** written by `worker` from round 4's answers and the survey's concepts: Doofess/omnichannel-platform@ac85e675 on `agent-rollout` (64 terms, 133 cited D-rows checked to exist). Hebrew left out where the app shows none (member card, profile card, theme, organization, appointment kind, booking notice, lock, offered start, guest, admission).
+- **Before slice 1:** the user pushes Q4's branch from the laptop.

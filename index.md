@@ -48,7 +48,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 
 ## omnichannel-platform
 
-- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the four surveys (setup, tracking and issues, future plans, PR history), the user's first decisions, Matt's plugin (PR #239, merged as dbe7ce5b and installed), the rollout worktree and the next session's grilling agenda.
+- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the surveys, Matt's plugin (PR #239) and per-repo setup (95edb1d8, PR #240), the five grilling rounds of 2026-12-01 (clients + server builders, superpowers out, tracking docs frozen, road map, glossary), the findings (hook tests, the short-path migration gap, no Android SDK) and GLOSSARY.md (ac85e675).
 
 ## claude-setup
 
