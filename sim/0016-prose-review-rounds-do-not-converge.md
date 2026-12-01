@@ -20,7 +20,11 @@ opened: 2026-11-30
   - round 2's important finding was fixed by moving the process-question routing into step 4 and removing step 5's sentence;
   - round 3 found 4 nits, none needing a change.
   That matches the prediction, but it is the change's own PR, so it is early evidence only.
-- observed: due at the next prose PR after the line is installed.
+- observed: missed, mostly (2026-11-30 to 12-01). On the prose PRs after the line was installed:
+  - PR #130 (#129): round 3 had 1 important finding;
+  - PR #133 (#119, #127, #131, #132): round 3 found nits only, the one that held;
+  - PR #137 (#135): round 3 had 3 important findings, all in clauses round 2 had added; round 4 had 3 more, filed as #138.
+  Fix rounds did remove and point more often, as predicted. The clauses the lead still added each drew the next round's findings. Filled 2026-12-01 by the lead's sweep before #138.
 - status: current
 
 ## Attempt 2 (2026-11-30)
