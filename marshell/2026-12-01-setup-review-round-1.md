@@ -72,6 +72,8 @@ Matched after reading the whole store: [0005](../sim/0005-text-guards-get-bypass
 
 None.
 
-## Next
+## The spec (2026-12-01)
 
-The user types `/mattpocock-skills:to-spec` in this session. The scout's branch `research-mcp-disable` reaches the integration branch through the merger.
+- The user confirmed the test seams (recommended option), all existing ones from #250: (A) the contract test in `test:claude`; (B) hook payload tests; (C) the SessionStart suite; (D) the lead's live proof that a fresh bypass-mode lead lists no project MCP tools while the live checker and a builder keep theirs.
+- `/mattpocock-skills:to-spec` published Doofess/marshell#266, "Spec: setup-review round 1 fixes: guard reach, a fail-closed gate, no MCP servers in the lead, new-PC state and drifted lists", labelled `ready-for-agent`, no parent slice issue (like #250). 48 user stories. The lead's routing notes in it: most tickets are the setup writer's; README, `SCOPE.md` and Antigravity's rule file are unlisted in the roster table, so the lead routes them in to-tickets; guard and router tickets are high risk.
+- Next: the user types `/mattpocock-skills:to-tickets 266`; the lead holds its breakdown to one area per ticket. The scout's branch `research-mcp-disable` reaches the integration branch through the merger.
