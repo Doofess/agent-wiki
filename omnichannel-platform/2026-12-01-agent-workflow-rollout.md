@@ -53,3 +53,18 @@ The grilling agenda. Line numbers are in the project's files at that commit; "ju
 - **Older open choices:** `docs/pilot/DATA_MODEL_AND_API.md` §8 rows Q01 to Q19 (a numbering clash with slice 2's Q1 to Q12) and `END_TO_END_AUDIT.md:75-99`, much of it overtaken by later decisions.
 - **Outside the pilot** (preserved, not authorised): classes, employee scheduling, hours display and announcements, gate/QR entry, promotions, the main application, payments.
 - **Stale text found:** STATUS's header and "Next step", the WORKLOG tail ("then Q4" after PR #235 merged), Twilio/SMS text superseded by D200.
+
+## Merged-PR history for sizing the roster (189 PRs, #1 to #235, 2026-10 to 11-30; read 2026-12-01 by an Explore agent)
+
+Areas from `gh pr list --json files` (capped at 100 files per PR, so 34 PRs are floors; `FILE_MANIFEST.json` left out), kinds from titles, review rounds from branch commit subjects. Thirds by PR number: #1-69, #70-144, #145-235. All approximate.
+
+- **Mix:** 108 build slices, 33 docs/plan only, 28 fix/maintenance, 15 CI/deploy/release/operator tooling, 5 Claude Code setup (23, 62, 63, 110, 229).
+- **Areas, PRs by third:** `docs/` 170 (51, 60, 59); `apps/android` 103 (18, 38, 47, rising); `apps/api` 84 (33, 22, 29); `apps/desktop` 82 (11, 29, 42, rising); `packages/strings` 54; `tests/integration` 49; `supabase/migrations` 45 (20, 9, 16); `packages/api-contract` 43; `packages/booking-domain` 34 (20, 7, 7, falling); `packages/api-client` 22; `packages/client-core` 17; `.claude` 17; `scripts` 16; `.github` 9 (none in the last third); `packages/branch-setup` 7, `member-import` 6.
+- **Slices cross areas.** 120 of 189 touch two or more code areas. Android and desktop together: 75 (8, 26, 41), the D431 pairs; android alone 28, desktop alone 7. 44 touch android, desktop and the API; 55 the API plus a client. Backend pairs: API + migrations 44, API + integration tests 43, API + contract 42.
+- **Generated files ride along with slices:** `openapi.json` changed in 27 PRs (26 also touch both clients and the API), `strings/Generated.kt` in 63; the generator scripts themselves in only 4 (87, 160, 183, 216).
+- **Recurring jobs:** Android builder (103 touching; 65, 66, 67, 69, 94, 117); desktop builder (82; 101, 130, 139, 173); backend (84 API, 45 migrations; 1, 2, 3, 19, 98, 193); migrations with RLS tests (24; `rls.test.ts` in 21); strings and Hebrew copy (54); plans (97 PRs add one); research docs (8); staging and deploy (about 15); live or hand checks rare in commit subjects (about 4; 104, 177, 178).
+- **Review fix rounds:** 105 PRs have a commit with "review" in its subject; 67 have two or more, 40 three or more (by third, two or more: 11, 19, 37). Most: #230 11, #183 and #67 10, #224, #145, #144, #69 8.
+- **High-risk reach:** migrations/RLS 45; sign-in work 40 by path (98 to 103: the server, both clients, Supabase Auth removed); booking concurrency 39 (20 in the first third; 9 migrations name an exclusion constraint); branch isolation in 114 and 182 to 196.
+- **Most-touched shared files:** `docs/WORKLOG.md` 166, `docs/STATUS.md` 155, `docs/DECISIONS.md` 123, `Generated.kt` 63, `docs/FRONTEND_PLAN.md` 57, `catalog.he.ts` 50, `catalog.en.ts` 47, `DATA_MODEL_AND_API.md` 46, `AppRoot.kt` 30, `Endpoints.kt` 29, `apps/api/src/app.ts` 27, `bridge.ts` 27, `openapi.json` 27, `rls.test.ts` 21.
+- **Too small for an agent:** dependency bumps, issue clean-ups, flake fixes (56, 61), the five setup PRs, `branch-setup`, `member-import` and `.github`.
+- **The agent's reading:** the work is full-stack and shifting to the clients; a builder per layer would split about 75 Android-desktop pairs.
