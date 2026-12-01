@@ -39,7 +39,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 - [0005 text guards get bypassed round after round](claude-setup/sim/0005-text-guards-get-bypassed.md): demo_guard, the repo guard, the pre-merge gate, branch protection.
 - [0006 agent files copy facts, and the copies drift](claude-setup/sim/0006-agent-text-copies-drift.md): agent files, setup-check steps, suite timing, roster tests.
 - [0007 text guards refuse ordinary commands](claude-setup/sim/0007-text-guards-refuse-ordinary-commands.md): git_guard, demo_guard, false refusals, builder friction.
-- [0008 the whole suite is too slow for the ticket loop](claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding.
+- [0008 the whole suite is too slow for the ticket loop](claude-setup/sim/0008-whole-suite-too-slow-for-ticket-loop.md): suite runtime, reruns, Bash backgrounding, marshell's test runner.
 - [0009 a guard misses agents or failure modes](claude-setup/sim/0009-guard-reach-has-gaps.md): demo_guard wiring, fail-closed hooks.
 - [0010 read-only scouts can't build probe fixtures](claude-setup/sim/0010-scouts-cannot-build-probe-fixtures.md): git_guard scout, scratch repos, engine probes.
 - [0011 parallel agents clobber shared places](claude-setup/sim/0011-agents-write-into-shared-places.md): scratchpad, Playwright output, the lead's checkout.

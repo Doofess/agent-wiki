@@ -28,5 +28,14 @@ opened: 2026-11-30
 - predicted: in the next batch, no agent polls a suite run the engine moved, or reports before it ends. The confirming round finds the files' timings consistent with a measurement.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 3's findings).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
+- observed: 2026-12-01, in marshell (matched by marshell's lead). marshell's `test-runner.md` (Haiku at low, `maxTurns: 40`) already carried attempt 3's line: a check that moves to the background is waited for through its completion notice. On #250's ship run (head f8229354) it still polled the backgrounded `cargo test --workspace` until its 40 turns ran out, and it was resumed to finish ([the rollout page](../../marshell/2026-11-30-agent-workflow-rollout.md)). So the line didn't hold for a Haiku agent at low effort (attempt 4).
+- status: revised
+
+## Attempt 4 (2026-12-01, marshell)
+- what: marshell's `.claude/agents/test-runner.md` gets `maxTurns` 100 (from 40) and a plain rule in place of the wait line: never read the output file of a check that is still running; end the turn and wait for its completion notice. It goes into the fixes of marshell's setup-review round 1.
+- why: attempt 3's observed result in marshell. It is the same root cause, a whole-suite run moved to the background at 180 s, with the agent polling it.
+- predicted: the next spec's test runner finishes marshell-ship's full list in one run without hitting its turn limit, and its transcript shows no reads of a running check's output file.
+- accepted: yes, by the user, 2026-12-01 ("Fold into setup-review").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@df841296 (PR #264 merged).
 - observed:
 - status: current
