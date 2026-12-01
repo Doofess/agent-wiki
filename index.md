@@ -22,7 +22,7 @@ The agents' wiki: dated history of decisions, findings and lessons, kept by each
 
 ## omnichannel-platform
 
-- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78 (private repo, ruleset with an admin bypass on pull requests, Matt's plugin off, five agents, superpowers vendored).
+- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the four surveys (setup, tracking and issues, future plans, PR history), the user's first decisions, Matt's plugin (PR #239, merged as dbe7ce5b and installed), the rollout worktree and the next session's grilling agenda.
 
 ## claude-setup
 
