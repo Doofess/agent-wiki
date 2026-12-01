@@ -46,3 +46,20 @@ The lead added a merge rule in the same spirit as the paper's: identical root ca
   - marshell's and omnichannel-platform's repos name no SIM path (checked 2026-12-01), so they needed no edit;
   - their lead sessions were told by message;
   - they get the skill change at their next install.
+
+## Merged and installed (2026-12-01)
+
+- **The procedure:** Doofess/claude-setup#135 merged as Doofess/claude-setup@329a30f (PR #137, four review rounds) and was installed. It lives in `skills/chief-of-staff/sim-records.md`, behind a pointer in `SKILL.md`. In it:
+  - one flat `sim/`, read in full;
+  - the paper's new-or-existing rule (D.2);
+  - attempts hold accepted changes only, written on acceptance with the prediction from the offer;
+  - a declined offer goes on the dated page for the work in hand, linked from its record. For a new root cause the record still opens, with no attempt (the user's decision at round 3);
+  - `observed: due at <event>` until filled, with a sweep before named events (a grep in `SKILL.md`'s pointer) and the fill after;
+  - a merge marks the newer record `merged_into` the older; both keep their numbers.
+- **The wiki's own fields:** on 2026-12-01 the lead filled the 20 empty `observed` fields. Four were settled from evidence (0002 held, 0007 missed, 0010 held, 0011 held) and the rest marked due at their events (agent-wiki 11a5702).
+- **What remains:** round 4's findings are #138. Three are regressions to fix soon:
+  - the read trigger narrowed to the lead's own fix offers;
+  - the template's `merged_into: 0000` line copies into new records;
+  - the sweep covers only five events.
+- **Lead lesson:** the wiki clone is shared by every project's lead session on a PC, so stage named files, never `git add -A`, or another session's half-done edit can ride along in your commit.
+
