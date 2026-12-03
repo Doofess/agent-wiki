@@ -42,7 +42,7 @@ opened: 2026-11-30
 - predicted: at the next omnichannel-platform ticket with three or more fix rounds, the third round goes to a fresh agent of the same area, and no subagent's reported usage passes about 150k tokens.
 - accepted: yes, by the user, 2026-12-03 ("Same cap here (Recommended)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d; relayed from marshell's lead session (branch `fix-heredoc-wrapped-shell`).
-- observed: due at the next omnichannel-platform ticket with three or more fix rounds.
+- observed: 2026-12-04, at #276 (PR #278), which had three fix rounds after the first build: the lead's tightening before review, then review rounds 1 and 2. Not as predicted on the first part: the lead resumed the same `setup-writer` for the third round as well, not a fresh agent. The cap is not yet in `CLAUDE.md` (it waits for round 1's fix spec), and the lead did not apply it by hand. As predicted on the second part: the builder's reported usage was 140,957 tokens at its last report, under about 150k, and its fixes held: round 3 found two nits, both not changed. One case. It shows that a cap the lead must remember gets missed, which points at building the CLAUDE.md line (or a mechanical count), as attempt 4 plans.
 - status: current
 
 ---
