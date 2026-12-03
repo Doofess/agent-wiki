@@ -292,3 +292,17 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
 - **Clean-up, 2026-12-03:**
   - `git worktree remove` deregistered all 30 worktrees. It removed only 3 folders and stopped on "Filename too long" for 27, because `core.longpaths` is unset ([sim 0021](../sim/0021-hook-made-worktrees-outlive-their-tickets.md)).
   - The leftover folders are scanned for links that point outside them, then deleted one literal path at a time.
+  - Outcome: none of the 27 had a link pointing outside it. A generated script removed each one by literal path, after an assert that the path was a hook worktree under `.claude\worktrees\`, and all 27 were gone. About 58 branches went with them: 19 ticket and fix branches, 10 proof branches and about 29 hook `worktree-agent-*` branches. Left: `agent-rollout` and #266's three worktrees.
+- **#266 handoff, 2026-12-03:**
+  - The `android` agent (Opus) stopped at its 200-turn limit after about 2.7 h and 239k tokens. It merged `t266-finish` (91bb414b) and committed four test-wait fixes on `worktree-agent-aef68663a55f39d42`, ending at 0597bd19:
+    - 670ebc70: the calendar tests wait for the people button before they press the view menu;
+    - abdd5f88: the Home detail's member link;
+    - 7ec6bfd2: the certificate card's edit button;
+    - 0597bd19: undoes 670ebc70's wait in SideMenuTest's month test.
+  - Its Linux runs (WSL, 2 cores, the CI-named filter):
+    - 40 tests, 4 failed (the SourcesTest FileProvider cases) before the fixes;
+    - 188 tests, 0 failed after the merge.
+  - Full suite at 0597bd19, 3,520 tests: one run with 0 failed, one with 1 failed (SideMenuTest "each open reads the branch again"). A full run takes about 14 minutes.
+  - Its context was well past [sim 0017](../sim/0017-fix-rounds-respawn-builders-from-scratch.md) attempt 4's cap, so the lead started a fresh `android` agent from 0597bd19 rather than resuming it. The fresh agent's brief: the SideMenuTest flake test first; the full suite twice at 0 failed; like-for-like red and green on the CI filter; the Windows gate; a `progress.md` handoff file as it goes.
+  - The 239k tokens and the 14-minute 2-core full run are evidence for sim 0017's 150k prediction and [sim 0008](../sim/0008-whole-suite-too-slow-for-ticket-loop.md), to weigh at the next SIM read.
+  - The product side of 670ebc70 went to its own issue, #271 (needs-triage): on Android, the calendar's view menu closes when the providers answer late, plus a D431 check of the Windows app.
