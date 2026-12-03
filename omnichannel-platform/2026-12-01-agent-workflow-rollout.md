@@ -315,3 +315,38 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
     - three #266 agents stalled (an accidental stop, the weekly usage limit, the turn limit);
     - Windows path and line-ending friction;
     - serial wiki and SIM writes by the lead.
+- **PR #240's pre-merge review, round 1 (2026-12-03, `/code-review high` at eebfa21d).** It ran early, while #266 finished, to save a review cycle. 7 findings came back: 4 important, 2 nits and 1 that predates the PR. Three setup-writers fixed them in parallel, each reproducing its finding with a failing test first, and `merger` merged them: ffb5604f, 8932f798, bea34ee4. The verdicts, one line per finding for the skill's `record` step, in the review's order:
+  - fixed: `.claude/hooks/git-guard.mjs:160` (`analyze` in `lib.mjs`): a discard, or any role's git change, using `--git-dir`, `--work-tree`, `-c core.worktree` or a `GIT_DIR`/`GIT_WORK_TREE` variable is refused (91296ecd, merged ffb5604f).
+  - fixed: `.claude/hooks/worktree-create.mjs:29`: the hook reopens only a listed, non-prunable entry whose folder holds `.git`; otherwise it prunes and recreates (a8f7a4d1, merged 8932f798).
+  - fixed: `scripts/lock/slot.mjs:91`: recovery runs under a `wx` guard file named for the dead holder, and removes the lock only while it still names that holder. No move-aside window is left (ea3f1d37, merged bea34ee4).
+  - fixed: `.claude/hooks/git-guard.mjs:171`: `git worktree remove --force` is refused wherever it runs; `checkout-index --force` and `read-tree -u --reset` are refused in protected checkouts (0c7fef90, merged ffb5604f).
+  - fixed: `.claude/hooks/session-start.mjs:74`: the SessionStart timeout in `.claude/settings.json` went from 5 to 30 s, above the probes' own timeouts summed. The hook measured 0.3 to 0.6 s here. Probe timeouts are kept, so a cold JVM start doesn't warn falsely (94dd01f0, merged 8932f798).
+  - fixed: `scripts/lock/slot.mjs:140`: the review's own example passed intact for an `.exe`, but words with `&` and `%VAR%` broke. Words are now escaped as cross-spawn 7.0.6 escapes them for cmd.exe (twice for `.cmd`/`.bat`) and single-quoted for sh (748921b3, merged bea34ee4).
+  - fixed: `scripts/android-gate.sh:67` (pre-existing): the gate clears `testDebugUnitTest`'s results before Gradle runs, so a failed build prints no earlier counts (5e1a3ffb, merged bea34ee4).
+- **CI at bea34ee4** (run 47166283839): `check` passed, so the new lock and gate tests pass on Linux. `android` failed 7 tests, because #266 was not merged yet.
+- **#266, second `android` agent (Opus, 2026-12-03, about 3.7 h, 188k tokens).** Merged as 40a32a8d: 16 files, all under `apps/android`.
+  - 3d70adf2 fixed the SideMenuTest flake. The test tapped once the fake had recorded the second branch read, before its answer reached the menu. The row now carries its link in a `MenuServiceUrl` semantics key.
+  - a44f2c99 fixed a product race. `sweepMediaTemp` (MediaPrep.kt) called Kotlin's `deleteRecursively` on single files, which asserts when a file goes mid-walk. Plain files now get `delete()`.
+  - bbfab662: AppRootTest's role-switch test waits for the first card read.
+  - Like-for-like on CI's nine named failures: 4 of 9 failed at eebfa21d, 0 of 9 at bbfab662.
+  - Full runs: full4 and full7 had 0 failed; full5 and full6 had 1 each, and each was fixed. Each full run found about one new latent race, so the lead stopped the hunt after full7 and left CI as the next full run.
+  - The Windows gate did not finish: Claude Code stopped it when the PC ran critically low on memory. It needs a rerun.
+  - Engine fact (2.1.335): the roster agent held only Context7's `mcp__` tools, so subagents don't get `claude-artifacts`.
+  - Leftovers went to #270 (comment of 2026-12-03): `DiskImageCache.wipeFiles` uses the same pattern, the sweep outlives its test, and SideMenuTest has weak request-count waits.
+- **#240's body was updated on 2026-12-03:** the Evidence table with #266's row, both reviews, CI, the Known limits, and a Blast Radius that names #266's Android product fixes. Its closing issues were checked: #251 to #264 and #266 to #269.
+- **Routed to setup-review round 1, not #240:**
+  - `CLAUDE.md` gives no next step when git refuses `git worktree remove` because the worktree has changes. This goes with sim 0021's removal script.
+  - `git()` in `.claude/hooks/lib.mjs` has no timeout.
+  - git-guard refused a setup-writer's `git init` for a scratch repo, which is evidence for [sim 0010](../sim/0010-scouts-cannot-build-probe-fixtures.md).
+  - The 239k and 188k token runs are evidence for sim 0017's 150k prediction, and the 22-minute 2-core full runs for sim 0008.
+- **Handoff to a new session (the user's decision, 2026-12-03).** Next steps, in order:
+  1. CI at 40a32a8d: `check` and `android`. If `android` fails on a new flake, bring the user the choice (rerun, or another fix round by a fresh `android` agent).
+  2. The Windows gate at 40a32a8d by `test-runner`, when the PC has memory to spare.
+  3. Fill #240's CI line.
+  4. The pre-merge-review skill on #240's final head. Round 1's verdicts are above.
+  5. `gh pr ready 240`, then the merge the skill prescribes.
+  6. Add `android` to "Protect main"'s required checks.
+  7. Remove the worktrees by literal path (sim 0021): the #266 ones (agent-a05f2624a30d3ac70, agent-ad54b05bcab43dbc5, agent-aef68663a55f39d42, agent-ae97531bd7b318972), the pm240 ones (agent-a0234c617270122df, agent-ad632739df84e2d43, agent-ac5f261bb04eb0109), their branches, and the `t260-ci\lx` scratch (2.2 GB).
+  8. Advisor off.
+  9. Setup-review round 1.
+  10. #265, once marshell is done.
