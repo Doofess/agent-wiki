@@ -33,4 +33,13 @@ opened: 2026-11-29
 - observed: due at the first slice's implement-spec run (slice 1, #242).
 - status: current
 
+## Attempt 4 (2026-12-03, omnichannel-platform)
+- what: tickets that only share a file, such as `.claude/settings.json` or the session-start hook, no longer get "blocked by" edges. They run in parallel. Before reporting, each builder merges the integration tip into its own branch and settles that file's conflict there, so the merger gets a clean merge. Edges stay only for real build order (database → api → windows → android). The change touches `CLAUDE.md`'s Ticket routing and the builders' files. It goes into the fix spec of omnichannel-platform's setup-review round 1 (setup-writer).
+- why: the merger can't settle conflicts, so in the #251 run the lead chained the tickets that edit one shared file, the settings.json chain #254 to #258 among them, as attempt 3 notes. That kept one or two agents on them instead of three to four. It came up as the lead's friction offer after #251.
+- predicted: in slice 1's implement-spec run (#242), tickets that share only a file run at once, and the merger sends no merge conflict back to a builder.
+- accepted: yes, by the user, 2026-12-03 ("Parallel, builder settles (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
+- observed: due at slice 1's implement-spec run (#242).
+- status: current
+
 ---

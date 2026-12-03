@@ -22,4 +22,13 @@ opened: 2026-12-01
 - observed: due at the laptop run of #265.
 - status: current
 
+## Attempt 3 (2026-12-03, omnichannel-platform)
+- what: the SessionStart note warns when gitleaks is missing and gives its install command, beside its warnings for the gate script, Python, the plugin and the Android pieces. In the fix spec of omnichannel-platform's setup-review round 1 (setup-writer).
+- why: matches the record. The pre-commit hook needs gitleaks on every PC, and on the desktop it refused a wiki commit for lack of it with no warning beforehand (the lead's friction list, 2026-12-01).
+- predicted: on #265's laptop run, the note names gitleaks until it is installed, and no commit is refused for lack of it without that warning showing first.
+- accepted: yes, by the user, 2026-12-03 ("Add the warning (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
+- observed: due at the laptop run of #265.
+- status: current
+
 ---

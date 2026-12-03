@@ -36,4 +36,13 @@ opened: 2026-11-30
 - observed: due at the next marshell ticket with three or more review rounds after #277 merges.
 - status: current
 
+## Attempt 4 (2026-12-03, omnichannel-platform)
+- what: attempt 3's cap in omnichannel-platform. A builder or reviewer is resumed for at most two fix rounds. From the third round, or sooner when its context is already large, a fresh agent of the same area takes over. Its brief names the old branch, the findings so far and the scratch files. The rule is one line in `CLAUDE.md`'s How work runs, beside attempt 2's "Fix rounds resume the same builder in its worktree". In the fix spec of omnichannel-platform's setup-review round 1 (setup-writer).
+- why: matches the record. Marshell's lead session relayed the user's 2026-12-03 guidance ("make sure that each session/subagent doesn't get too big of a task and gets confused while doing it") and attempt 3. Attempt 2 here sets no cap.
+- predicted: at the next omnichannel-platform ticket with three or more fix rounds, the third round goes to a fresh agent of the same area, and no subagent's reported usage passes about 150k tokens.
+- accepted: yes, by the user, 2026-12-03 ("Same cap here (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d; relayed from marshell's lead session (branch `fix-heredoc-wrapped-shell`).
+- observed: due at the next omnichannel-platform ticket with three or more fix rounds.
+- status: current
+
 ---

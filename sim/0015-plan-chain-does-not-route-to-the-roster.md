@@ -43,6 +43,21 @@ opened: 2026-11-30
 - accepted: the user, 2026-12-01 (grilling round 1: "Builders: clients + server", the lead's recommended option).
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #261 (merged ca3bd06a).
 - observed: partly (2026-12-01, #251's own run): the thirteen tickets #252 to #264 each stayed in one area and the lead routed each without asking. No clients or server vertical ticket has run yet: the server-then-clients split is due at the first slice's implement-spec run (slice 1, #242).
+- status: revised (attempt 3, 2026-12-01)
+
+## Attempt 3 (2026-12-01, omnichannel-platform)
+- what: the 11-agent roster. `clients` and `server` retire, and four builders split the work by language:
+  - `database`: `supabase/` and `tests/integration/`;
+  - `api`: `apps/api` and the booking-domain, api-contract, api-client, member-import and branch-setup packages; it runs the OpenAPI generators;
+  - `windows`: `apps/desktop`, `packages/client-core` and `packages/strings`; it runs `strings:kotlin`;
+  - `android`: `apps/android`, except the generated files.
+
+  In Ticket routing, a vertical feature splits into at most four tickets, database → api → windows → android, joined by "blocked by". A D431 pair is two tickets, the Windows one first. Built as #267 (merged d1bad0f5) and #268 (merged eebfa21d). This replaces attempt 2's two-way split.
+- why: the user's own decision on 2026-12-01, not a friction offer: "lets go with 11 in the roster and devide windows and android for example cause i don't want to load both typescript lsp and kotlin lsp at the same time". It is recorded here because it changes this record's routing ([the rollout page](../omnichannel-platform/2026-12-01-agent-workflow-rollout.md), "The 11-agent roster").
+- predicted: at slice 1's implement-spec run (#242), every ticket names one of the four areas. A vertical feature runs database → api → windows → android with no builder stopping on a seam outside its area, and the lead dispatches each ticket without asking.
+- accepted: the user, 2026-12-01 (the amendment comment on #251; each detail was the lead's recommended option).
+- provenance: omnichannel-platform, lead, claude-opus-5-5, #267 (merged d1bad0f5), #268 (merged eebfa21d).
+- observed: partly (2026-12-01). #269's live proof showed each new builder allowed inside its area and refused outside it: `android` on `packages/strings/` and the generated `Generated.kt`, `api` on `supabase/`, `database` on `apps/api/`. The routing itself is due at slice 1's run (#242).
 - status: current
 
 ---

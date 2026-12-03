@@ -75,3 +75,12 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: claude-setup, lead, claude-opus-5-5; PR #118 head ae63151.
 - observed: 2026-11-30, PR #118's last review (round 4, head f91f195): held. It found no verbless-gh spelling past git_guard. Its one guard finding was a different reading: a runner feeding `gh api` its method or endpoint. That is pre-existing on main and filed as #119 item 2.
 - status: current
+
+## Attempt 9 (2026-12-03, omnichannel-platform)
+- what: one line in the writers' and the merger's agent files. Run the manifest step and `git add` first, then `git commit` in a call of its own. The reason: the pre-commit hook (gitleaks and the `FILE_MANIFEST.json` check) judges the whole command before any part of it runs. The parser doesn't change. In the fix spec of omnichannel-platform's setup-review round 1 (setup-writer).
+- why: in #251, "update the manifest, add, commit" in one call was always refused, and agents found the split only by failing ([the rollout page](../omnichannel-platform/2026-12-01-agent-workflow-rollout.md), the #264 live proof). It matches this record: a hook that reads command text refuses an honest, ordinary command. Following attempts 5 and 8, the fix documents the working form instead of widening the reading.
+- predicted: in the first omnichannel-platform spec built after the fix merges, no writer or merger reports this refusal or a retry after it.
+- accepted: yes, by the user, 2026-12-03 ("Document separate calls (Recommended)").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
+- observed: due at the first omnichannel-platform spec built after round 1's fixes merge.
+- status: current

@@ -264,3 +264,31 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
 - **Live proof results (#264, 2026-12-01):** recorded on PR #240 (comment of 2026-12-01): every agent's tools, refusals and allowed paths as designed; findings: the lead still loads context7 from the main checkout's `.mcp.json` (Claude Code reads parent folders' `.mcp.json`), MCP instructions reach every subagent without tools, subagents read the lead's `CLAUDE.md`, and the pre-commit hook judges a chained command before it runs.
 
 - **2026-12-01, the user (recommended option):** keep the 11-agent split after the lead showed the language servers are shared by the whole session ([engine facts](../shared/claude-code-engine-facts.md)); the shared servers are a known limit. #269's per-builder "starts no other server" check was revised accordingly.
+
+## After the 11-agent roster (2026-12-01 to 12-03)
+
+- **The #251 tickets.** #267 merged as d1bad0f5 and #268 as eebfa21d. #269's live proof of the four new builders passed and is recorded on PR #240 (comment of 2026-12-01). Every ticket except #266 is merged into `agent-rollout` at eebfa21d.
+- **#266, Android unit tests on Linux.**
+  - The first builder was stopped by accident. A fresh `clients` agent continued from its commits on `t266-finish` (43b0da97..0c21f00e, on ca70cdd4), then hit the weekly usage limit with the work unverified.
+  - 2026-12-03: `clients` no longer exists (the area hook refuses an unknown area), so the lead started a fresh `android` agent. It merges `t266-finish` into its own branch, then quotes Linux red and green (WSL, the `t260-ci` scripts) and the Windows gate. The lead raised it to Opus, which CLAUDE.md allows for a tricky test race.
+  - The reason given at the time, that the limit had not yet reset, was a misread clock: Git Bash prints Jerusalem time as "JST", and the lead's `TZ=Asia/Jerusalem` call came back two hours off.
+  - #266's `## Area` now reads `android`.
+- **Leftovers:** #270 (needs-triage) lists the minor findings not fixed in the slice, by owning area. Its "reception approval" item was widened to every file still using the term (desktop, integration tests, five docs), with applied migrations and frozen docs left as history.
+- **Engine, 2026-12-03:** Claude Code 2.1.335 restarted this session at 15:46 and serves artifacts as Claude Code's own `claude-artifacts` MCP server ([engine facts](../shared/claude-code-engine-facts.md)). `tools.md:18` says `whatsapp_biz` is "the lead's only MCP server", which is no longer true. The #264 and #269 proofs ran on 2.1.333.
+- **The user's decisions, 2026-12-03 (each the lead's recommended option):**
+  - Remove the #251 worktrees now, before #240 is ready. Kept: `agent-rollout`, both #266 worktrees, the running agent's worktree and the `t260-ci` scratch.
+  - Accepted setup fixes are built in setup-review round 1's fix spec, and #240 doesn't grow.
+  - The two-round resume cap applies here too ([sim 0017](../sim/0017-fix-rounds-respawn-builders-from-scratch.md) attempt 4).
+  - `claude-artifacts` stays on, and `tools.md` is reworded to "the only project MCP server" with the round-1 fixes.
+  - Friction offers, all accepted:
+    - [sim 0003](../sim/0003-lead-spawns-too-few-agents.md) attempt 4: tickets that share a file run in parallel, and the builder settles the conflict;
+    - [0007](../sim/0007-text-guards-refuse-ordinary-commands.md) attempt 9: commit in a call of its own;
+    - [0019](../sim/0019-a-fresh-clone-lacks-per-clone-state.md) attempt 3: a gitleaks warning;
+    - [0021](../sim/0021-hook-made-worktrees-outlive-their-tickets.md): a worktree removal script;
+    - [0022](../sim/0022-hook-and-docs-rule-disagree-on-line-endings.md): the whitespace check ignores CR;
+    - [0023](../sim/0023-windows-path-forms-break-tools.md): a path-form fixture in the hook tests.
+  - [0015](../sim/0015-plan-chain-does-not-route-to-the-roster.md) attempt 3 records the 11-agent routing.
+- **Not offered:** CI's one Docker networking flake, the hand-kept STATUS lag (removed by the freeze), and PR #239's repeated round finding (sim 0016). These have no change to the environment to offer. The candidates already on #270 were also left out.
+- **Clean-up, 2026-12-03:**
+  - `git worktree remove` deregistered all 30 worktrees. It removed only 3 folders and stopped on "Filename too long" for 27, because `core.longpaths` is unset ([sim 0021](../sim/0021-hook-made-worktrees-outlive-their-tickets.md)).
+  - The leftover folders are scanned for links that point outside them, then deleted one literal path at a time.
