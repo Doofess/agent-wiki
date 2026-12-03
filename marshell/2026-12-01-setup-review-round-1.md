@@ -225,6 +225,17 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
     - The resumed reviewer failed `5e21ec37` with two new escapes.
     - The user ruled parse-only ([sim 0005](../sim/0005-text-guards-get-bypassed.md) attempt 11, revised again). The reviewer's four blind-spot forms went to #265 (comment 7392469529).
 
+- **PR #279 (2026-12-03 to 2026-12-04):**
+  - **Local checks:** CI's list passed on `82483d58`. The first `cargo test` lost 6 `github_api` tests to the known load flake while #277's writer ran its suite; a quiet rerun passed 4946 with 7 ignored.
+  - **Pre-merge round 1:** 2 Important findings and 4 nits.
+    - **The parse check:** it passed commands to Git Bash as arguments, and Git Bash rewrote any command without a space. The lead proved it before briefing: `echo'unclosed` passed `bash -n` that way, and failed on stdin. It now sends commands on stdin.
+    - **The junction line:** it lacked the no-junction clause, and it now has it.
+    - **Three nits fixed:** the Flow pointer's section, the kit's inherited global git config, and option-like ref names.
+    - **One nit not changed:** temp-folder probe repos.
+  - **Round 2:** 7 nits. The user chose to merge and file leftovers, on [#280](https://github.com/Doofess/marshell/issues/280), including whether `lib.mjs` and `guard-files.mjs` join the budget's file list.
+  - **The merge:** #279 merged as Doofess/marshell@558475f3 and closed #276. The bypass-half commits `d6b5f8c0` and `5e21ec37` are in `main`'s history through item 4's branch.
+  - **Next:** #277, built at `a3b44f05` on top of `setup-276`, gets its own PR.
+
 ### Declined offers
 - 2026-12-03, the retro on `76ea0e12`: a `CLAUDE.md` Flow line saying a brief states a claim about an outside program as proved (command and output) or as "prove first". Declined: the triage line proves the claim before the brief is written.
 - 2026-12-03, the same retro: `setup-writer.md:56` widened from Claude Code to bash and git, and a `marshell-reviewer.md` line to check each changed guard reading in Git Bash. Declined: #276 item 4's two-way cross-check covers guard readings mechanically.
