@@ -379,3 +379,25 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
   - That was the skill's third-round stop. **The user, 2026-12-03 (the lead's recommended option):** merge without a round 4. The real findings went to #274 (needs-triage), for setup-review round 1's fix spec with the guard-parser work. This is more evidence for [sim 0005](../sim/0005-text-guards-get-bypassed.md) and [0016](../sim/0016-prose-review-rounds-do-not-converge.md): every round on git-guard found new parser gaps.
 - **Windows gate at e5dbf735:** 3,520 passed, 0 failed, 3 skipped. Lock tests passed 19 with 1 skipped on Windows.
 - #240's body gained rounds 2 and 3 and Known limits for #272, #273 and #274. The review was recorded at e5dbf735 by `gate.py record`. `gh pr ready 240` ran, then auto-merge with `--match-head-commit e5dbf735…`, waiting on CI run 47207727935.
+- **#240 merged** as 63c75f94 (2026-12-03, 21:53 UTC). CI run 47207727935 passed `check` and `android`. "Protect main" (ruleset 25596203) now requires `check` and `android`.
+- **Clean-up after #240** (a Sonnet `general-purpose` agent, by literal paths):
+  - All 10 worktrees hit "Filename too long". Each held about 2,211 links, none pointing outside its folder. Each was deleted with the `\?\` prefix, then `git worktree prune`. Their 15 branches went with `git branch -d`.
+  - `t260-ci\lx` (2.3 GB) turned out to be in an earlier session's scratchpad, not WSL, and was deleted.
+  - The agent first reported "not found" while its own search was still running: an early report.
+- **#273, the Kotlin pin** (PR #275, merged 5772729d on 2026-12-04):
+  - kotlin-lsp 271.3588.0 (published 2026-11-28); the LSP `initialize` round trip was proven.
+  - Review round 1: one nit fixed (VENDOR.md's bump step now greps for the old version).
+  - Review round 2, the user's decisions: the same-server SHA-256 goes to #277, with setup-review round 1; a dated research note is history and stays as written.
+  - The builder guessed that the new build expires around 2026-12-23: 30 days, from build dates 2026-11-03 and 2026-11-23.
+  - The lead's brief told the builder to push, and git-guard refused it, rightly. Pushing is the lead's or `merger`'s job.
+- **#276, the expiry warning** (PR #278, the user's choice: its own ticket, before 2026-12-20):
+  - Design: `launch.mjs` → `runServer`. stdin and stdout are inherited; stderr is scanned for "build of kotlin-server has expired". On that phrase and a non-zero exit it writes `omni-expired.txt`. A clean exit 0 clears the marker. `session-start.mjs` warns and names the marker's path.
+  - Before review, the lead tightened the match from a bare `/has expired/`.
+  - Three review rounds:
+    - Round 1: exit 7 alone no longer counts (the lead recalls that IntelliJ launchers use 7 for licence errors), the clean run clears the marker, and an EPIPE handler was added.
+    - Round 2: round 1's backpressure pause drew three findings. Removing it, and requiring a non-zero exit, fixed them. This is evidence for [sim 0016](../sim/0016-prose-review-rounds-do-not-converge.md): an added clause drew the next findings, and code, not just prose, behaved the same way.
+    - Round 3: two nits, not changed.
+  - Recorded at 338b5651, with auto-merge on.
+- **Left for later:**
+  - A `tools.md` line on the expiry warning, which waited for #275.
+  - Scratch files: the `t276\lad` copy of the expired install (1.2 GB), `%TEMP%\idea-system…` folders, the `slot-r2\node-dl` Linux Node (35 MB), and `%LOCALAPPDATA%\omni\kotlin-lsp\271.2085.0`.
