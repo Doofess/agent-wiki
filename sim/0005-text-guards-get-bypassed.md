@@ -122,3 +122,8 @@ opened: 2026-11-29
 - observed: due at the next guard-parser PR after #276 merges.
 - status: current
 - revised 2026-12-03 (the retro on `76ea0e12`, before the build): the check runs **both directions** ([#276 comment 7388733496](https://github.com/Doofess/marshell/issues/276#issuecomment-7388733496)). Besides the hidden-`RAN` bypass check, each command a test calls honest also runs through `bash -n` and a plain run, and a bash syntax error fails it. The bypass direction alone would not have caught `76ea0e12`, whose payload holds no git. Added prediction: on `76ea0e12`'s tests the wrong-reading direction goes red.
+- revised again 2026-12-03, during the build: **parse-only** ([#276 comment 7393239226](https://github.com/Doofess/marshell/issues/276#issuecomment-7393239226)). The bypass half, which ran each command in a sandboxed Git Bash, drew new sandbox escapes in both `marshell-reviewer` rounds, so the lead took the design to the user by `CLAUDE.md`'s Flow rule.
+  - **Round 1, at `d6b5f8c0`:** `SHELLOPTS`/`PS4`, `bash -l`, blindness after `&&`, and process leftovers.
+  - **Round 2, at `5e21ec37`:** `bash -O extglob -p` re-enabled `kill` and stopped the reviewer's own process, `-O … -i` ran a `.bashrc`, and blindness after `||`.
+  - **The user chose "Parse-only now":** only `bash -n` on the commands a test calls honest ships. The bypass half moves to #265's suggested guard-parser slice ([comment 7393239741](https://github.com/Doofess/marshell/issues/265#issuecomment-7393239741)).
+  - **What this leaves of the prediction:** only the wrong-reading part. The next guard-parser change that makes an honest test case invalid bash goes red before a review.

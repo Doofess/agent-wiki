@@ -218,6 +218,13 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
   - **One triage line in claude-setup's `pre-merge-review`:** a claim about another program is settled by running it ([Doofess/claude-setup#148](https://github.com/Doofess/claude-setup/issues/148); [sim 0024](../sim/0024-tool-behaviour-claims-pass-unproved.md) attempt 1).
   - **Lower-severity notes, no file change:** the writer issued almost every call twice (wrong working folder first, since the lead's brief named the lead's worktree path), and the reviewer ran `pnpm test:claude` on top of the two files it covers. Builder briefs name no worktree path, and reviewer briefs ask for one suite run.
 
+- **#276's build (2026-12-03):**
+  - **Items 1 to 3** merged into `setup-276` as `3de1dde8`, `b961e121` and `84f173ee`. Item 2's kit is `.claude/hooks/test-kit.mjs`. A gap it found, git through `node -e` or `python -c`, went to #265 (comment 7389618662).
+  - **Item 4, the bash cross-check:**
+    - `marshell-reviewer` failed `d6b5f8c0` with three sandbox findings. A fresh writer fixed them in `5e21ec37`, taking over from the first writer, which was about 208k tokens deep.
+    - The resumed reviewer failed `5e21ec37` with two new escapes.
+    - The user ruled parse-only ([sim 0005](../sim/0005-text-guards-get-bypassed.md) attempt 11, revised again). The reviewer's four blind-spot forms went to #265 (comment 7392469529).
+
 ### Declined offers
 - 2026-12-03, the retro on `76ea0e12`: a `CLAUDE.md` Flow line saying a brief states a claim about an outside program as proved (command and output) or as "prove first". Declined: the triage line proves the claim before the brief is written.
 - 2026-12-03, the same retro: `setup-writer.md:56` widened from Claude Code to bash and git, and a `marshell-reviewer.md` line to check each changed guard reading in Git Bash. Declined: #276 item 4's two-way cross-check covers guard readings mechanically.
