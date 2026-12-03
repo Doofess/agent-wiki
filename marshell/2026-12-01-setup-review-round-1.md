@@ -208,3 +208,8 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
     - The lead worktree `fix-heredoc-wrapped-shell` stays until its session ends.
     - The setup-276 worktree was made from `origin/main` at `2379d4fb`.
 - **#276 item 2:** the fixture helper in the hook tests' shared code, so the reviewer's guard gets no new path rule ([comment 7319272474](https://github.com/Doofess/marshell/issues/276#issuecomment-7319272474)).
+- **#276 starts (2026-12-03, a new session in `.claude/worktrees/setup-276`, branch `setup-276` off `2379d4fb`).** The user's decisions ([#276 comment 7387327158](https://github.com/Doofess/marshell/issues/276#issuecomment-7387327158)):
+  - **Item 1's round budget takes #278's narrowing:** a guard-parser PR fixes only findings it introduces; holes `main` already has go to #265 from round 1.
+  - **Item 4 added:** a bash cross-check in the hook tests, on item 2's helper, its own writer task after item 2 ([sim 0005](../sim/0005-text-guards-get-bypassed.md) attempt 11).
+  - **A retro** on the `setup-writer` session that built `76ea0e12` (subagent `agent-a08b1f265f5a33d2d` of lead session `4ad07863`), before #276's briefs.
+  - **Cleanup:** the lead worktree `fix-heredoc-wrapped-shell` and its local branch are removed.

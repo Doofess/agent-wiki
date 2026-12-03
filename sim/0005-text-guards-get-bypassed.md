@@ -112,3 +112,12 @@ opened: 2026-11-29
   - **Claude Code's commit form** is unchanged when no such comment comes before it.
   - **The fix this points to** is a `tokenize` that matches bash, suggested on #265 as a guard-parser slice.
 - status: current
+
+## Attempt 11 (2026-12-03, marshell)
+- what: a bash cross-check in marshell's hook tests (`.claude/hooks/`). Each guard test command that a guard lets through is also run in Git Bash, with git swapped for a stub that prints `RAN`; the test fails when bash runs the stub, so the guard passed a command that runs git. It builds on #276 item 2's shared fixture helper and is #276's item 4, its own small `setup-writer` task ([#276 comment 7387327158](https://github.com/Doofess/marshell/issues/276#issuecomment-7387327158)).
+- why: on PR #278 every relaxation of attempt 10's fail-closed reading regressed (`7d544718`, `62337bda`, `76ea0e12`). `76ea0e12` changed the reading on a review finding's claim about how bash reads `'` in `"${…}"`, taken on trust. Each regression was caught only by a reviewer who checked bash itself in Git Bash, with `echo RAN` in place of git ([the round's page](../marshell/2026-12-01-setup-review-round-1.md), "PR #278").
+- predicted: the next guard-parser change that loosens a reading gets a failing test from the cross-check before any reviewer round. Checkable at the next guard-parser PR after #276 merges: no reviewer or pre-merge round reports a form that bash runs and the guard passes while the cross-check passed it.
+- accepted: yes, by the user, 2026-12-03 ("Yes, own spawn").
+- provenance: marshell, lead, claude-opus-5-5, branch `setup-276` off Doofess/marshell@2379d4fb.
+- observed: due at the next guard-parser PR after #276 merges.
+- status: current
