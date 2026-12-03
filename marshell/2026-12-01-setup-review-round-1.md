@@ -186,4 +186,13 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
   - **The outcome:** by the ruling's fallback, the PR ships `3bacbed2`. Both comment-skip commits stay on branch `worktree-agent-a04a61ded52ae690f`, unmerged, and the writer is retired.
   - **The cost of the fallback:** at 3bacbed2 an honest commit heredoc after a `#` comment holding an apostrophe or backtick stays refused for the roles and asked in S10.
   - **What's left:** the honest fix needs `tokenize`'s `#` rule to match bash, a change to all seven callers' reading. It goes to #265.
+- **PR #278 (2026-12-03):**
+  - **The PR:** `fix-heredoc-wrapped-shell` merged `3bacbed2` as `51863bd7`, and PR #278 opened. The test runner's CI checks were green, and so was GitHub CI (36m).
+  - **Pre-merge round 1:** five findings, all verified by the lead's probe. Four are holes `main` already has:
+    - a heredoc fed to a shell inside `"$(…)"`, which the PR's own comment wrongly said the substitution reads;
+    - a wrapper whose option takes a value, so that even a plain `nice -n 10 git push origin main` passes every guard on `main`;
+    - `bash -c 'bash' <<A`;
+    - ANSI-C `$'…'`.
+  - **The one new finding:** a false refusal from `inBraces`, `echo "${x:-it's}"; cat <<EOF`.
+  - **The owner's ruling:** fix only the PR's own finding (and the wrong comment), and file the four on #265. The open forms are suggested as a guard-parser slice rather than more patch rounds. A fresh `setup-writer` took the fix.
 - **#276 item 2:** the fixture helper in the hook tests' shared code, so the reviewer's guard gets no new path rule ([comment 7319272474](https://github.com/Doofess/marshell/issues/276#issuecomment-7319272474)).
