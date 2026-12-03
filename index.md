@@ -29,6 +29,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0021 hook-made worktrees outlive their tickets](sim/0021-hook-made-worktrees-outlive-their-tickets.md): WorktreeCreate, git worktree remove, node_modules junctions, long paths, clean-up.
 - [0022 the commit hook and the docs rule disagree on line endings](sim/0022-hook-and-docs-rule-disagree-on-line-endings.md): CRLF, trailing whitespace, docs.md.
 - [0023 Windows path forms break tools](sim/0023-windows-path-forms-break-tools.md): 8.3 names, spaces, URL-encoded paths, Robolectric, hook tests.
+- [0024 a claim about what a program does passes from agent to agent unproved](sim/0024-tool-behaviour-claims-pass-unproved.md): review findings, triage, briefs, bash semantics, pre-merge-review.
 
 ## Shared
 

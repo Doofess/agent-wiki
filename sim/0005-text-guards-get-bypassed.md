@@ -121,3 +121,4 @@ opened: 2026-11-29
 - provenance: marshell, lead, claude-opus-5-5, branch `setup-276` off Doofess/marshell@2379d4fb.
 - observed: due at the next guard-parser PR after #276 merges.
 - status: current
+- revised 2026-12-03 (the retro on `76ea0e12`, before the build): the check runs **both directions** ([#276 comment 7388733496](https://github.com/Doofess/marshell/issues/276#issuecomment-7388733496)). Besides the hidden-`RAN` bypass check, each command a test calls honest also runs through `bash -n` and a plain run, and a bash syntax error fails it. The bypass direction alone would not have caught `76ea0e12`, whose payload holds no git. Added prediction: on `76ea0e12`'s tests the wrong-reading direction goes red.

@@ -213,3 +213,11 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
   - **Item 4 added:** a bash cross-check in the hook tests, on item 2's helper, its own writer task after item 2 ([sim 0005](../sim/0005-text-guards-get-bypassed.md) attempt 11).
   - **A retro** on the `setup-writer` session that built `76ea0e12` (subagent `agent-a08b1f265f5a33d2d` of lead session `4ad07863`), before #276's briefs.
   - **Cleanup:** the lead worktree `fix-heredoc-wrapped-shell` and its local branch are removed.
+- **The retro on `76ea0e12` (2026-12-03, the user's `/mattpocock-skills:retro`).** A claim about bash went from the round-1 `/code-review high` finding to the lead's brief to the writer, and none of the three ran bash. The lead's "verification" probe only compared the guard with itself. Sources: lead session `4ad07863` and its subagents (listed in [sim 0024](../sim/0024-tool-behaviour-claims-pass-unproved.md)). The user's decisions:
+  - **#276 item 4 checks both directions:** honest test commands must also parse and run in bash ([#276 comment 7388733496](https://github.com/Doofess/marshell/issues/276#issuecomment-7388733496); [sim 0005](../sim/0005-text-guards-get-bypassed.md) attempt 11, revised).
+  - **One triage line in claude-setup's `pre-merge-review`:** a claim about another program is settled by running it ([Doofess/claude-setup#148](https://github.com/Doofess/claude-setup/issues/148); [sim 0024](../sim/0024-tool-behaviour-claims-pass-unproved.md) attempt 1).
+  - **Lower-severity notes, no file change:** the writer issued almost every call twice (wrong working folder first, since the lead's brief named the lead's worktree path), and the reviewer ran `pnpm test:claude` on top of the two files it covers. Builder briefs name no worktree path, and reviewer briefs ask for one suite run.
+
+### Declined offers
+- 2026-12-03, the retro on `76ea0e12`: a `CLAUDE.md` Flow line saying a brief states a claim about an outside program as proved (command and output) or as "prove first". Declined: the triage line proves the claim before the brief is written.
+- 2026-12-03, the same retro: `setup-writer.md:56` widened from Claude Code to bash and git, and a `marshell-reviewer.md` line to check each changed guard reading in Git Bash. Declined: #276 item 4's two-way cross-check covers guard readings mechanically.
