@@ -173,4 +173,5 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
   - **The user's decisions that day:**
     - Cap a resumed agent at two fix rounds: #277, [sim 0017](../sim/0017-fix-rounds-respawn-builders-from-scratch.md) attempt 3.
     - Run #276 in a new session in its own worktree, after the fix PR merges, split into small writer spawns.
+    - Keep Claude Code 2.1.335's own `claude-artifacts` MCP server on for the lead (it replaced the built-in `Artifact` tool; [engine facts](../shared/claude-code-engine-facts.md)). Only `CLAUDE.md`'s "The lead loads none" gets reworded to "no project MCP servers", added to #277 (#275 comment 7380743104).
 - **#276 item 2:** the fixture helper in the hook tests' shared code, so the reviewer's guard gets no new path rule ([comment 7319272474](https://github.com/Doofess/marshell/issues/276#issuecomment-7319272474)).
