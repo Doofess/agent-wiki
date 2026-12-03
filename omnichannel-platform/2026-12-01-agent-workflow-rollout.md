@@ -306,3 +306,12 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
   - Its context was well past [sim 0017](../sim/0017-fix-rounds-respawn-builders-from-scratch.md) attempt 4's cap, so the lead started a fresh `android` agent from 0597bd19 rather than resuming it. The fresh agent's brief: the SideMenuTest flake test first; the full suite twice at 0 failed; like-for-like red and green on the CI filter; the Windows gate; a `progress.md` handoff file as it goes.
   - The 239k tokens and the 14-minute 2-core full run are evidence for sim 0017's 150k prediction and [sim 0008](../sim/0008-whole-suite-too-slow-for-ticket-loop.md), to weigh at the next SIM read.
   - The product side of 670ebc70 went to its own issue, #271 (needs-triage): on Android, the calendar's view menu closes when the providers answer late, plus a D431 check of the Windows app.
+- **The user's decisions, 2026-12-03, after asking why the setup work takes so long** (it was in its third day):
+  - #240 waits for #266. The lead's recommendation, taking #266 off #240, was declined.
+  - Setup review: one round after #240 merges, then decide on more from its important findings. This replaces the three rounds planned earlier (the lead's recommendation).
+  - The lead's account of where the time went:
+    - #251 grew to 18 tickets, mostly hooks, language servers, Android tooling and CI rather than agent files;
+    - every ticket got the full product-code process;
+    - three #266 agents stalled (an accidental stop, the weekly usage limit, the turn limit);
+    - Windows path and line-ending friction;
+    - serial wiki and SIM writes by the lead.
