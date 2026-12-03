@@ -86,7 +86,13 @@ opened: 2026-11-29
 - predicted: the next guard-parser PR in marshell merges after at most four review rounds, two of them fixing everything. No round after the second fixes a Minor or a nit, and each such finding has a #265 comment.
 - accepted: yes, by the user, 2026-12-01 (friction offer after spec #266, "Guard-PR round budget").
 - provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
-- observed: due at the next marshell PR that changes a guard's parser.
+- observed: 2026-12-03, PR #278 (#265 item 1), merged as Doofess/marshell@2379d4fb. **The prediction held.**
+  - **Rounds:** #278 merged after two pre-merge rounds. Before the PR, `marshell-reviewer` ran six rounds on its branch.
+  - **Round 1:** 5 findings. One fix: a wrong code comment. The nit "fix" in it proved wrong in Git Bash, reopened a bypass, and was reverted with pin tests.
+  - **Round 2:** 5 findings, recorded only. All of them pass on `main` the same way.
+  - **The owner narrowed "fix everything":** after round 1, the owner ruled that the PR fixes only what it adds itself. Holes that `main` already has go to #265.
+  - **Every unfixed finding is on #265:** comment 7386426173.
+  - No round after the second ran.
 - status: current
 
 ## Attempt 10 (2026-12-01, marshell)
@@ -95,5 +101,14 @@ opened: 2026-11-29
 - predicted: `marshell-reviewer`'s next review of the heredoc reading, and the fix PR's pre-merge review, find no `<<` form where the two readers disagree that passes a role or S10 while `main` refuses it. The known cost is a false ask or refusal on odd honest text, such as an arithmetic `<<`. Claude Code's `git commit -m "$(cat <<'EOF' …)"` form is unchanged.
 - accepted: yes, by the user, 2026-12-01 ("Fail closed (Recommended)").
 - provenance: marshell, lead, claude-opus-5-5. The branch `fix-heredoc-wrapped-shell` off Doofess/marshell@d39a398b, with the builder's branch at `cfb2780a`.
-- observed: due at `marshell-reviewer`'s re-review of the fail-closed build, and at the fix PR's pre-merge review.
+- observed: 2026-12-03, PR #278, merged as Doofess/marshell@2379d4fb. **It held for the fail-closed build itself** (`3bacbed2`).
+  - **Nothing that `main` refuses passes:** the sweeps by `marshell-reviewer` (over 300 payloads) and both pre-merge rounds found no form that passes a role or S10 while `main` refuses it.
+  - **Every relaxation on top of it failed review with such a form,** and each was dropped or reverted:
+    - `7d544718` (skip comments in `substitutions()`);
+    - `62337bda` (a narrower comment-span rule);
+    - `76ea0e12` (read a `'` in a double-quoted `${…}` as text).
+  - **The check is incomplete:** `echo ${x:-$(echo })<<A}` is a form where the readers disagree, and the check misses it. `main` passes it too.
+  - **The cost was larger than predicted.** Honest commit heredocs after a `#` comment holding an apostrophe, a backtick or an unclosed `$(` are refused or asked. Four other honest forms and posix-mode text are refused too (#265 comment 7386426173).
+  - **Claude Code's commit form** is unchanged when no such comment comes before it.
+  - **The fix this points to** is a `tokenize` that matches bash, suggested on #265 as a guard-parser slice.
 - status: current
