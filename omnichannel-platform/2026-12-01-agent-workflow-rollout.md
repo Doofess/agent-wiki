@@ -368,3 +368,14 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
     - The slot builder left a downloaded Linux Node in the session scratch (`slot-r2\node-dl`, 35 MB).
 - **Kotlin language server expired** (found 2026-12-03 when `/plugin` reported it couldn't start). The pinned kotlin-lsp 271.2085.0 exits with "This build of kotlin-server has expired" (exit 7). Issue #273. The user decided a setup-writer bumps the pin in its own small PR right after #240 merges, ahead of setup-review round 1.
 - **Friction** (evidence for [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md)): git-guard refused a Bash `grep` whose pattern held `git tag --`, and the Bash worktree-isolation check refused a `node --test … > file` redirect it had passed once before.
+- **Pre-merge review, round 3** (`/code-review high` at e5dbf735, 2026-12-03): 6 findings.
+  - Four were real, each checked against the code:
+    - (important) git-guard's `CD_COMMANDS` lacks `push-location`, and a `cd` after `then`/`do`/`{` is skipped;
+    - the `--abort` forms pass in protected checkouts;
+    - `scout.md:46` names a branch the guard won't switch to;
+    - `git checkout --detach` is falsely refused.
+  - One was round 2's orphaned-command finding on Windows, now on #272.
+  - One was wrong: the WORKLOG entry, 95edb1d8, predates the freeze, 44496ca8.
+  - That was the skill's third-round stop. **The user, 2026-12-03 (the lead's recommended option):** merge without a round 4. The real findings went to #274 (needs-triage), for setup-review round 1's fix spec with the guard-parser work. This is more evidence for [sim 0005](../sim/0005-text-guards-get-bypassed.md) and [0016](../sim/0016-prose-review-rounds-do-not-converge.md): every round on git-guard found new parser gaps.
+- **Windows gate at e5dbf735:** 3,520 passed, 0 failed, 3 skipped. Lock tests passed 19 with 1 skipped on Windows.
+- #240's body gained rounds 2 and 3 and Known limits for #272, #273 and #274. The review was recorded at e5dbf735 by `gate.py record`. `gh pr ready 240` ran, then auto-merge with `--match-head-commit e5dbf735…`, waiting on CI run 47207727935.
