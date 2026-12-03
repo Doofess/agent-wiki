@@ -201,4 +201,10 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
     - **The revert:** the same writer reverted the logic in `fb027a59`, keeping the comment fix with a one-line reason and adding pin tests. It merged as `2325257a`.
   - **Round 2:** five findings, all passing on `main` the same way, including `${x:-$(echo })<<A}`, a `}` inside `$(…)` within an open `${`. No code changed. The findings went to #265 with the rest ([comment 7386426173](https://github.com/Doofess/marshell/issues/265#issuecomment-7386426173)).
   - **The merge:** #278 merged on 2026-12-03 as Doofess/marshell@2379d4fb. [SIM 0005](../sim/0005-text-guards-get-bypassed.md) attempts 9 and 10 are observed. Next: #276, in a new session in `.claude/worktrees/setup-276`.
+  - **Cleanup (2026-12-03, with the user's OK):**
+    - The two dropped comment-skip commits (`7d544718`, `62337bda`) were pushed to origin as `archive/265-comment-skip`. Their local branch `worktree-agent-a04a61ded52ae690f` is deleted, so that name above is now a dead pointer.
+    - The three agent worktrees and their branches are removed, along with the probe scratch folders.
+    - GitHub deleted `origin/fix-heredoc-wrapped-shell` on merge.
+    - The lead worktree `fix-heredoc-wrapped-shell` stays until its session ends.
+    - The setup-276 worktree was made from `origin/main` at `2379d4fb`.
 - **#276 item 2:** the fixture helper in the hook tests' shared code, so the reviewer's guard gets no new path rule ([comment 7319272474](https://github.com/Doofess/marshell/issues/276#issuecomment-7319272474)).
