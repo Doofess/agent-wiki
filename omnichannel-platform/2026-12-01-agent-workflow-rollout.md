@@ -340,7 +340,7 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
   - git-guard refused a setup-writer's `git init` for a scratch repo, which is evidence for [sim 0010](../sim/0010-scouts-cannot-build-probe-fixtures.md).
   - The 239k and 188k token runs are evidence for sim 0017's 150k prediction, and the 22-minute 2-core full runs for sim 0008.
 - **Handoff to a new session (the user's decision, 2026-12-03).** Next steps, in order:
-  1. CI at 40a32a8d: `check` and `android`. If `android` fails on a new flake, bring the user the choice (rerun, or another fix round by a fresh `android` agent).
+  1. CI at 40a32a8d (run 47195946446): `check` and `android` both passed (2026-12-03), the first green `android` job on this branch.
   2. The Windows gate at 40a32a8d by `test-runner`, when the PC has memory to spare.
   3. Fill #240's CI line.
   4. The pre-merge-review skill on #240's final head. Round 1's verdicts are above.
