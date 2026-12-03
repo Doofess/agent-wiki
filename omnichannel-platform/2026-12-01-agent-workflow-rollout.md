@@ -350,3 +350,21 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
   8. Advisor off.
   9. Setup-review round 1.
   10. #265, once marshell is done.
+
+## The new session: #240's round 2 (2026-12-03)
+
+- **Windows gate at 40a32a8d** (`test-runner`): 3,518 passed, 0 failed, 3 skipped; drift, Kotlin models, strings and calendar vectors ok. With CI run 47195946446 (`check` and `android` passed), it went into #240's CI line.
+- **Pre-merge review, round 2** (`/code-review high` at 40a32a8d): 8 findings. Four important ones were in `scripts/lock/slot.mjs`; four nits were in `docs.md`, `git-guard.mjs` (two) and `MediaPrep.kt`.
+  - Fixed, each test first in its own worktree, in parallel, then merged by `merger` (d163986e, 8ae535e3, e5dbf735; head e5dbf735):
+    - `setup-writer`, raised to Opus, fixed slot findings 1 and 4 (9fcc1be5, 3462986e). A stop now reaches the command's POSIX process group, because forwarding to `sh` alone was proven not to be enough. EPERM, EBUSY and EACCES are waited out with a 30 s bound.
+    - `setup-writer` fixed git-guard 6 and 7 (5456226a, e4c37528). It kept `--sort` out of tag list mode, because `git tag --sort=refname v9` creates a tag.
+    - `android` fixed 8 (061008b5), removing folders children first. The gate passed with 3,520 tests; D431 has no Windows counterpart.
+  - **The user's decisions (each the lead's recommended option):**
+    - Finding 5 (`docs.md` against `CLAUDE.md`) goes to setup-review round 1's fix spec.
+    - Findings 2 (an orphaned command after the helper is killed) and 3 (pid reuse) become known limits, with issue #272 for one liveness redesign.
+  - Builders' notes, not fixed:
+    - With group-kill, `close` can free the slot while the real process is still shutting down (next to #272).
+    - On POSIX the slotted command loses the terminal, and none of the slotted scripts reads it.
+    - The slot builder left a downloaded Linux Node in the session scratch (`slot-r2\node-dl`, 35 MB).
+- **Kotlin language server expired** (found 2026-12-03 when `/plugin` reported it couldn't start). The pinned kotlin-lsp 271.2085.0 exits with "This build of kotlin-server has expired" (exit 7). Issue #273. The user decided a setup-writer bumps the pin in its own small PR right after #240 merges, ahead of setup-review round 1.
+- **Friction** (evidence for [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md)): git-guard refused a Bash `grep` whose pattern held `git tag --`, and the Bash worktree-isolation check refused a `node --test … > file` redirect it had passed once before.
