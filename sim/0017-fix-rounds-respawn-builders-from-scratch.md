@@ -27,4 +27,13 @@ opened: 2026-11-30
 - observed: 2026-12-01, held in the #251 run: the lead resumed builders with SendMessage for #263, #253 and fix-pass groups A and B, each in its own worktree.
 - status: current
 
+## Attempt 3 (2026-12-03, marshell)
+- what: a cap on attempt 1's rule. A builder or reviewer is resumed for at most two fix rounds. From the third round on, or sooner when its context is already large, a fresh agent of the same area takes over, with a brief that names the old branch, the findings so far and the scratch files. `CLAUDE.md`'s Flow states the rule once, and the files that describe resuming point to it. Filed as Doofess/marshell#277 (ready-for-agent), blocked by #276.
+- why: in marshell's #265 item 1 fix (2026-12-01 to 2026-12-03), one `setup-writer` was resumed for four fixes and one `marshell-reviewer` for four reads, reaching about 214k and 251k tokens. The fourth read died on the weekly limit with its sweep done but unjudged. On 2026-12-03 the user said: "make sure that each session/subagent doesn't get too big of a task and gets confused while doing it. Our new setup is made just for that reason." The lead gave the last read to a fresh reviewer with a 20-line scope. Attempt 1 traded context size for tokens, and that trade had no limit.
+- predicted: at the next marshell ticket with three or more review rounds, the third round goes to a fresh agent of the same role, no subagent's reported usage passes about 150k tokens, and a fresh round costs about 40-55k tokens (attempt 1's figure for a fresh spawn).
+- accepted: yes, by the user, 2026-12-03 ("Cap at two rounds (Recommended)").
+- provenance: marshell, lead, claude-opus-5-5, the branch `fix-heredoc-wrapped-shell` (builder head `3bacbed2`).
+- observed: due at the next marshell ticket with three or more review rounds after #277 merges.
+- status: current
+
 ---
