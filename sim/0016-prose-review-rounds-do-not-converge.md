@@ -43,3 +43,12 @@ opened: 2026-11-30
 - outcome (2026-12-04): built in claude-setup#148's PR, Doofess/claude-setup#149, merged as Doofess/claude-setup@1406e48 (squash; reviewed head 0f57c57, four review rounds; round 4's leftovers, mostly edge cases of step 2's detach, are claude-setup#152). `install.ps1` from 1406e48 exited 0, so the installed `pre-merge-review` skill carries the step 2, 4 and 5 lines. Reported by the claude-setup lead session to the omnichannel lead.
 - observed: due at the first code PR with a fix round after claude-setup#148's PR merges.
 - status: current
+
+## Attempt 4 (2026-12-04, claude-setup)
+- what: `skills/pre-merge-review/SKILL.md` step 5 (Doofess/claude-setup#158). Full review rounds cap at 2. A later round reviews the new head, but in it only a regression (the PR broke something that worked before it) gets fixed. Every other finding goes into one follow-up issue, recorded as "not changed: left to #N", and the PR merges without asking. The user is asked only when a regression survives. It replaces the old "third round still finds something: ask the user" sentence.
+- why: on 2026-12-04, claude-setup PRs #149 (4 rounds), #153 (5) and #154 (3) did not converge: each round found new edge cases of the clauses the previous round had added. At every stop the owner chose "merge and file the rest" (leftovers in claude-setup#152, #155, #156, #157). A round-3 fix on #153 also caused a regression (`tdd` dropped from roster-routing), which round 4 caught. Asked what would have made it easier, the owner answered "fewer rounds".
+- predicted: the next claude-setup PR reviewed under the installed rule merges within 2 full rounds plus at most one regression-only round, with leftovers in one follow-up issue and no question to the user.
+- accepted: by the user, 2026-12-04 ("2 rounds, then merge", chosen over "lower the cap to 2, still ask" and "1 round for prose PRs"), as relayed by claude-setup's lead session to the omnichannel lead, who records it.
+- provenance: claude-setup lead session, claude-opus-5-5; PRs #149, #153, #154.
+- observed: due at the first claude-setup PR reviewed after claude-setup#158 merges and is installed.
+- status: current
