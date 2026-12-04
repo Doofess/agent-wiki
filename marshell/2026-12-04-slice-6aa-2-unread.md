@@ -209,4 +209,6 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
   - ticket-loop's Edit-and-Write line: [SIM 0033](../sim/0033-builders-change-files-by-script.md), #297;
   - wiki staging by name: [SIM 0011](../sim/0011-agents-write-into-shared-places.md) attempt 6, claude-setup#214 (for a claude-setup session).
   - Not offered: the merger's wrong merge message (no detail recorded; `merger.md` already gives the format), the owner's mid-review glossary entries (the owner's process), and the gate refusing a wiki heredoc (documented behaviour, SIM 0007; wiki writes now go through Edit and Write).
+- PR #293 merged 2026-12-04 as Doofess/marshell@c5fe29ff after CI passed (37m39s). With the owner's OK, the worktrees `agent-a81a4f5069b0421eb` and `agent-a9f7555d26f637af5` and the branches `fix-target-clean`, `worktree-agent-a81a4f5069b0421eb` and `worktree-agent-a9f7555d26f637af5` were removed after a clean and merged check. The new after-merge `cargo clean --profile dev` printed "Removed 0 files" (cleaned earlier that day).
+- Setup-writers can't push (git guard, builder role): the lead pushed each fix branch itself.
 - Building 2026-12-04: setup-writers on `fix-scout-scratch` (#295), `fix-test-lock` (#296) and `fix-loop-edit-line` (#297), each from main at da52e96a.
