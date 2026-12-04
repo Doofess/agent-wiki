@@ -102,3 +102,14 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
     - Strings that aren't in the copy table: "Not bound" on the shortcuts sheet, "Couldn't mark the terminals read." and "Couldn't mark <name> <what>."
     - It added `onSheet` to `Command`, so the three unbound Mark commands are listed on the sheet.
     - The palette hides Next unread when the only unread terminal is the one on screen.
+
+## Second session (2026-12-04)
+- The new session started in `unread-284` at ce501cc9: the #287 merge had landed and was pushed.
+- #289 checked: commits e58964bd and 8478c8b6 exist, and the diff (28 files, +576/−18) holds only its files. The merger merged f631e773 as a030a4ac and pushed it (`pnpm test` 8684 passed, `pnpm build` green).
+- **Owner rulings (2026-12-04)**, all four the recommended answers. Recorded in [#284's comment](https://github.com/Doofess/marshell/issues/284#issuecomment-7414244143), and story 7 in #284's body is marked superseded:
+  1. Copilot CLI reports no failed turn Marshell can count, as story 8 says of Codex CLI. The row keeps Idle with the error's words, and #287's `recoverable: false` rule stays. The live check probes interactive Copilot.
+  2. A limited unread row keeps Mark read.
+  3. #289's extra strings are accepted: "Not bound", "Couldn't mark the terminals read." and "Couldn't mark <name> read/unread.".
+  4. The three Mark commands are listed on the shortcuts sheet with "Not bound".
+- The Copilot scout's note merged as ff97c3eb and was pushed.
+- A `docs-writer` is writing rulings 1 and 3 into PLAN.md's 6aa-2 block. The `live-checker` runs on a030a4ac, its brief holding the tickets' criteria, the review items above and an interactive Copilot failure probe.
