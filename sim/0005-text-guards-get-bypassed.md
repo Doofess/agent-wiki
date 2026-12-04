@@ -136,5 +136,5 @@ opened: 2026-11-29
 - predicted: PR #290 round 4 and Spec B's pre-merge reviews converge within two rounds with no fix round spent on a crafted spelling, and #289's crafted items close as outside the promise. Part 2's check: once a hard barrier ships, the reviews stop reporting bypasses in the area it covers.
 - accepted: yes, by the user, 2026-12-04 ("lets do 1 and 2").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, s279-guards at Doofess/omnichannel-platform@d728552c.
-- observed: due at PR #290's round-4 triage and Spec B's pre-merge review.
+- observed (2026-12-04, PR #290 round 4 at d728552c): held for part 1. No fix round: one finding (`--help --help=false`) was ruled outside the promise, and four uncovered cases went to #289. The review itself still reported crafted spellings, since `/code-review high` doesn't read the promise yet. Still due at Spec B's pre-merge review, after the promise is in CLAUDE.md.
 - status: current
