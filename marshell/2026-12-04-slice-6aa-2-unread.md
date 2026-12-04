@@ -26,3 +26,14 @@ The user took the recommended answer to all 11 questions. The rulings are in the
 - **Glossary:** the lead added **Turn** and **Unread** to `GLOSSARY.md`. The edit was left uncommitted in the main checkout, to land with the slice.
 - **Test seams** (the user's yes): the core through the local API (hook route, `PUT /v1/ui/view`, the sessions list), the frontend through pure modules (the on-screen report pulled out as a pure function), and the live check.
 - **Spec #284:** published as a sub-issue of #237, labelled `ready-for-agent`. Next comes `/mattpocock-skills:to-tickets 284`.
+
+## Tickets (2026-12-04)
+The user approved five tickets, one area each, as sub-issues of #284. The blocked-by edges are GitHub's own.
+- #285 Core: the turns, the seen rule, the Mark actions and the `UiView` main-area field. High risk; no blockers.
+- #286 Core: the terminal's last line, scrolling to it, and the AltGr guard. High risk; no blockers.
+- #287 Adapters: each CLI's turns, Copilot's unrecoverable error included. Blocked by #285.
+- #288 Shell: the row and rail unread state, and the on-screen report as a pure function. Blocked by #285 and #286.
+- #289 Shell: Next unread and the Mark commands, PLAN.md and the glossary. Blocked by #288, #285 and #286. It holds the slice's end-to-end check.
+- The glossary entries moved to a comment on #289, and the main checkout's `GLOSSARY.md` was restored.
+- The integration worktree is `.claude/worktrees/unread-284`, on branch `unread-284` off f81229f3. The lead unset its upstream, which `git worktree add` had set to `origin/main`. `settings.local.json` was copied in, and `pnpm install` and `fetch:conpty` ran.
+- The ticket loop has its base check (step 2) and integration-tip merge (step 6). Next: the user starts a new `claude` session in that worktree and types `/mattpocock-skills:implement-spec 284`.
