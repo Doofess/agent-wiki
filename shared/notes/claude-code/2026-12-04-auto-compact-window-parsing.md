@@ -93,3 +93,21 @@ Method: scratchpad/acw4/probe.sh (unsets CLAUDECODE, CLAUDE_PID, every CLAUDE_CO
 | `99999.6` | 80000 | 100000 | same, 99,999 tokens (bare uses parseInt, so 99999; the rounding never matters) |
 
 Answer: the engine warns, and prints 99,999 (not 100,000); the window is clamped to 100000. The builder's reading is right. Not checked: a value whose rounded count is exactly 100000 but unrounded < 1e5 via other spellings (same code path, so same).
+
+# Follow-up: non-integer exponent and sub-1 suffixed values (engine 2.1.336, 2026-12-04, observed + read)
+
+Claims tested: (a) a non-integer exponent result (`1.5e0`) falls through to parseInt, giving 1, raised to 100000; (b) the engine rounds before its "at least 1" check, so `0.0007k` (0.7) becomes 1 and is raised to 100000, while `0.0004k` is ignored. Both are wrong.
+
+Read (binary): `function RSl(e){if(e.length<=32){if(bn.test(e)){let n=Number(e);return Number.isInteger(n)?n:NaN}if(Ge.test(e))return parseInt(e.replace(Be,""),10)}return}` and `ny(e)=RSl(n)??parseInt(n,10)`. A matching exponent form with a non-integer value returns NaN, not undefined, so `??` does NOT fall through to parseInt. In Dyi: `if(!Number.isSafeInteger(Math.round(p))||p<1)return{kind:"unusable"}`: the "at least 1" test is on the unrounded p (Math.round appears only inside the safe-integer test, which NaN also fails).
+
+Method: scratchpad/acw5/probe.sh (copy of acw4's): unsets CLAUDECODE, CLAUDE_PID and every CLAUDE_CODE_*, exports CLAUDE_CODE_AUTO_COMPACT_WINDOW="<v>", runs `claude -p --model claude-sonnet-5-5 --permission-mode dontAsk --disallowedTools Agent --debug-file pN.log "say ok" < /dev/null`, keeps stderr, greps `effectiveWindow=` (window = effectiveWindow + 20000; the user's top-level 300000 loads too, so ignored = 280000 / window 300000).
+
+| CLAUDE_CODE_AUTO_COMPACT_WINDOW | effectiveWindow | Window | stderr |
+|---|---|---|---|
+| `1.5e0` | 280000 | ignored (300000 from settings) | `... isn't a usable size, so Claude Code ignores it. Set it to a size of at least 100k, such as 200k or 200000, or unset it.` |
+| `4.00005e4` | 280000 | ignored | same "isn't a usable size" (40000.5 non-integer -> NaN) |
+| `4e5` | 380000 | 400000 | none |
+| `0.0007k` | 280000 | ignored | same "isn't a usable size" |
+| `0.0004k` | 280000 | ignored | same "isn't a usable size" |
+
+Answer: the reviewer is wrong on both counts. `1.5e0` is unusable (ignored with the warning), not 1 raised to 100000. `0.0007k` is unusable too (0.7 < 1 on the unrounded value), identical to `0.0004k`. Not checked: an exponent form that is integer but below 1e5 (e.g. `4e4`): by the same code it is below_minimum, clamped to 100000 with the "reads as 40,000 tokens" warning.
