@@ -181,3 +181,9 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
   - Many owner glossary entries arrived mid-review and moved the PR's head.
   - The merge gate refused the lead's wiki append because its heredoc held the merge command's text.
 - **SIM due checks:** 0010 ("next marshell spec with a high-risk ticket") is due with this spec. Fill it in at the retro.
+
+## Merge (2026-12-04, third session)
+- Pre-merge rounds 3 to 5 are recorded as comments on PR #290. Round 5 reviewed head 7246bb3f, the CI fix that gives Copilot's turn tests a stand-in program. No fix commit was made, and the remaining findings went to #291 (items 18, 20, 22 and 23) by the owner's decision.
+- Repository setting: `Doofess/marshell` doesn't allow auto-merge (`enablePullRequestAutoMerge` was refused on 2026-12-04). The lead waited for CI with `gh pr checks --watch` (build-test passed in 35m40s), then merged at the reviewed head.
+- Merged as Doofess/marshell@da52e96a. GitHub closed #284 and tickets #285 to #289 itself.
+- Still open from the handoff: the owner fast-forwards `C:/dev/Airport`; worktree and scratch clean-up waits for the owner's OK; then the "Then" list and the friction and retro offers above.
