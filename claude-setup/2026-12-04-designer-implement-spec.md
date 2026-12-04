@@ -59,3 +59,12 @@ platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools
 - An open question for the review and the live check, from #205's builder reading `install.ps1:4252-4256` at ff1f1c1: `-Check` starts each shell with the process's old PATH, so the `designer in <shell>` rows may read `not found` until Claude Code restarts after an install or repair. If the live check confirms it, it goes to installer-dev: re-read the user Path for those probes.
 - #195 (skill-writer): `designer-photoshop`, with the opt-in Photoshop tests (`DESIGNER_PHOTOSHOP_TESTS=1`). Builder head c3c76b4, 1334 OK, 7 skipped. The user approved the opt-in run on 2026-12-04, and the builder was resumed to run it before the merge. No probe proved three of its parts: a `../../../` include, dialogs switched off once in `lib.jsxinc`, and the PNG alpha from Save for Web.
 - Process note: #205's builder ran two git calls in one shell call (friction it reported itself, with no harm done).
+- #194 (skill-writer): `designer-app-icons`, with one reference per platform, `compose.py`, `export.py` (`--small`, taken from `app-icon`) and `check.py`. Builder head 653c265. Its suite ran before its last commit (1342 OK), so the merger reruns it. It needs live checks for what `tauri icon` writes, whether NSIS accepts the `.ico`, and Icon Composer (once there's a Mac). For #199: no repo file reads the user-level `app-icon`. The mentions left are `settings.json:33`, `tests/test_template.py:19` and `docs/manual.md:791`.
+
+## agy text-to-image (2026-12-04)
+During the run the user asked that the designer also use the Antigravity CLI (`agy`, 1.5.20 on this PC) on their Google AI Plus subscription for text-to-image. They decided:
+- It goes in a follow-up issue after #182 merges, built once a single-image probe proves agy can do it headlessly.
+- It is the default for raster images (photos, illustrations, textures, mockup backgrounds). Recraft stays first for vectors, icons and logos. The designer says which it used and why.
+- An agy image is not a paid step, but it is capped: the designer asks before going over a set number of agy images per job, and stops and says so when the quota runs out.
+- Permissions are the narrowest setup that works: a scratch workspace and per-run `--settings`. If nothing narrower than `--dangerously-skip-permissions` exists, the lead goes back to the user.
+- `agy --help` (1.5.20) lists no image subcommand, so images would come from the agent inside an `agy -p` turn. A read-only research agent was dispatched; its findings go to a page here.
