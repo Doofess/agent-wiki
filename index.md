@@ -30,6 +30,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0022 the commit hook and the docs rule disagree on line endings](sim/0022-hook-and-docs-rule-disagree-on-line-endings.md): CRLF, trailing whitespace, docs.md.
 - [0023 Windows path forms break tools](sim/0023-windows-path-forms-break-tools.md): 8.3 names, spaces, URL-encoded paths, Robolectric, hook tests.
 - [0024 a claim about what a program does passes from agent to agent unproved](sim/0024-tool-behaviour-claims-pass-unproved.md): review findings, triage, briefs, bash semantics, pre-merge-review.
+- [0025 a pinned preview tool expires silently](sim/0025-a-pinned-preview-tool-expires-silently.md): kotlin-lsp, preview builds, silent plugin failure, SessionStart.
 
 ## Shared
 
@@ -54,7 +55,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 
 ## omnichannel-platform
 
-- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the surveys, Matt's plugin (PR #239) and per-repo setup (95edb1d8, PR #240), the five grilling rounds of 2026-12-01 (clients + server builders, superpowers out, tracking docs frozen, road map, glossary), the findings (hook tests, the short-path migration gap, no Android SDK) and GLOSSARY.md (ac85e675).
+- [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the surveys, Matt's plugin (PR #239) and per-repo setup (95edb1d8, PR #240), the five grilling rounds of 2026-12-01 (clients + server builders, superpowers out, tracking docs frozen, road map, glossary), the findings (hook tests, the short-path migration gap, no Android SDK) and GLOSSARY.md (ac85e675). Then #240's three review rounds and merge (63c75f94, 2026-12-03), the expired Kotlin pin (#275, 5772729d) and its warning (#278, 8b6388a6), and the next-session list of 2026-12-04.
 
 ## claude-setup
 

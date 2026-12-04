@@ -6,6 +6,7 @@ opened: 2026-11-30
 
 ## Declined offers
 - [setup-review round 1](../claude-setup/2026-11-30-setup-review-round-1.md), "Declined offers": builders and the merger get the scout's gh rule (offered 2026-11-30).
+- [omnichannel-platform/2026-12-01-agent-workflow-rollout.md](../omnichannel-platform/2026-12-01-agent-workflow-rollout.md), "Declined offers": git-guard reads `git merge-tree` and stops refusing a `grep` whose pattern names git, inside #274 (offered 2026-12-04).
 
 ## Attempt 1 (2026-11-30)
 - what: #81 item 9, added to skill-writer's #81 ticket on integration branch `setup-review-r1-nits`. `git_guard.py builder` stops refusing `cd <sub> && git ...`, a heredoc whose body mentions `git checkout`, and `git clone` to an 8.3 short path (`HOMEOF~1`), with a hook-JSON test for each, keeping the push and gh-write refusals beside them. Same class as #81 item 2 (scout: `grep -c git README.md`) and item 5 (demo_guard: `-Encoding` read as `-EncodedCommand`).

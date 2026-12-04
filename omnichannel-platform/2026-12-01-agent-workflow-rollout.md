@@ -401,3 +401,24 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
 - **Left for later:**
   - A `tools.md` line on the expiry warning, which waited for #275.
   - Scratch files: the `t276\lad` copy of the expired install (1.2 GB), `%TEMP%\idea-system…` folders, the `slot-r2\node-dl` Linux Node (35 MB), and `%LOCALAPPDATA%\omni\kotlin-lsp\271.2085.0`.
+- **#278 merged** as 8b6388a6 (2026-12-04; CI run 47217375535 passed `check` and `android`). #273 and #276 are closed. The lead fast-forwarded `agent-rollout` to 8b6388a6, so the new pin is live in that session. The main checkout was still at dbe7ce5b; the user was told to pull it and reload plugins. The #273 and #276 worktrees and their branches were removed the same way (2,211 links each, none pointing outside).
+- **The user's decisions, 2026-12-04:**
+  - A retro on the #276 builder (the user types `/mattpocock-skills:retro`).
+  - All four scratch items deleted by literal path: `t276\lad`, 14 `%TEMP%\idea-system…` folders, `slot-r2\node-dl`, and `%LOCALAPPDATA%\omni\kotlin-lsp\271.2085.0`.
+  - Setup-review round 1 runs in the next session.
+- **Declined offers** (2026-12-04, the SIM question left unanswered):
+  - [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md) attempt 10: git-guard reads `git merge-tree`, and stops refusing a `grep` whose pattern names git, inside #274's work.
+  - [sim 0025](../sim/0025-a-pinned-preview-tool-expires-silently.md): a new record with #276's warning as attempt 1.
+  - A `/schedule` cloud job about monthly, from 2026-12-16, to check for a newer kotlin-lsp release.
+
+## Next session (set 2026-12-04)
+
+1. Setup-review round 1 on omnichannel-platform (`/setup-review`, round 1). Its fix spec takes in:
+   - its findings;
+   - #272 (slot-lock liveness), #274 (git-guard's round-3 gaps) and #277 (the pinned SHA-256);
+   - the accepted SIM attempts of 2026-12-03 (sim 0003 attempt 4, 0007 attempt 9, 0017 attempt 4's cap line, 0019 attempt 3, 0021, 0022, 0023);
+   - `docs.md` against `CLAUDE.md` on the edit route (sim 0006 and 0022);
+   - a `tools.md` line on the Kotlin expiry warning (#278).
+2. The kotlin-lsp pin: 271.3588.0 may expire around 2026-12-23 (a guess). Bump it before then by VENDOR.md's steps. The SessionStart note warns from the session after it expires.
+3. #265 (the laptop reproduces the setup), once marshell is done.
+4. Retro on the #276 builder of 2026-12-04, if not yet run.
