@@ -4,6 +4,9 @@ name: text guards that parse arbitrary shell commands get bypassed round after r
 opened: 2026-11-29
 ---
 
+## Declined offers
+- [marshell/2026-12-04-slice-6aa-2-unread.md](../marshell/2026-12-04-slice-6aa-2-unread.md), "Retro": rewrite marshell `scout.md`'s "never route around it" as the step to take, stop that step and report the command and the refusal (offered 2026-12-04).
+
 ## Attempt 1 (2026-11-29)
 - what: the guards' promise is written in CLAUDE.md's Guards section. They catch honest mistakes and plausible wrong commands, including the obvious workaround after a refusal; they are not a security boundary. GitHub branch protection on main is the hard barrier (PRs only, no force-push, no deletion, admins included).
 - why: pre-merge review rounds 1 and 2 on claude-setup#80 each found new ways past `demo_guard.py` and `git_guard.py` (4 important each). A guard that reads command text can always be phrased around.
