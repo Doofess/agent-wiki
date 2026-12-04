@@ -435,3 +435,5 @@ The user ran `/mattpocock-skills:retro` after `/clear`; the lead read the transc
   - [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md): git-guard allows `git merge-tree`, offered again; the 2026-12-04 decline stands.
 - **Open question, not offered:** whether every Kotlin language server start leaves an `idea-system…` folder in `%TEMP%`, as the builder's runs did.
 - **Next session, amended:** item 4 (this retro) is done. Before item 1, claude-setup#148 is built with the two accepted lines.
+
+- correction (2026-12-04): the line above (`triage-labels.md` went CRLF to LF "because the commit hook flags CRLF") reports the worker's claim. No commit hook checked whitespace at 95edb1d8; the flag most likely came from `git diff --check`. See [sim 0022](../sim/0022-hook-and-docs-rule-disagree-on-line-endings.md).
