@@ -48,3 +48,38 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
 - #285 fix round 1: with the first builder's context at about 290k tokens, a fresh `core-builder` took over from 674f4a27 (head 6513bfa8). The panel's shell got a registry entry beside the list, its hooks were let through `fold_live_with`, adoption carries the turns over, and the turns reach clients as `SessionsSnapshot.shell_panel`.
 - Load flake, 2026-12-04: `crates/core/tests/github_api.rs` fails at random ("Git took too long to read the changes") when the machine is loaded. An A/B run showed it on the base cda0fed5 too, so it predates this slice. It goes on the slice's leftovers issue.
 - For the live check, from the #285 review: (1) hide to the tray, let a turn finish, show the window again: does the dot clear with no change in the view report? If not, the owner decides between applying the stored view again on show and always sending a report on focus. (2) #288 must add `main_tab` to `useViewReport`. A quick A→B→A switch inside the 200 ms throttle doesn't release Mark unread's hold.
+- #285's follow-up: two tests for a held Done and a subagent wait carried across the panel's adoption. Each failed with its carry line removed. Merged as fd6ff926. #285's first merge was c8dc2488. The merger's message had named #286's work, so the lead amended it before pushing.
+- #288: `shell-builder`, head f560e1f8, 32 files. The 16-tab cap it dropped was the frontend's copy; the core still refuses a report with more than 16 tabs. `main_tab` is now sent, and a change to it bypasses the 200 ms throttle. The label-in-name carve-out (", unread,") and the looser glyph a11y rule follow the spec's copy. Not high risk, so it went straight to the merger: d6d2e91e, pushed.
+- **Owner ruling, 2026-12-04:** the vivid check for an unread Done shows wherever a Done glyph is drawn (header, composer, lane, palette, the all-sessions menu). The bold name, the dot and the word "unread" stay on the row and the rail until 6aa-3. #289 writes this ruling into PLAN.md.
+- #287: `adapters-builder`, head 38cf6cec, 3 files. Only Copilot needed code; the other four CLIs already counted. `marshell-reviewer` ran on it as a parser change and passed it with no findings. Its merge into `unread-284` was running when the session ended.
+
+## Handoff to a new session (2026-12-04, the user's request)
+- Integration worktree `C:\dev\Airport\.claude\worktrees\unread-284`, branch `unread-284`, pushed at d6d2e91e. Draft PR #290 closes #284 to #289.
+- **Check first:** whether the #287 merge landed. Run `git log --oneline -3` and look for "merge: #287 …" with second parent 38cf6cec. If it landed but isn't pushed, push it. If it didn't land, have the merger merge 38cf6cec.
+- **In flight when the session ended** (it may have stopped them):
+  - **#289:** `shell-builder` in worktree `agent-aebe3c75e461f4fe4`, branch `worktree-agent-aebe3c75e461f4fe4`, writing tests first. Run `git status` and `git log` there; a fresh `shell-builder` continues from that branch. Its brief gave it `GLOSSARY.md` (the owner's comment on #289) and the PLAN.md block, plus the vivid-check ruling above.
+  - **Scout:** worktree `agent-a3f6c7650b03574b6`, branch `research-copilot-error-order`. Question: does Copilot's `errorOccurred` come before or after `agentStop`? Rerun it if it left no note.
+- **Pending owner question (after the scout):** before #287, a Copilot crash followed by `agentStop` turned the row Done and sent a Done banner. Now the row stays Idle with the error's words and sends no banner. Should a Copilot crash notify? (Raised in #287's review, "Declined to judge" item 3.)
+- **Next steps, in order:**
+  1. #289 done, then merged.
+  2. `live-checker` on `unread-284`.
+  3. The owner's real-keyboard checks with the lead: a plain Ctrl+Shift+Alt+N, Ctrl+Shift+Alt+T, an AltGr press, the tray, forced colors.
+  4. `/mattpocock-skills:code-review`, with fixes split one builder per area.
+  5. `marshell-ship`.
+- **Live-check items added during the run:**
+  - Hide to the tray, let a turn finish, then show the window: does the dot clear with no new view report? If not, the owner decides between re-applying the view on show and always reporting on focus.
+  - The rail dot's contrast on a vendor mark, and in forced colors (the ring was dropped because of `noBoxedOutlines`).
+  - The `MainWindow` `onPaneMode` effect and the LiveApp wiring have no unit tests.
+- **Leftovers for the `needs-triage` issue:**
+  - `crates/core/tests/github_api.rs` fails under load. It predates this slice: it also failed once on cda0fed5.
+  - `POST /v1/sessions/{panel}/read` returns 404.
+  - Grok Build hooks in the shell panel count as Claude's before adoption.
+  - Copilot turns that start on their own (a notification wake, an `agentStop` blocked by the person's own hook) hit the two uncounted cases.
+  - macOS: WKWebView's `AltGraph` value for Option is unverified.
+- **Builder worktrees to remove after the PR merges** (marshell-ship, After the merge): `agent-a1d1d84ae3574c58e` (AltGr scout), `agent-ab1b8dc560f1a4d8a` (#286), `agent-a62ed23f4a9068aaa` (#285 round 0), `agent-a8d013adc260218c1` (#285 fix), `agent-a667176eee5bdb1fd` (#288), `agent-a7de43b97a8758e40` (#287), `agent-aebe3c75e461f4fe4` (#289), `agent-a3f6c7650b03574b6` (Copilot scout).
+- **Friction to offer at the end:**
+  - The full `cargo test -p marshell-core` was killed once for low memory while a reviewer ran cargo in parallel.
+  - A builder rewrote a file with a Python heredoc despite CLAUDE.md.
+  - A merger wrote the wrong merge message.
+  - The lead's `git add -A` in the wiki swept in another session's untracked note (`shared/notes/claude-code/2026-12-04-auto-compact-window-parsing.md`).
+- **SIM 0010 attempt 2:** not observed yet. None of the reviews of #285, #286 and #287 needed a probe repo.
