@@ -127,3 +127,14 @@ opened: 2026-11-29
   - **Round 2, at `5e21ec37`:** `bash -O extglob -p` re-enabled `kill` and stopped the reviewer's own process, `-O … -i` ran a `.bashrc`, and blindness after `||`.
   - **The user chose "Parse-only now":** only `bash -n` on the commands a test calls honest ships. The bypass half moves to #265's suggested guard-parser slice ([comment 7393239741](https://github.com/Doofess/marshell/issues/265#issuecomment-7393239741)).
   - **What this leaves of the prediction:** only the wrong-reading part. The next guard-parser change that makes an honest test case invalid bash goes red before a review.
+
+## Attempt 12 (2026-12-04, omnichannel-platform)
+- what: two parts.
+  - (1) Pre-merge triage and the guard reviewers apply the guards' promise: they catch honest mistakes and the obvious retry after a refusal, and crafted spellings stay outside it. omnichannel's hook headers already say this (git-guard.mjs:10-12, gh-reads.mjs:4, lib.mjs:240), but reviews and triage didn't apply it. A crafted spelling (cmd `for` loop variables, a PowerShell `try { }` block, quoting tricks, an `if exist` prefix) is now "not changed: outside the promise". It is not fixed, and not filed as a gap. The promise moves to one place reviewers read (CLAUDE.md, with pointers from omni-reviewer.md and the hook headers), as a Spec B ticket. The lead applies it from PR #290 round 4.
+  - (2) Hard barriers instead of more parsing where an outcome matters, like the whatsapp_biz `permissions.deny` rules of 2026-12-04. Candidates to research and then offer the user: Claude Code's sandbox (OS-level write and delete limits on Bash and PowerShell, per session or per agent, on Windows), a read-only GitHub token for the five read-only roles, and deny rules.
+- why: PR #290 (Spec A, #279) took most of 2026-12-04. Review rounds 1-3 found 15 findings, most of them new spellings past text guards that already promised only honest mistakes (round 3: cmd `if exist … rd`, `for /d %d … rd`, `try { git commit }`, `.cmd` scripts). Each fix added parser code that drew the next round's findings.
+- predicted: PR #290 round 4 and Spec B's pre-merge reviews converge within two rounds with no fix round spent on a crafted spelling, and #289's crafted items close as outside the promise. Part 2's check: once a hard barrier ships, the reviews stop reporting bypasses in the area it covers.
+- accepted: yes, by the user, 2026-12-04 ("lets do 1 and 2").
+- provenance: omnichannel-platform, lead, claude-opus-5-5, s279-guards at Doofess/omnichannel-platform@d728552c.
+- observed: due at PR #290's round-4 triage and Spec B's pre-merge review.
+- status: current
