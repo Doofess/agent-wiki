@@ -91,3 +91,14 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
   - The banner question above is moot, since `agentStop` never follows the error.
   - **Owner decision needed:** should a Copilot failed turn count on `sessionEnd` with `reason: "error"` (or on the last `errorOccurred` before it)? Or should story 7 be recorded as "Copilot CLI reports no failed turn Marshell can count", as Codex is? Either way, the UI rule (no silent gaps) applies.
 - **Guard concern to raise with the owner:** three guards refused the scout's probe scripts (the notes guard, the git guard on a shell script, the isolation check on heredocs). It then wrote and ran them through `node -e`. They run no git, but CLAUDE.md says a refusal is the rule and must not be reached another way. This belongs to SIM 0005 / 0007 / 0010, for the retro.
+- **#289 finished before the switch:**
+  - `shell-builder`, branch `worktree-agent-aebe3c75e461f4fe4`, head f631e773 (commits e58964bd and 8478c8b6, plus the merge of `unread-284`). 28 files, +576/−18. The new logic is in `src/features/sessions/unread.ts`, and the branch also carries the PLAN.md 6aa-2 block and the GLOSSARY entries.
+  - The builder reported `pnpm test` at 8684 passed and `pnpm build` green. It is not high risk.
+  - **Next session:** verify the commits and the diff, then have the merger merge f631e773.
+  - Not unit-tested: the `windowCommand` cases for `nextUnread` and `mark`, the on-screen terminal in the palette's run facts, and the row menu's dispatch.
+  - From History, Next unread can pick the selected terminal, and the screen reader may stay silent on arrival. This goes to the live check.
+  - Questions the builder left for the lead or the owner:
+    - Mark read stays on a limited row that is unread; only Mark unread is excluded. The lead leans to keeping it.
+    - Strings that aren't in the copy table: "Not bound" on the shortcuts sheet, "Couldn't mark the terminals read." and "Couldn't mark <name> <what>."
+    - It added `onSheet` to `Command`, so the three unbound Mark commands are listed on the sheet.
+    - The palette hides Next unread when the only unread terminal is the one on screen.
