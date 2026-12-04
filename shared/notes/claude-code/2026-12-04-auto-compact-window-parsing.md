@@ -56,3 +56,24 @@ Settings file (`--settings <scratch json>`, top-level key, no env var):
 - `9007199254740991` (2^53-1) -> 980000: kept, clamped to the 1M model window.
 - `9007199254740993` (above 2^53) -> 280000: dropped.
 So the cutoff is the safe-integer limit (schema `int()`), not the model window.
+
+# Follow-up: shell env vs settings `env` entry (engine 2.1.336, 2026-12-04, observed)
+
+Question: shell has `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000`; a `--settings` file has `"env": {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": ""}` plus top-level `"autoCompactWindow": 300000`. Which window?
+
+Answer: 300000 (effectiveWindow=280000). The empty settings entry hides the shell's 400000; it is not "unset", it overrides the shell value with "", which the engine ignores silently, so the top-level 300000 applies. Settings `env` beats the shell env. "abc" there overrides too (ignored with a warning, then 300000).
+
+Method: script scratchpad/acw3/probe.sh: unsets every CLAUDE_CODE_* var plus CLAUDECODE/CLAUDE_PID, then exports CLAUDE_CODE_AUTO_COMPACT_WINDOW (only when a shell value is given), then
+`claude -p --model claude-sonnet-5-5 --permission-mode dontAsk --disallowedTools Agent --settings <file> --debug-file <name>.log "say ok" < /dev/null`, and greps `effectiveWindow=` in the log (window - 20000). Model default window is 400000 (would show 380000). The user's own ~/.claude/settings.json (top-level 300000) also loads, same value as the scratch top-level, so 280000 = 300000 used.
+
+Settings files (scratch): empty.json `{"env":{"CLAUDE_CODE_AUTO_COMPACT_WINDOW":""},"autoCompactWindow":300000}`; abc.json same with `"abc"`; control.json `{"autoCompactWindow":300000}`.
+
+| Shell env | Settings file | effectiveWindow | Window | stderr |
+|---|---|---|---|---|
+| 400000 | empty.json (env "") | 280000 | 300000 | none |
+| 400000 | abc.json (env "abc") | 280000 | 300000 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="abc" isn't a usable size, so Claude Code ignores it. Set it to a size of at least 100k...` |
+| 400000 | control.json (no env entry) | 380000 | 400000 | none (shell env wins over top-level) |
+| unset | empty.json | 280000 | 300000 | none |
+| unset | control.json | 280000 | 300000 | none |
+
+Reading: the engine merges settings `env` into process.env over the shell's value, so the shell value is gone before parsing; the warning for "abc" names the same var, confirming the settings value is what was parsed. Not checked: whether an empty entry also hides other CLAUDE_CODE_* vars the same way (assumed, same mechanism); project/local settings scopes.
