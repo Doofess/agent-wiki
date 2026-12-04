@@ -125,3 +125,6 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
 - During the live check the real `~/.claude/settings.json` changed at 16:39. No `claude.exe` ran in the checker's tree; the owner was told.
 - Friction: the first full `pnpm test` after a merge had 4 timeouts while a builder ran tests in parallel. They passed on a rerun.
 - Next: the owner's real-input checks (keys, AltGr, tray show, Windows forced colours on the rail gap), then `/mattpocock-skills:code-review`, then `marshell-ship`.
+- **Real-input checks waived (2026-12-04, the owner).** The lead started the dev app for them, at scratch `lc-6aa2-owner`. The owner then chose to skip the hand tests and finish the slice. The app had already exited; `stop` ended the fake model (PID 118496). The real `~/.claude/settings.json` was unchanged (16:43:16). The four unverified checks are on [#291](https://github.com/Doofess/marshell/issues/291#issuecomment-7415371347), items 9 to 11, and the waiver is on #284.
+- The owner's direction on which CLIs to support: [2026-12-04 CLI support direction](2026-12-04-cli-support-direction.md).
+- Next: `/mattpocock-skills:code-review` on `unread-284` (since f81229f3), then `marshell-ship`.
