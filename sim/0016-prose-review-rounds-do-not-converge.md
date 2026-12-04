@@ -40,5 +40,6 @@ opened: 2026-11-30
 - predicted: on the next code PR with a fix round, every finding marked fixed quotes a failing test in the recorded triage, and no fix round adds code without one. The PR closes within two review rounds, or a third round's findings are nits only.
 - accepted: yes, by the user, 2026-12-04 (retro, "1: test-shown code fixes"; "With #148").
 - provenance: omnichannel-platform lead session `63cf10c9`, claude-opus-5-5; builder `a5c54e89c4dca0901` (commits d52ec28d, b1907aa5), review rounds `a9d6a0efb570dcc74`, `a3c2aa4a5dba3791b`, `add975cd155d922b4`.
+- outcome (2026-12-04): built in claude-setup#148's PR, Doofess/claude-setup#149, merged as Doofess/claude-setup@1406e48 (squash; reviewed head 0f57c57, four review rounds; round 4's leftovers, mostly edge cases of step 2's detach, are claude-setup#152). `install.ps1` from 1406e48 exited 0, so the installed `pre-merge-review` skill carries the step 2, 4 and 5 lines. Reported by the claude-setup lead session to the omnichannel lead.
 - observed: due at the first code PR with a fix round after claude-setup#148's PR merges.
 - status: current

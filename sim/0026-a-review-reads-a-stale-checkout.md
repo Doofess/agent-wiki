@@ -12,5 +12,7 @@ Related: [0024](0024-tool-behaviour-claims-pass-unproved.md) (findings pass unpr
 - predicted: at the next standalone PR the lead reviews (a ticket outside a spec, from `origin/main`), no review result says it worked from the diff alone. Its reads name files at the PR's head.
 - accepted: yes, by the user, 2026-12-04 (retro, "2: review at the PR head"; "With #148").
 - provenance: omnichannel-platform lead session `63cf10c9` (2026-12-03 to 12-04), claude-opus-5-5; review subagents `a3c2aa4a5dba3791b`, `a9d6a0efb570dcc74`, `aa5cee9ef864beee1`, `ab42ef53c8ce8261c`, `add975cd155d922b4`.
+- outcome (2026-12-04): built in claude-setup#148's PR, Doofess/claude-setup#149, merged as Doofess/claude-setup@1406e48 (squash; reviewed head 0f57c57, four review rounds; round 4's leftovers, mostly edge cases of step 2's detach, are claude-setup#152). `install.ps1` from 1406e48 exited 0, so the installed `pre-merge-review` skill carries the step 2, 4 and 5 lines. Reported by the claude-setup lead session to the omnichannel lead.
+- note (2026-12-04, claude-setup lead): `git switch --detach` ran in claude-setup's lead checkout four times with no guard refusal; while the lead's checkout is detached for a review, no merger or builder may start from it (#152).
 - observed: due at the first standalone PR reviewed after claude-setup#148's PR merges.
 - status: current

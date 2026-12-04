@@ -39,3 +39,8 @@ Round 1's confirmed findings and the decisions above; #272 (slot-lock liveness),
 The fix work splits into two specs, A merging first:
 - **Spec A, guards and safety:** the area check at commit; the kill, recursive-delete and per-role gh guards; the WhatsApp read-only agent; #272, #274 and #277; the guard nits.
 - **Spec B, context, docs and speed:** AGENTS.md's reading list by area; duplicated and lead-only text; the base check and tip merge in builders; the 180 s line; core.longpaths for worktree removal; the drift nits; the SIM attempts' lines; the docs edit route; the tools.md Kotlin expiry line.
+
+## Later the same day (2026-12-04)
+
+- claude-setup#148 merged as Doofess/claude-setup@1406e48 (PR #149) and was installed; the global-layer findings are claude-setup#150 (chief-of-staff lines) and #151 (the template's `autoCompactWindow` moves to 400000, the user's choice). Round 4's leftovers are claude-setup#152.
+- The user ran `/mattpocock-skills:to-spec` for Spec A. Seams agreed with the user: the hook process (PreToolUse payload in, decision out) for all guard work, the slot helper's own tests for #272, the kotlin-lsp installer tests for #277, and a new config test reading `.mcp.json` and the `whatsapp-reader` frontmatter. Published as #279 (ready-for-agent).
