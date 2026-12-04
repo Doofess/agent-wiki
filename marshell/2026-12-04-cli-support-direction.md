@@ -24,3 +24,56 @@
 - **Real config:** the owner runs onboarding and presses Set up themselves; agents never do (SCOPE.md). First, an Explore agent checks whether claude-setup's installer and `setup-check` keep Marshell's hook entries in `~/.claude/settings.json`.
 - **Bugs found:** the owner describes each one, and the lead files a `needs-triage` issue with a `dogfood` label (auto-memory `feedback-dogfood-bugs`).
 - **When:** after #290 merges. The removal slice's grilling is the first session inside Marshell.
+
+## The footprint maps (two Explore agents, 2026-12-04, at Doofess/marshell@661c4356)
+### Copilot CLI and Qwen Code
+- **Size:** the Copilot adapter is `crates/core/src/agents/copilot/` (12 files, about 8.2k lines), and Qwen's is `agents/qwen/` (10 files, about 5.1k). Both reach into shared agent code, the server routes (`server/mod.rs`, `hook.rs`, `sessions.rs`, `agents.rs`, `profiles.rs`, `instructions.rs`, `doctor*.rs`), history (`history/mod.rs`, `import.rs`, `recorder.rs`), the bridge (`crates/hook`), the Doctor, the instruction library, uninstall (`crates/cli/src/uninstall.rs`), the frontend's marks, colours, motions, modes and approve card, and fixtures (`tests/fixtures/copilot`, 31 files; `qwen`, 28 files).
+- **Protocol:** agent ids are plain strings, so no enum variants. Some fields exist for one CLI only: `AccountStatus.last_account` and `token_env` (Copilot), `AgentSetup.statusline_preset` (Qwen), `CopyRow.shared` (Copilot).
+- **Written on users' machines** for Copilot:
+  - `~/.copilot/hooks/marshell.json`, its `statusLine`, `skills/marshell/` and `instructions/marshell-*.instructions.md` (and `.github/instructions/` in projects);
+  - Doctor fixes;
+  - copies in WSL distros.
+
+  For Qwen:
+  - the `hooks` and `ui.statusLine` keys in `~/.qwen/settings.json`, `skills/marshell/` and `rules/marshell-*.md` (and `.qwen/rules`);
+  - Doctor fixes;
+  - distro copies.
+
+  In Marshell's home: `agents/{copilot,qwen}/statusline-chain.json` is the only copy of the user's own status line.
+- **Risky couplings:**
+  1. The cleanup code (`remove_plan`) lives in the adapters. A leftover Copilot hook whose bridge is gone makes Copilot refuse every tool call (6n1 decision 13).
+  2. An unknown `clis:` entry in a library doc is a parse error (`instructions/doc.rs` 223), and new docs default to all five CLIs (`doc.rs` 69).
+  3. Saved ids: layout tabs and launcher memory (`layout.rs` 315), History rows (an agent TEXT column), archived transcripts that need `parse_for`.
+  4. Freed ids: an own agent could take `copilot` or `qwen`, and can pick the `copilot` mark (`manifest.rs` 254).
+  5. Generic code branches on the id: the 5-way `matches!` lists, `copy_event`, the approve-card answer, the resume and mode tables, the TS unions.
+  6. `config/guard.rs` changes need the owner's OK.
+- **Keep:** the bridge's `COPILOT_CLI` guard (`crates/hook/src/lib.rs` 76-80), and the dev guards protecting `~/.copilot` and `~/.qwen`.
+### The other agents, DeepSeek and the rules
+- **Seven manifest agents** (Cursor, opencode, Amp, Grok, Kimi, Aider, Crush) are in `crates/core/src/agents/manifests.json`, with `manifest.rs`, `catalog.rs`, `profiles/detect.rs`, the marks in `AgentMark/agents.ts`, `agent-colors.css`, `motion.css` and tests. Grok's guard in the bridge is at `crates/hook/src/lib.rs` 72-75. The core's foreign-agent hook filter (`server/hook.rs` 182-188) is generic, so keep it.
+- **DeepSeek has no CLI of its own in Marshell.** It is a Claude Code preset (`agents/presets.rs`, `DEEPSEEK_API_KEY`); the row's agent stays `claude`. `docs/IDEAS.md` 57 says "DeepSeek has no first-party CLI". The candidates from `docs/research/2026-10-25-agent-and-tool-cli-manifests.md` are DeepSeek's Harness `dsh` (developer preview, no terminal UI, session-log upload on by default) and community CLIs (Deep Code, DeepSeek-TUI, Reasonix).
+- **Own agents** (`~/.marshell/agents.json`) have no environment field, so they can't be provider presets. The glossary's Own agent entry ("such as a preset for another model provider") doesn't match the code.
+- **Rules to change:**
+  - `AGENTS.md` 5, 57 and 58;
+  - `SCOPE.md` 3;
+  - `CLAUDE.md` 33;
+  - `GLOSSARY.md` (the Agent CLI entry);
+  - `PLAN.md` 5, 1171 and 1180;
+  - `README.md` 19;
+  - `docs/BRIEF.md` 106 and 115 (an owner file; non-negotiable 2 promises that any other CLI or plain shell works with reduced status).
+
+  No ADR records the CLI list; a new one fits. PLAN.md 42 (Gemini's drop note) is a precedent.
+### Open questions for the grilling (from both maps)
+1. Which DeepSeek: the Claude Code preset, `dsh`, or a community CLI?
+2. Do dropped CLIs stay launchable as plain agents, or reachable as own agents (freed ids)?
+3. Existing installs: a previewed cleanup on upgrade, remove-only code kept in uninstall and the Doctor, or leave the files?
+4. Archived Copilot and Qwen conversations: keep the parsers, hide them, or delete them?
+5. Old tabs of a dropped agent: show a "no longer supported" line instead of "Unknown agent: X."?
+6. Marks, colours and motions: delete them, with a "do not add back" note?
+7. Keep the Grok and `COPILOT_CLI` guards in the bridge?
+8. PLAN.md decisions 6l1, 6l2 and 6n1 to 6n3: supersede them with a new decision, or delete them? And amend BRIEF.md's non-negotiable 2?
+9. The library-doc `clis:` parse error: map dropped ids to a warning?
+
+## The setup check before working inside Marshell (2026-12-04)
+- An Explore agent read `C:\dev\claude-setup` at its local HEAD. A normal `install.ps1` run keeps extra `hooks` (the merge walks only the template's keys, `install.ps1` 196-235). `setup-check` (`skills/setup-check/SKILL.md` 47-49) treats any `hooks` key as an unfinished reset. Every install replaces `statusLine` wholesale (`install.ps1` 193, 230-231). The clean slate (`install.ps1` 1300-1306, keyed on `$cleanSlateId`) erases everything if its id is bumped.
+- Marshell's Doctor reports a replaced Claude Code status line as Installed (`hooks.rs` 305-316).
+- Filed: [claude-setup#202](https://github.com/Doofess/claude-setup/issues/202) (generic wording), and [marshell#292](https://github.com/Doofess/marshell/issues/292). The lead's advice: fix at least #202's status-line half before moving in.
