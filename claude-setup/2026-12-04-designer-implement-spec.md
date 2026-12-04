@@ -40,3 +40,7 @@ platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools
   - #200, after #196.
 - Keep the builder worktrees `agent-a66f4361f18bddbe3` (#190), `agent-afe5c43cb93770404` (#198) and `agent-a40afb4475b90d91c` (#197) until PR #204 merges, for review fixes (`## Flow`).
 - Then: `/code-review` on the integration branch, one builder per area for its fixes, the pre-merge review, the merge, `install.ps1`, the live checks (#198's Python override, #197's UAC and vtracer download, and #201's `designer` session), and the advisor off.
+
+## Second session (2026-12-04)
+- Resumed from the handoff with `spec-182-designer` at Doofess/claude-setup@bdd6eae. The step check still held for skill-writer and installer-dev.
+- Four builders were dispatched at once, each in a fresh worktree: skill-writer on #191 (it also takes #191's `inkscape.com` comment), #192 and #193, and installer-dev on #196. #203 is queued for the next free slot.
