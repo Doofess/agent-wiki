@@ -118,3 +118,12 @@ During the run the user asked that the designer also use the Antigravity CLI (`a
 ## Fourth session (2026-12-04)
 - `install.ps1` ran from main at Doofess/claude-setup@a3a1e9e for #202, as the user approved: exit 0, all rows ok. `machine-checker`'s `-Check` passed too. The backup `~/.claude/backups/claude-setup-20261204-221931/settings.json` held no `statusLine` and no hooks, so this PC didn't exercise #202's keep path. The marshell lead (`airport-b4`) was told.
 - The checkout went back to `spec-182-designer`. A merger is merging main (a3a1e9e) into it. Round 4 of the pre-merge review runs on the merged head.
+- Main merged into `spec-182-designer` as Doofess/claude-setup@963ea34, plus the test fix e560f5f (1452 OK, 8 skipped). Only `skills/setup-check/SKILL.md` conflicted. The setup-check line cap in `tests/test_install.py` went from 80 to 90.
+- Round 4 (`/code-review high` at e560f5f) had 6 findings:
+  - Wrong: `py -3.13` installs Python on its own. The probe on install manager 26.4, `py -3.12 -v -c "print(1)"`, gave "No runtime installed", exit 6, and installed nothing; only `py exec` installs.
+  - Left to #213 (comment of 2026-12-04): the tRNS colour key (again), the error under PowerShell 5.1 in `PsCom.ps1`, and the traceback when `compose.py` is given a missing background file.
+  - Two defects the PR introduces, which the user decided to fix: a failed export leaves `sfw-tmp-<px>.png`, which then blocks later exports; and setup-check doesn't name `app-icon` or the `Retired skills` row.
+  - Both fixes came from fresh skill-writers and merged as 27652c1 (setup-check, builder ed1beda) and e29bed1 (export, builder aaf5274, new `saveForWebAs` in `lib.jsxinc`), 1459 OK, 9 skipped; pushed. The user kept the new node seam `SaveForWebAsTest` and approved a fourth opt-in Photoshop run.
+- Friction for the retro: the setup-check builder saw background suite runs report "completed (exit 0)" with empty output long before they finished, so it started three duplicate runs. Up to 4 suites ran at once, with the CPU at 100%.
+- The user saw `session-cards: ui.render hook skipped: ran past its 30s budget` twice. engine-scout's findings: [engine facts](../shared/claude-code-engine-facts.md), last section. The cause is not known yet.
+- #202: the install from main proved nothing about keeping another app's `statusLine`, because this PC had none. The lead offered a staged check (machine-checker sets a fake foreign `statusLine`, installs, then restores) or waiting for a real case. The user has not answered.
