@@ -16,3 +16,13 @@ The road map's first slice (Doofess/marshell#237, under #236). Its decisions are
 - **Next waiting is decided in the frontend** (`laneLayout.ts:15-20`); its empty message "Nothing needs you" is a literal at `LiveApp.tsx:2116`. The decisions cite "the copy table's words" for Next unread's empty message and the dot's tooltip, but no 6aa-2 copy table exists: the plan file was never written.
 - **Ctrl+Shift+Alt+N is free** (`keymap.ts:48`). The terminal has no AltGr check (`TerminalView.tsx:244`); the decisions' last ruling already adds it for Next unread and Reopen.
 - **Rebinding isn't built.** Decision 8 says the three Mark commands "can be bound like any command", but no rebinding UI uses `bindings.ts`'s helpers.
+
+## The grilling (2026-12-04)
+The user took the recommended answer to all 11 questions. The rulings are in the spec, [#284](https://github.com/Doofess/marshell/issues/284), marked "(2026-12-04)":
+- **What hides a terminal**, one rule from what is drawn. A dimmed sheet or a dialog leaves it seen: the palette, menus, the launcher (this overturns the 2026-11-29 list), the shortcuts sheet and the small dialogs. The Review sheet and onboarding hide it. The request drawer over a narrow window's terminal leaves it seen.
+- **The shell panel's** turns count, and they're seen while the panel is drawn at its last line. Next unread skips the panel; Mark all terminals read clears it.
+- **Copy:** dot tooltip "Unread: finished since you last looked"; "Nothing unread"; "<name> marked unread." / "<name> marked read." / "All terminals marked read."
+- **Out of the slice:** rebinding (the Mark commands are built with no key), counting an interrupted turn, and a warning when closing an unread terminal.
+- **Glossary:** the lead added **Turn** and **Unread** to `GLOSSARY.md`. The edit was left uncommitted in the main checkout, to land with the slice.
+- **Test seams** (the user's yes): the core through the local API (hook route, `PUT /v1/ui/view`, the sessions list), the frontend through pure modules (the on-screen report pulled out as a pure function), and the live check.
+- **Spec #284:** published as a sub-issue of #237, labelled `ready-for-agent`. Next comes `/mattpocock-skills:to-tickets 284`.
