@@ -19,5 +19,14 @@ opened: 2026-11-30
 - predicted: in the next spec with a high-risk ticket, the reviewer builds any probe repo it needs the sanctioned way. Its reports show no git run through node or another program, and no finding left unrun for want of a repo.
 - accepted: yes, by the user, 2026-12-01 (friction offer after spec #266, "Reviewer probe repos").
 - provenance: marshell, lead, claude-opus-5-5, PR #274 merged as Doofess/marshell@d39a398b.
-- observed: due at the next marshell spec with a high-risk ticket.
+- observed: not tested (2026-12-04, spec #284, merged as Doofess/marshell@da52e96a): none of the seven `marshell-reviewer` sessions needed a probe repo. Their transcripts hold no `git init`, and the one `execSync("git ...")` match was a reviewer reading `scripts/check-generated` text, not running it. Due again at the next marshell spec with a high-risk ticket.
+- status: current
+
+## Attempt 3 (2026-12-04, marshell)
+- what: marshell's `notes-guard.mjs` also lets the scout's file tools write in a scratch folder under the OS temp folder that is in no git checkout; never the repo, a worktree or the wiki clone. `scout.md`'s Sources and Guards lines agree. Doofess/marshell#295, setup-writer.
+- why: on 2026-12-04 the Copilot scout (spec #284, branch `research-copilot-error-order`, note `docs/research/2026-12-04-copilot-error-order.md`) needed three probe files. `scout.md:38` put them in the brief's scratch folder, but the notes guard refused Write there, Claude Code's isolation check refused the heredoc, and the scout git guard refused `./run.sh`. The scout wrote them with `node -e "fs.writeFileSync(...)"`, around the notes guard (retro of subagent `a3f6c7650b03574b6`). Same root cause as attempt 1, for marshell's scout, which never got attempt 1's fix.
+- predicted: the next marshell scout whose probe needs files writes them with Write or Edit in its scratch folder. Its transcript holds no file write through `node -e` or another program, and no notes-guard refusal for a scratch path.
+- accepted: yes, by the user, 2026-12-04 (retro on the Copilot scout, "1 Scratch writes"). Declined the same day: a positive rewrite of "never route around it" and a pitfall line on GitHub paths tripping the isolation check (see [the slice page](../marshell/2026-12-04-slice-6aa-2-unread.md), Retro).
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@da52e96a, issue #295.
+- observed: due at the next marshell scout whose probe needs files.
 - status: current
