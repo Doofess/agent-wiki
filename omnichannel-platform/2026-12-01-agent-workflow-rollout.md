@@ -422,3 +422,16 @@ In the `agent-rollout` worktree the user types `/mattpocock-skills:to-spec` for 
 2. The kotlin-lsp pin: 271.3588.0 may expire around 2026-12-23 (a guess). Bump it before then by VENDOR.md's steps. The SessionStart note warns from the session after it expires.
 3. #265 (the laptop reproduces the setup), once marshell is done.
 4. Retro on the #276 builder of 2026-12-04, if not yet run.
+
+## Retro on the #276 builder (2026-12-04)
+
+The user ran `/mattpocock-skills:retro` after `/clear`; the lead read the transcripts of session `63cf10c9` and its builder `a5c54e89c4dca0901`. The builder's reports matched its diffs. The friction came from the lead's briefs and the environment.
+
+- **Accepted** (2026-12-04), both to be built with claude-setup#148 before setup-review round 1, so they apply in round 1:
+  - [sim 0016](../sim/0016-prose-review-rounds-do-not-converge.md) attempt 3: a code finding counts as fixed only by a change a failing test shows. The pause and resume ordered in #278's round 1 never fired on Windows and drew round 2's findings.
+  - [sim 0026](../sim/0026-a-review-reads-a-stale-checkout.md) attempt 1: the checkout sits at the PR's head before `/code-review`. #275 and #278 were reviewed against `agent-rollout` at e5dbf735.
+- **Declined offers** (2026-12-04):
+  - [sim 0027](../sim/0027-a-ticket-outside-a-spec-has-no-written-flow.md): one `CLAUDE.md` line on a ticket outside a spec, with sim 0017 attempt 4's cap moved ahead of the round-1 fix spec.
+  - [sim 0007](../sim/0007-text-guards-refuse-ordinary-commands.md): git-guard allows `git merge-tree`, offered again; the 2026-12-04 decline stands.
+- **Open question, not offered:** whether every Kotlin language server start leaves an `idea-system…` folder in `%TEMP%`, as the builder's runs did.
+- **Next session, amended:** item 4 (this retro) is done. Before item 1, claude-setup#148 is built with the two accepted lines.

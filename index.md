@@ -31,6 +31,8 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0023 Windows path forms break tools](sim/0023-windows-path-forms-break-tools.md): 8.3 names, spaces, URL-encoded paths, Robolectric, hook tests.
 - [0024 a claim about what a program does passes from agent to agent unproved](sim/0024-tool-behaviour-claims-pass-unproved.md): review findings, triage, briefs, bash semantics, pre-merge-review.
 - [0025 a pinned preview tool expires silently](sim/0025-a-pinned-preview-tool-expires-silently.md): kotlin-lsp, preview builds, silent plugin failure, SessionStart.
+- [0026 a pre-merge review reads a checkout that is not at the PR's head](sim/0026-a-review-reads-a-stale-checkout.md): pre-merge-review, /code-review, standalone PRs, diff-only findings.
+- [0027 a ticket outside a spec has no written flow](sim/0027-a-ticket-outside-a-spec-has-no-written-flow.md): standalone tickets, who pushes, CLAUDE.md How work runs.
 
 ## Shared
 

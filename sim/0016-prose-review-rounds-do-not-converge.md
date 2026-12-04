@@ -33,3 +33,12 @@ opened: 2026-11-30
 
 ## Attempt 2 (2026-11-30)
 - moved (2026-12-01): a declined offer, not an attempt; now under Declined offers above.
+
+## Attempt 3 (2026-12-04)
+- what: attempt 1's line widened to code, in `skills/pre-merge-review/SKILL.md` step 5 (Doofess/claude-setup): a code finding counts as fixed only by a change a failing test shows. A fix no test can show stays unchanged, named in the PR's Known limits, or goes to the user. Built with claude-setup#148 (sim 0024 attempt 1), before omnichannel-platform's setup-review round 1.
+- why: retro on omnichannel-platform's #276 builder (PR #278, 2026-12-03). The lead relayed the round-1 reviewer's own suggested fix as an order: pause the server's stderr when the launcher's write is backed up, and resume it on 'drain'. The brief said "test what you can cheaply; say what you couldn't". The builder's probe printed `write() returned false 0 of 200 times`, so the pause could never fire on Windows, and it built the pause anyway. Round 2's important findings (the 2 s timer destroying a paused stream, a paused stream wedging the server) all came from that clause, and round 2 removed it. Round 3 found nits only. The same shape as attempt 1's prose rounds: each added clause drew the next round's findings, and removing converged. Two related claims were not run: the lead's first brief made exit 7 alone mean "expired", and its round-1 verdict said the opposite ("I recall it as the licence-error code, not checked here"). That is [sim 0024](0024-tool-behaviour-claims-pass-unproved.md)'s case, which claude-setup#148 covers.
+- predicted: on the next code PR with a fix round, every finding marked fixed quotes a failing test in the recorded triage, and no fix round adds code without one. The PR closes within two review rounds, or a third round's findings are nits only.
+- accepted: yes, by the user, 2026-12-04 (retro, "1: test-shown code fixes"; "With #148").
+- provenance: omnichannel-platform lead session `63cf10c9`, claude-opus-5-5; builder `a5c54e89c4dca0901` (commits d52ec28d, b1907aa5), review rounds `a9d6a0efb570dcc74`, `a3c2aa4a5dba3791b`, `add975cd155d922b4`.
+- observed: due at the first code PR with a fix round after claude-setup#148's PR merges.
+- status: current
