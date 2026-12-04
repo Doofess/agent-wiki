@@ -1,0 +1,41 @@
+# 2026-12-04: designer implement-spec run (spec #182), handoff
+
+The implement-spec run of Doofess/claude-setup#182 (the designer), started on 2026-12-04 in a claude-setup lead session (claude-opus-5-5) and handed to a fresh session the same day. Background: [designer agent](2026-12-04-designer-agent.md).
+
+## Set-up (2026-12-04)
+- Tickets #190 to #201 and #203, all sub-issues of #182 with native `blocked_by` edges. #203 was added during the run (below), and it blocks #201.
+- Integration branch `spec-182-designer`, cut from main at 8a61fb5. Glossary terms: Doofess/claude-setup@07c2dd9.
+- Draft PR #204 closes #182, #190 to #201 and #203. Before the pre-merge review, set its closing lines to match the live checks (`docs/agents/issue-tracker.md`, "How work closes").
+- The advisor is on (opus) for claude-setup (`advisor-switch`). Switch it off when the run ends.
+- Step check, 2026-12-04: skill-writer, installer-dev and docs-writer each have the base check and the tip merge.
+
+## Platform facts
+platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools-install.md`, read-only with no installs:
+- ImageMagick and Inkscape are machine-scope only, so they need elevation.
+- resvg (`linebender.resvg`) and pastel (`sharkdp.pastel`) are winget portables. pastel gets no link, so find it by glob.
+- svgo installs through npm.
+- vtracer has no winget package. Its `visioncortex/vtracer` 1.0.0 release zip is unproven against the probe's trace.
+- Python 3.13 by default prepends PATH. Detect it with `py -3.13`.
+- rembg: `rembg[cpu,cli]`.
+- Playwright's browser cache is `%LOCALAPPDATA%\ms-playwright`.
+
+## The user's decisions during the run (2026-12-04)
+- On Python 3.13, decided by the lead from the spec's "Node and Python are already the setup's": install it without prepending PATH (`PrependPath=0`), so `python` stays the setup's, and reach it through `py -3.13`.
+- The user approved a line for the global rules' Scope section: "A session started as a named agent (`claude --agent`, such as the designer) is not the lead: its agent definition holds its job." It is ticket #203, for skill-writer. Without it, a designer session would read itself as the team lead.
+- `tests/test_designer.py`, the text-pin seam, is the one the user agreed in the spec's seams. #190's builder added it to skill-writer's standing seams.
+
+## Done
+- #190 (skill-writer): the designer and design-critic agents in a root `agents/` folder, which the installer will copy like `skills/` and stays outside `.claude/agents` so it isn't the roster; the `designer-loop` skill; `tests/test_designer.py`. The builder also deleted the `tests/test_install.py` line that pinned no root `agents/` folder. Builder head 039196c, merged as 5f364b1, 1224 OK.
+- #198 (installer-dev): Python 3.13 (override `/quiet InstallAllUsers=0 PrependPath=0`), rembg, and Playwright with Chromium, with `-Check` rows. Builder head 6b295b1, merged as Doofess/claude-setup@6813dfc, 1243 OK. It needs a live check after install on a PC without Python 3.13: does the override install silently and give a working `py -3.13`?
+- #200 has a comment: README line 3 and the manual line 6 still say there are no agents at user level, so fix them there.
+
+## State at the handoff
+- `spec-182-designer` is at 6813dfc on origin, and the lead's checkout is on it, clean.
+- #197 (installer-dev, the command-line tools and the Photoshop row) was still running at the handoff, in worktree `.claude/worktrees/agent-a40afb4475b90d91c`, branch `worktree-agent-a40afb4475b90d91c`. The new session can't resume it. If its branch has a commit that `python tests/run.py` passes, have a merger take it. Otherwise brief a fresh installer-dev on #197 and name that branch. Expect a `-Check` table conflict with #198.
+- Frontier after #197:
+  - #191, #192, #193 and #203 (skill-writer);
+  - #196 (installer-dev);
+  - #199, after #194;
+  - #200, after #196.
+- Keep the builder worktrees `agent-a66f4361f18bddbe3` (#190) and `agent-afe5c43cb93770404` (#198) until PR #204 merges, for review fixes (`## Flow`).
+- Then: `/code-review` on the integration branch, one builder per area for its fixes, the pre-merge review, the merge, `install.ps1`, the live checks (#198's Python override, and #201's `designer` session), and the advisor off.
