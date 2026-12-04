@@ -29,13 +29,14 @@ platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools
 - #198 (installer-dev): Python 3.13 (override `/quiet InstallAllUsers=0 PrependPath=0`), rembg, and Playwright with Chromium, with `-Check` rows. Builder head 6b295b1, merged as Doofess/claude-setup@6813dfc, 1243 OK. It needs a live check after install on a PC without Python 3.13: does the override install silently and give a working `py -3.13`?
 - #200 has a comment: README line 3 and the manual line 6 still say there are no agents at user level, so fix them there.
 
+- #197 (installer-dev): resvg, ImageMagick 7, Inkscape, svgo and pastel by winget or npm. vtracer comes from its 1.0.0 zip, checked by SHA-256, into `%LOCALAPPDATA%\designer-toolsin`, which is added to the user Path. `-Check` rows for each tool, and one for the Photoshop ProgID (Photoshop missing reads `kept`, not FAIL). Builder head 92b7761, merged as Doofess/claude-setup@bdd6eae, 1273 OK. It needs a live check after install on a fresh PC: the UAC prompts for ImageMagick and Inkscape, and vtracer's real download. Its catch, that `designer-loop` runs `inkscape.com` by bare name though Inkscape leaves it off PATH, is a comment on #191.
+
 ## State at the handoff
-- `spec-182-designer` is at 6813dfc on origin, and the lead's checkout is on it, clean.
-- #197 (installer-dev, the command-line tools and the Photoshop row) was still running at the handoff, in worktree `.claude/worktrees/agent-a40afb4475b90d91c`, branch `worktree-agent-a40afb4475b90d91c`. The new session can't resume it. If its branch has a commit that `python tests/run.py` passes, have a merger take it. Otherwise brief a fresh installer-dev on #197 and name that branch. Expect a `-Check` table conflict with #198.
-- Frontier after #197:
+- `spec-182-designer` is at bdd6eae on origin, and the lead's checkout is on it, clean. No agent was running at the handoff.
+- Frontier:
   - #191, #192, #193 and #203 (skill-writer);
   - #196 (installer-dev);
   - #199, after #194;
   - #200, after #196.
-- Keep the builder worktrees `agent-a66f4361f18bddbe3` (#190) and `agent-afe5c43cb93770404` (#198) until PR #204 merges, for review fixes (`## Flow`).
-- Then: `/code-review` on the integration branch, one builder per area for its fixes, the pre-merge review, the merge, `install.ps1`, the live checks (#198's Python override, and #201's `designer` session), and the advisor off.
+- Keep the builder worktrees `agent-a66f4361f18bddbe3` (#190), `agent-afe5c43cb93770404` (#198) and `agent-a40afb4475b90d91c` (#197) until PR #204 merges, for review fixes (`## Flow`).
+- Then: `/code-review` on the integration branch, one builder per area for its fixes, the pre-merge review, the merge, `install.ps1`, the live checks (#198's Python override, #197's UAC and vtracer download, and #201's `designer` session), and the advisor off.
