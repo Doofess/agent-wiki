@@ -35,6 +35,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0027 a ticket outside a spec has no written flow](sim/0027-a-ticket-outside-a-spec-has-no-written-flow.md): standalone tickets, who pushes, CLAUDE.md How work runs.
 - [0028 probe text runs in the shell that carries it](sim/0028-probe-text-runs-in-the-shell-that-carries-it.md): writers' gh writes, guard probes on a shell line, `gh pr close 5`.
 - [0029 a broken guard file locks every shell](sim/0029-a-broken-guard-locks-every-shell.md): fail-closed hooks, merge conflicts in `.claude/hooks/`, a loader with an escape.
+- [0030 build output is never cleaned](sim/0030-build-output-is-never-cleaned.md): marshell's `target/debug` reached 96 GB; `cargo clean --profile dev` after each spec merge.
 
 ## Shared
 
