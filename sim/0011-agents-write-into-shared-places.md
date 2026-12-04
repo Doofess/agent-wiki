@@ -53,4 +53,13 @@ opened: 2026-11-30
 - observed: due at the next marshell spec that runs a path-dependent test from a copy.
 - status: current
 
+## Attempt 6 (2026-12-04, claude-setup)
+- what: one line in claude-setup's `skills/chief-of-staff/SKILL.md` wiki rules: stage the pages you changed by name before each wiki commit. Doofess/claude-setup#214.
+- why: on 2026-12-04 the marshell lead's `git add -A` in the wiki swept another session's untracked note (`shared/notes/claude-code/2026-12-04-auto-compact-window-parsing.md`) into its commit ([the slice page](../marshell/2026-12-04-slice-6aa-2-unread.md)). The wiki clone is a place several sessions write into.
+- predicted: no lead wiki commit after the line lands holds a file its session didn't write.
+- accepted: yes, by the user, 2026-12-04 ("Yes, by path").
+- provenance: marshell session, lead, claude-opus-5-5, Doofess/claude-setup#214.
+- observed: due at the first wiki commits after #214 lands.
+- status: current
+
 ---

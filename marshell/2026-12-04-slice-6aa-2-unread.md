@@ -203,3 +203,10 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
   - rewrite `scout.md`'s "never route around it" as the step to take: stop that step and report the command and the refusal;
   - a scout pitfall line: a path holding "GitHub" (`@github/copilot`, `%LOCALAPPDATA%\GitHubCopilotCLI`) next to a `$VAR` or `$(...)` trips Claude Code's isolation check (4 refused calls in this session).
 - SIM 0010 attempt 2's due check: not tested in spec #284, still due.
+- Friction offers (2026-12-04), all accepted as recommended:
+  - full `pnpm test` on the machine-wide lock: [SIM 0031](../sim/0031-parallel-test-runs-starve-each-other.md), #296;
+  - cargo killed for low memory: [SIM 0032](../sim/0032-cargo-killed-for-low-memory-under-the-lock.md), record only;
+  - ticket-loop's Edit-and-Write line: [SIM 0033](../sim/0033-builders-change-files-by-script.md), #297;
+  - wiki staging by name: [SIM 0011](../sim/0011-agents-write-into-shared-places.md) attempt 6, claude-setup#214 (for a claude-setup session).
+  - Not offered: the merger's wrong merge message (no detail recorded; `merger.md` already gives the format), the owner's mid-review glossary entries (the owner's process), and the gate refusing a wiki heredoc (documented behaviour, SIM 0007; wiki writes now go through Edit and Write).
+- Building 2026-12-04: setup-writers on `fix-scout-scratch` (#295), `fix-test-lock` (#296) and `fix-loop-edit-line` (#297), each from main at da52e96a.

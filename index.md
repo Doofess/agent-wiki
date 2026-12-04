@@ -36,6 +36,9 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0028 probe text runs in the shell that carries it](sim/0028-probe-text-runs-in-the-shell-that-carries-it.md): writers' gh writes, guard probes on a shell line, `gh pr close 5`.
 - [0029 a broken guard file locks every shell](sim/0029-a-broken-guard-locks-every-shell.md): fail-closed hooks, merge conflicts in `.claude/hooks/`, a loader with an escape.
 - [0030 build output is never cleaned](sim/0030-build-output-is-never-cleaned.md): marshell's `target/debug` reached 96 GB; `cargo clean --profile dev` after each spec merge.
+- [0031 parallel agents' test suites starve each other into timeouts](sim/0031-parallel-test-runs-starve-each-other.md): Vitest timeouts, the machine-wide lock, route-cargo.
+- [0032 a cargo run is killed for low memory although the lock allows one at a time](sim/0032-cargo-killed-for-low-memory-under-the-lock.md): cargo-lock, memory, record only.
+- [0033 agents change files by script despite the Edit-and-Write rule](sim/0033-builders-change-files-by-script.md): Python heredoc rewrites, ticket-loop, the editing rule.
 
 ## Shared
 
