@@ -236,6 +236,14 @@ Recorded at ec7bd7c; PR #274 merged as **d39a398b**. CI's Windows job failed twi
   - **The merge:** #279 merged as Doofess/marshell@558475f3 and closed #276. The bypass-half commits `d6b5f8c0` and `5e21ec37` are in `main`'s history through item 4's branch.
   - **Next:** #277, built at `a3b44f05` on top of `setup-276`, gets its own PR.
 
+- **PR #281, #277 (2026-12-04, a new lead session in #277's agent worktree, from a handoff):**
+  - **Local checks:** CI's list passed on `aadf262d`, run alone: `cargo test` 4946 passed, 7 ignored; `pnpm test` 8534/8534; `pnpm test:claude` 3029/3029.
+  - **CI's first run** on `aadf262d` failed `changes_follows_the_shell_from_one_checkout_into_another` (`crates/core/tests/changes_api.rs:254`, kind `failed`, not `listed`). The PR changed no Rust, so the user chose one rerun, and it passed. Filed as [#282](https://github.com/Doofess/marshell/issues/282), cause unknown.
+  - **Pre-merge round 1:** 6 nits. The user chose to fix three. #277's first writer couldn't be resumed, since its id wasn't in the handoff, so a fresh `setup-writer` fixed them in `bf3effb2`: "of the same kind" in place of "of the same area" (a reviewer has no area), and narrower test patterns. The other three were not changed.
+  - **Round 2:** 2 Important findings and 5 nits. The same writer, resumed once, fixed three in `52f470a7`: "An agent is resumed" (the old subject, "a builder or reviewer", left out the writers), the reviewer's fix round keeping its area checks, and a stale Why comment.
+  - **Round 3:** 1 Important finding and 7 nits. The Important one was not changed: a fresh agent can take over an old branch by merging it, as #276's `5e21ec37` on `d6b5f8c0` shows. The user chose to merge and file the new findings as [#283](https://github.com/Doofess/marshell/issues/283): the handover's how-to, fix-round counts at compaction, a resumed reviewer's fix range, and limits on what the lead publishes through `claude-artifacts`.
+  - **The merge:** #281 merged as Doofess/marshell@f81229f3 and closed #277. It also settles #275's `claude-artifacts` item, while #275 stays open for its other items.
+
 ### Declined offers
 - 2026-12-03, the retro on `76ea0e12`: a `CLAUDE.md` Flow line saying a brief states a claim about an outside program as proved (command and output) or as "prove first". Declined: the triage line proves the claim before the brief is written.
 - 2026-12-03, the same retro: `setup-writer.md:56` widened from Claude Code to bash and git, and a `marshell-reviewer.md` line to check each changed guard reading in Git Bash. Declined: #276 item 4's two-way cross-check covers guard readings mechanically.

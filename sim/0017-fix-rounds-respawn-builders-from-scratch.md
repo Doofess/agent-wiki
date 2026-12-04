@@ -35,6 +35,7 @@ opened: 2026-11-30
 - provenance: marshell, lead, claude-opus-5-5, the branch `fix-heredoc-wrapped-shell` (builder head `3bacbed2`).
 - observed: due at the next marshell ticket with three or more review rounds after #277 merges.
 - status: current
+- 2026-12-04: merged as Doofess/marshell@f81229f3 (PR #281). The pre-merge rounds changed the wording: as of that commit, `CLAUDE.md`'s Flow says "An agent is resumed for at most two fix rounds", and "a fresh agent of the same kind takes over". How a fresh agent takes over the old branch, and keeping round counts through a compaction, are open on Doofess/marshell#283.
 
 ## Attempt 4 (2026-12-03, omnichannel-platform)
 - what: attempt 3's cap in omnichannel-platform. A builder or reviewer is resumed for at most two fix rounds. From the third round, or sooner when its context is already large, a fresh agent of the same area takes over. Its brief names the old branch, the findings so far and the scratch files. The rule is one line in `CLAUDE.md`'s How work runs, beside attempt 2's "Fix rounds resume the same builder in its worktree". In the fix spec of omnichannel-platform's setup-review round 1 (setup-writer).
