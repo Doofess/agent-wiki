@@ -128,3 +128,56 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
 - **Real-input checks waived (2026-12-04, the owner).** The lead started the dev app for them, at scratch `lc-6aa2-owner`. The owner then chose to skip the hand tests and finish the slice. The app had already exited; `stop` ended the fake model (PID 118496). The real `~/.claude/settings.json` was unchanged (16:43:16). The four unverified checks are on [#291](https://github.com/Doofess/marshell/issues/291#issuecomment-7415371347), items 9 to 11, and the waiver is on #284.
 - The owner's direction on which CLIs to support: [2026-12-04 CLI support direction](2026-12-04-cli-support-direction.md).
 - Next: `/mattpocock-skills:code-review` on `unread-284` (since f81229f3), then `marshell-ship`.
+
+## The end review and PR #290 (2026-12-04, second session)
+- **End review** (`/mattpocock-skills:code-review` since f81229f3): no top-tier findings.
+  - The owner ruled that the palette also hides Next unread when the only unread terminal is truly on screen.
+  - Five visible fixes went to one `shell-builder` (2f824bce, merged as d240571a): the rail gap in high contrast, the arrival's phrase, the muted check's draw, the Mark refusal copy, and a typo.
+  - The code-shape calls were skipped, and the dead `clear_attention_seen` went to #291.
+- **CI checks** (`test-runner` on d240571a): all ten passed, with `highlight.test.ts` timing out under load and passing alone (#291 item 14). The lead filled in PR #290's body and marked it ready.
+- **Pre-merge review:**
+  - **Round 1** (head cfd2d3f1, recorded `--pending`):
+    - the view reporter's out-of-order PUTs, fixed in 1daab8ec and merged as 4d40dfe1;
+    - Copilot's failed turn counted with no turn running, fixed in bec9773a and merged as be301e6c;
+    - glossary contradictions, fixed by the owner's rulings.
+
+    `marshell-reviewer` passed both code fixes.
+  - **Round 2** (head df6673a2, recorded `--pending`):
+    - Next unread skipped a selected terminal that wasn't seen (e1f7a975);
+    - a focus gain re-reports, and a failed main-area change is retried once (1494244a, reviewed);
+    - Mark unread no longer redraws the check (89e0f237);
+    - the shell panel race was closed as harmless.
+
+    Merged as 38f81cd4 and 24b9879d; `pnpm test` 8736 passed.
+  - **Round 3** was started on head 08e67158 just before the handoff. From round 3 on, only defects the PR introduces are fixed; the rest go in one follow-up issue (pre-merge-review step 5).
+- **Glossary (the owner, 2026-12-04):**
+  - **Added:** CLI, Harness (a runtime means the same; "the car"), LLM ("the brain"), Model, AI agent, Prompt, Token, Context window, Context, Focused context, Compaction, Artifact (not one of Claude's claude.ai pages), Handoff, Ticket, Permissions, Mode, Effort, Usage, Triage, Tool, MCP, Connector, LSP, Skill, Plugin, Agent file (a pre-made agent means the same), Capability, Instructions and Worktree.
+  - **Redefined:** Session (one at a time per terminal), Terminal ("shell" means the same, but the docs say terminal), Project, and **Turn**, which is now one model call. The prompt-to-Done unit this slice counts is now a **Cycle**. The code still says turn; the rename is #291 item 16.
+  - **Queued:** Quota ("The limits of the user's own account.") waits for round 3's fix commit, or a glossary-only PR after the merge.
+- **Leftovers issue [#291](https://github.com/Doofess/marshell/issues/291), items 1 to 16:** among them the unverified real-input checks (9 to 11 and 13), the Copilot ordering bug (15), and the turn-to-cycle rename (16).
+
+## Handoff to a fresh session (2026-12-04, the owner's request)
+- **Where:** `C:\dev\Airport\.claude\worktrees\unread-284`, branch `unread-284`, pushed at 08e67158. PR #290 is ready, auto-merge is off, and its body is in sync. Rounds 1 and 2 are recorded on the PR, both `--pending`.
+- **First:** run the pre-merge-review skill's `gate.py round` for https://github.com/Doofess/marshell/pull/290. It should print 3.
+  - Round 3's `/code-review high` was running in the old session. Its result doesn't carry over, so rerun it on the current head (pre-merge-review step 3; a rerun is the same round).
+  - Fix only defects the PR introduces. File the rest in one follow-up issue, marked `not changed` and left to that issue.
+  - Write `%TEMP%\pre-merge-doofess.marshell-290-r3.txt` and record. With no fix commit, `record` without `--pending`, then merge per pre-merge-review step 7 with the full head. With fixes, commit Quota with them.
+- **After the merge** (marshell-ship step 6 onward):
+  - The owner fast-forwards `C:/dev/Airport` outside Claude Code (`pull --ff-only`).
+  - Close #284 if GitHub didn't.
+  - List these for the owner's OK before removing them: the worktrees `agent-a136b5586d614ccc0`, `agent-a15536b835f692e0c`, `agent-a1d1d84ae3574c58e`, `agent-a1de8e882b3e9d188`, `agent-a3f6c7650b03574b6`, `agent-a62ed23f4a9068aaa`, `agent-a64d126d06339d866`, `agent-a667176eee5bdb1fd`, `agent-a7de43b97a8758e40`, `agent-a818e2a05980f48a3`, `agent-a81e9e5cbc6206c10`, `agent-a8b2c8c7ef9f3b8dc`, `agent-a8d013adc260218c1`, `agent-a9b5dacde5e64d6c8`, `agent-ab1b8dc560f1a4d8a`, `agent-acac50586210eaea3` and `agent-aebe3c75e461f4fe4`, with their branches; then `unread-284` itself; and the scratch folders `live-284` and `lc-6aa2-owner` in the old session's scratchpad (`C:\Users\Home Office\AppData\Local\Temp\claude\s\172843624229\scratchpad\`).
+- **Then:**
+  1. Fix [claude-setup#202](https://github.com/Doofess/claude-setup/issues/202), at least its status-line half, in a claude-setup session.
+  2. Build `main` with `pnpm tauri build`, and the owner installs it.
+  3. The owner runs onboarding inside it.
+  4. The first session inside Marshell grills the harness-removal slice ([CLI support direction](2026-12-04-cli-support-direction.md) has the maps and nine open questions, DeepSeek first). Bugs found go to `dogfood` issues.
+- **Friction to offer, with a retro on the scout session:**
+  - The Copilot scout got past three guards with `node -e` (SIM 0005, 0007 and 0010).
+  - `pnpm test` timed out under parallel load three times.
+  - `cargo test` was killed once for low memory.
+  - A builder used a Python heredoc rewrite, and the lead later did scripted glossary edits.
+  - A merger wrote a wrong merge message.
+  - A wiki `git add -A` swept in another session's note.
+  - Many owner glossary entries arrived mid-review and moved the PR's head.
+  - The merge gate refused the lead's wiki append because its heredoc held the merge command's text.
+- **SIM due checks:** 0010 ("next marshell spec with a high-risk ticket") is due with this spec. Fill it in at the retro.
