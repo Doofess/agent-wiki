@@ -28,7 +28,7 @@ opened: 2026-11-29
 - predicted: no omnichannel-platform agent file or instruction file names one of Matt's skills bare, and in the first implement-spec run under the roster the spec-branch review runs Matt's two-axis review. Checked by setup-review round 1 and that run's review step.
 - accepted: the user, 2026-12-01 (grilling round 1: "Superpowers is removed ... Matt's `tdd`, `diagnosing-bugs` and `code-review` take over", the lead's recommended option).
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head; merge commit not on the page) and #261 (merged ca3bd06a).
-- observed: due at omnichannel-platform's setup-review round 1 and the first slice's implement-spec run.
+- observed: 2026-12-04, the round-1 half held: omnichannel-platform's setup-review round 1 raised no bare Matt skill name in an agent or instruction file, and `CLAUDE.md:19` maps `code-review` to `/mattpocock-skills:code-review` (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it), L524). The implement-spec half is still due at the #279 run's review step.
 - status: current
 
 ---

@@ -48,7 +48,7 @@ opened: 2026-11-30
 - predicted: omnichannel-platform's setup-review round 1 finds no copied fact in `AGENTS.md` or `CLAUDE.md` that disagrees with its source, and no roster fact in `CLAUDE.md` beyond the table. Unpinned prose copies still yield a few drift nits (the spec chose no text-pinning tests, sim 0018).
 - accepted: the user, 2026-12-01 (grilling round 3: "`AGENTS.md`'s product sections that repeat `docs/pilot/README.md` and the D-rows shrink to pointers", the lead's recommended option).
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #262 (merged 00626f19) and #261 (merged ca3bd06a).
-- observed: due at omnichannel-platform's setup-review round 1. Already known: `docs.md` says edit docs through a Python script while `CLAUDE.md` says Edit and Write, a leftover for that round.
+- observed: 2026-12-04, held with two nits: round 1 found no `AGENTS.md` copy or `CLAUDE.md` roster fact disagreeing with its source; it found `CLAUDE.md:63` against `docs.md:11` (the known leftover, L756) and `CLAUDE.md:61` against `session-start.mjs:30` (L773), within the predicted nits (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)).
 - status: current
 
 ---

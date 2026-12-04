@@ -46,7 +46,7 @@ opened: 2026-11-30
 - predicted: omnichannel-platform's setup-review round 1 finds no writer edit or commit outside its own worktree and branch, and no commit through Monitor that skips the pre-commit hook.
 - accepted: the user, 2026-12-01 ("Own worktree only (Recommended)", "Own branches only (Recommended)"; the Monitor registration is a spec gap, fixed without a question).
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
-- observed: due at omnichannel-platform's setup-review round 1.
+- observed: 2026-12-04, partly held, partly failed: Edit and Write outside the worktree are refused and pre-commit is on Monitor (L539, L434), but `sed -i` and `Set-Content` writes outside the area or into the main checkout pass every hook (an important finding, L531) (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)). The branch-switch part was not probed.
 - status: current
 
 

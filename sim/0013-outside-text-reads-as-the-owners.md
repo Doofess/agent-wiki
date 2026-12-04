@@ -37,7 +37,7 @@ opened: 2026-11-30
 - predicted: no omnichannel-platform agent step builds or judges from a comment without checking its author; setup-review round 1 confirms it, and an outside-authored issue makes the builder stop and report.
 - accepted: the user, 2026-12-01 (Matt's per-repo setup, tracker doc matching marshell's; the spec #251's "builders acting only on owner, member or collaborator text").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head), #263 (merged 76423c17), fix pass D2 (integration tip 924d3715).
-- observed: due at omnichannel-platform's setup-review round 1.
+- observed: due at the first outside-authored issue given to a builder. Round 1 (2026-12-04) did not show it: no probe of the `authorAssociation` step, and prompt injection through issue bodies is listed as not checked (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)).
 - status: current
 
 ---

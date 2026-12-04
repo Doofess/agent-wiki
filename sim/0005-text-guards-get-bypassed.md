@@ -77,7 +77,7 @@ opened: 2026-11-29
 - predicted: omnichannel-platform's setup-review round 1 finds no parenthesised git call past the guard and no new false refusal from the boundary change; a `$(...)` spelling, if reported, is answered by the ruling, not a parser change.
 - accepted: the user, 2026-12-01 ("Parentheses only (Recommended)", "Keep the unwrapping (Recommended)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
-- observed: due at omnichannel-platform's setup-review round 1.
+- observed: 2026-12-04, held by absence only: round 1 raised no parenthesised git call past the guard and no false refusal from the `(`/`)` boundary change (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it); its one paren finding, L329, is guard-bash's `.env)`, not git-guard). No direct probe of the form, so a weak confirm.
 - status: current
 
 ## Attempt 9 (2026-12-01, marshell)

@@ -31,7 +31,7 @@ opened: 2026-11-30
 - predicted: omnichannel-platform's setup-review round 1 finds no discard that reaches the main checkout from any session.
 - accepted: the user, 2026-12-01 ("Always protect it (Recommended)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, spec #251's review fix pass (comment on #251, 2026-12-01), integration branch agent-rollout at ca3bd06a.
-- observed: due at omnichannel-platform's setup-review round 1.
+- observed: 2026-12-04, held by absence: round 1 raised no discard reaching the main checkout (L585 treats git discard verbs as protected); its recursive-delete gap (L582) lies outside the git verbs this attempt covers (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)). Not probed directly.
 - status: current
 
 
