@@ -37,3 +37,8 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
 - The glossary entries moved to a comment on #289, and the main checkout's `GLOSSARY.md` was restored.
 - The integration worktree is `.claude/worktrees/unread-284`, on branch `unread-284` off f81229f3. The lead unset its upstream, which `git worktree add` had set to `origin/main`. `settings.local.json` was copied in, and `pnpm install` and `fetch:conpty` ran.
 - The ticket loop has its base check (step 2) and integration-tip merge (step 6). Next: the user starts a new `claude` session in that worktree and types `/mattpocock-skills:implement-spec 284`.
+
+## The implement-spec run (2026-12-04)
+- The user typed `/mattpocock-skills:implement-spec 284` in a new session in `.claude/worktrees/unread-284`, at Doofess/marshell@f81229f3 (equal to `origin/main`).
+- The lead skipped the optional Explore step: the code map above is pinned at that same commit.
+- First wave, three agents in the background: `core-builder` on #285, `core-builder` on #286, and a `scout` on branch `research-altgr`. The scout's question, raised by the advisor: does WebView2 on Windows report a plain left Ctrl+Alt+Shift as AltGr? If it does, the AltGr guard would swallow Reopen and Next unread, and the spec would only find out at the owner's live check at the end.

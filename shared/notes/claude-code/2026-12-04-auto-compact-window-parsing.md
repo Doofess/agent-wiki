@@ -77,3 +77,19 @@ Settings files (scratch): empty.json `{"env":{"CLAUDE_CODE_AUTO_COMPACT_WINDOW":
 | unset | control.json | 280000 | 300000 | none |
 
 Reading: the engine merges settings `env` into process.env over the shell's value, so the shell value is gone before parsing; the warning for "abc" names the same var, confirming the settings value is what was parsed. Not checked: whether an empty entry also hides other CLAUDE_CODE_* vars the same way (assumed, same mechanism); project/local settings scopes.
+
+# Follow-up: values that round up to the minimum (engine 2.1.336, 2026-12-04, observed + read)
+
+Question: does `99.9996k` (99999.6 before rounding, 100000 after) warn, or pass silently at 100000?
+
+Read: `if(p<w0)return{kind:"below_minimum",tokens:Math.min(w0-1,Math.round(p))}` compares the UNROUNDED p, so it is below_minimum; the clamp `Math.min(w0-1, ...)` caps the printed count at 99999. The window used is still w0 = 100000 (`case"below_minimum":return w0`).
+
+Method: scratchpad/acw4/probe.sh (unsets CLAUDECODE, CLAUDE_PID, every CLAUDE_CODE_*, exports the var under test, then `claude -p --model claude-sonnet-5-5 --permission-mode dontAsk --disallowedTools Agent --debug-file <n>.log "say ok" < /dev/null`, stderr kept, `effectiveWindow=` grepped; window = effectiveWindow + 20000). Run from a scratch folder.
+
+| CLAUDE_CODE_AUTO_COMPACT_WINDOW | effectiveWindow | Window | stderr |
+|---|---|---|---|
+| `99.9996k` | 80000 | 100000 | `reads as 99,999 tokens, so Claude Code treats it as the 100k minimum. Set it to a size of at least 100k, such as 200k or 200000, or unset it.` |
+| `99999.4` | 80000 | 100000 | same, 99,999 tokens |
+| `99999.6` | 80000 | 100000 | same, 99,999 tokens (bare uses parseInt, so 99999; the rounding never matters) |
+
+Answer: the engine warns, and prints 99,999 (not 100,000); the window is clamped to 100000. The builder's reading is right. Not checked: a value whose rounded count is exactly 100000 but unrounded < 1e5 via other spellings (same code path, so same).
