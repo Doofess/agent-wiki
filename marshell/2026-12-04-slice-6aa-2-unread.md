@@ -113,3 +113,15 @@ The user approved five tickets, one area each, as sub-issues of #284. The blocke
   4. The three Mark commands are listed on the shortcuts sheet with "Not bound".
 - The Copilot scout's note merged as ff97c3eb and was pushed.
 - A `docs-writer` is writing rulings 1 and 3 into PLAN.md's 6aa-2 block. The `live-checker` runs on a030a4ac, its brief holding the tickets' criteria, the review items above and an interactive Copilot failure probe.
+- PLAN.md follow-up (`docs-writer`, f6fdd07d) merged as 77f2ccf6.
+- **The live check** (`live-checker`, note `docs/research/2026-12-04-unread-terminals-live-check.md`, merged as e51b53af) ran on a030a4ac. Every criterion it could run passed. The dev window never had real OS focus, so the focus results rest on the app's own report.
+- **Owner rulings after the live check (2026-12-04)**, all four the recommended answers ([#284 comment](https://github.com/Doofess/marshell/issues/284#issuecomment-7414787660)):
+  1. If the real tray check shows the dot staying after a show, the frontend reports on every focus gain.
+  2. Next unread announces the name on every arrival.
+  3. The rail dot gets a cut-out gap (it measured 2.06:1 over the Copilot mark).
+  4. Interactive Copilot stays "Working · Thinking" after a failed turn; this went to leftovers.
+- Leftovers issue: [#291](https://github.com/Doofess/marshell/issues/291), `needs-triage`.
+- Fixes, each by a `shell-builder`: the arrival announcement (3f158e42) merged as 1a611f96, and the rail gap (518932e7, with an allow-list entry in `noBoxedOutlines.test.ts` that the lead approved) merged as 0a44bf91. Both are pushed; `pnpm test` 8687 passed.
+- During the live check the real `~/.claude/settings.json` changed at 16:39. No `claude.exe` ran in the checker's tree; the owner was told.
+- Friction: the first full `pnpm test` after a merge had 4 timeouts while a builder ran tests in parallel. They passed on a rerun.
+- Next: the owner's real-input checks (keys, AltGr, tray show, Windows forced colours on the rail gap), then `/mattpocock-skills:code-review`, then `marshell-ship`.
