@@ -10,6 +10,7 @@ opened: 2026-12-03
 - predicted: in the next omnichannel-platform spec, no worker changes a file's line endings to get past the hook, and a CRLF doc commits unchanged.
 - accepted: yes, by the user, 2026-12-03 ("Hook ignores the CR (Recommended)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
+- correction (2026-12-04): the premise was wrong. #287's builder found no commit-time whitespace check in Doofess/omnichannel-platform (pre-commit.mjs checks only FILE_MANIFEST.json and gitleaks, at a7b3051f and at 95edb1d8). The report most likely came from git's own `git diff --check`, which by default reports the CR before every newline; the lead confirmed it in a temp repo (a clean CRLF `.md`: `x.md:1: trailing whitespace.`, exit 2; with `*.md whitespace=cr-at-eol` a clean file exits 0 and a real trailing space is still reported). The user chose (2026-12-04) the `.gitattributes` `whitespace=cr-at-eol` fix, with no new commit-blocking check; #287 builds it.
 - observed: due at the first omnichannel-platform spec after round 1's fixes merge.
 - status: current
 
