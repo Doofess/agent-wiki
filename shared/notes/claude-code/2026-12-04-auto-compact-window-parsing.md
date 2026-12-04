@@ -26,3 +26,33 @@ Answer: yes to both. Strings like "400k"/"0.4M"/"400000" are dropped, falling ba
 - Values 1000..99999 in settings: ours accepts; engine drops. In env var the engine clamps to 100000; ours uses the value as is (and statusbar's env parse).
 - Env var suffix handling (k, m, decimals) agrees. Env "abc"/0: both ignore.
 - Not checked: whether the engine accepts uppercase "K" (code lowercases the last char, so yes in env), "1,000" etc.
+
+# Follow-up: reviewer's extra spellings (engine 2.1.336, 2026-12-04, observed + read)
+
+Method as above: `claude -p --model claude-sonnet-5-5 --permission-mode dontAsk --disallowedTools Agent --debug-file <log> "say ok" < /dev/null`, CLAUDECODE/CLAUDE_PID/CLAUDE_CODE_* unset, then `export CLAUDE_CODE_AUTO_COMPACT_WINDOW="<v>"`, cwd a scratch folder. Script: scratchpad/acw2/probe.sh. Result = `effectiveWindow` in the debug log (window - 20000). The user's top-level 300000 loads too, so "ignored" = 280000.
+
+Read (binary): `bn=/^[+-]?(\d+(\.\d*)?|\.\d+)[eE][+-]?\d+$/` (exponent form, Number() must be an integer); `Ge=/^[+-]?\d{1,3}([_,\u00A0\u202F ])\d{3}(?:\1\d{3})*$/` (digit groups, one separator kind throughout, then separators stripped); `RSl` (len<=32) tries bn then Ge; `ny(e)=RSl(trim)??parseInt(trim,10)`; `Dyi`: last char lowercased, m->1e6, k->1000 via `parseFloat(r)*suffix`, else `ny`; `Math.round`; must be a safe integer and >=1; <1e5 -> below_minimum (clamped to 100000 with warning).
+
+| Value | Window used | Note |
+|---|---|---|
+| `400_000` | 400000 (eff 380000) | no warning |
+| `400,000` | 400000 | no warning |
+| `400 000` | 400000 | no warning |
+| `1e6` | 1000000 (eff 980000) | |
+| `4e5` | 400000 | |
+| `+400000` | 400000 | |
+| `400 k` | 400000 | parseFloat("400 k")=400, x1000 |
+| `400abc` | 100000 (eff 80000) | parseInt gives 400, below min: stderr `reads as 400 tokens, so Claude Code treats it as the 100k minimum` |
+| `100.0006k` | 100001 (eff 80001) | rounds, not truncates |
+| `400K` | 400000 | |
+| `0.4M` | 400000 | |
+| `  400k  ` | 400000 | trimmed |
+| `0.5` | ignored (eff 280000) | stderr `isn't a usable size, so Claude Code ignores it` (rounds to 1? no: p<1 is unusable; 0.5 parseInt=0) |
+| `auto` | ignored (280000) | same "isn't a usable size" warning |
+| `` (empty) | ignored (280000) | no warning |
+
+Settings file (`--settings <scratch json>`, top-level key, no env var):
+- `{"autoCompactWindow": 100000000000000000000}` -> effectiveWindow=280000: dropped (falls back to user's 300000), no warning.
+- `9007199254740991` (2^53-1) -> 980000: kept, clamped to the 1M model window.
+- `9007199254740993` (above 2^53) -> 280000: dropped.
+So the cutoff is the safe-integer limit (schema `int()`), not the model window.

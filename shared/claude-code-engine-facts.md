@@ -167,3 +167,14 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **Settings files keep only an integer of at least 100000**, or `"auto"` in a `modelSettings` entry (not at the top level). Every other value is dropped silently, with no clamp and no warning, and the model falls back to the top-level `autoCompactWindow`: `"400k"`, `"0.4M"`, `"400000"` as a string, and the integer 400.
 - **The env var `CLAUDE_CODE_AUTO_COMPACT_WINDOW` reads `k`/`m` suffixes** (`400k` and `0.4M` gave an effective window of 380000). A bare number is read as tokens, not thousands: `400` printed "reads as 400 tokens, so Claude Code treats it as the 100k minimum".
 - As of Doofess/claude-setup@1406e48, `install.ps1`'s `ConvertTo-WindowTokens` and `statusbar.py`'s `_parse_window` read bare numbers under 1000 as thousands and accept string sizes in settings. Filed as Doofess/claude-setup#155 and #156 from PR #154's review.
+
+## The auto-compact env var's spellings (2.1.336, probed 2026-12-04 by engine-scout, source: [notes](notes/claude-code/2026-12-04-auto-compact-window-parsing.md), follow-up table)
+- **`CLAUDE_CODE_AUTO_COMPACT_WINDOW` takes digit groups, exponents and a leading `+`.** `400_000`, `400,000`, `400 000`, `+400000`, `4e5` and `400 k` all gave 400000, and `1e6` gave 1000000. Uppercase suffixes and surrounding spaces also work.
+- **Junk after a number counts as a bare number.** `400abc` reads as 400 tokens, raised to 100000, with the warning.
+- **Fractions round rather than truncate:** `100.0006k` gave 100001.
+- **Some values are ignored, and the lookup falls back:** `0.5` and `auto` (with an "isn't a usable size" warning), and an empty string (with no warning).
+- **Settings integers above 2^53-1 are dropped:** 9007199254740993 and 1e20 were dropped, and 9007199254740991 was kept.
+
+## Code review reads the session's cwd (2.1.336, 2026-12-04 by engine-scout, source: [notes](notes/claude-code/2026-12-04-code-review-reads-session-cwd.md))
+- **The built-in `/code-review` (a forked skill) reads files only from the session's working directory.** A path argument changes what is reviewed, not where files are read from (observed). To read another worktree, the session itself must be in it: `EnterWorktree`, which also reloads that worktree's CLAUDE.md and settings, or a persisting Bash `cd`.
+- **Given a PR URL, it never fetches or checks out the head** (read from the binary, not run end to end). It runs `gh pr diff` and uses the local files as context only when they already hold the diff's added lines. Doofess/claude-setup#152's design (2026-12-04) is based on this.
