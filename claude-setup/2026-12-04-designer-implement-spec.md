@@ -70,3 +70,4 @@ During the run the user asked that the designer also use the Antigravity CLI (`a
 - `agy --help` (1.5.20) lists no image subcommand, so images would come from the agent inside an `agy -p` turn. A read-only research agent was dispatched; its findings go to a page here.
 - #195, follow-up: the opt-in Photoshop run (user-approved, 2026-12-04) passed all 4 tests on the second rerun. The fix d3ed911 runs each COM call in a child `pwsh` that the wrapper starts and ends at the timeout, because `Stop-Job` waits for a blocked call. Builder head efae658, merged as Doofess/claude-setup@086e0ec, 1353 OK, 7 skipped.
 - #199 (installer-dev) was dispatched once #194 merged.
+- Also on 2026-12-04, the user approved one image probe and, if the probe worked, installing agy with a `-Check` row (`kept` when missing or not signed in). The probe failed with HTTP 500 (Plus bug, issue #1202). Findings: [agy image generation](../shared/agy-image-generation.md).

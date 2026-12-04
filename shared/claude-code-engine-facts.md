@@ -32,6 +32,7 @@ Each fact names the engine version and date it was proven on. Re-probe after an 
 - **Playwright MCP:** `@playwright/mcp@0.0.86` via `cmd /c npx`, with `--browser msedge --headless --isolated`. Edge ships with every Windows 11 PC; the user agent read `HeadlessChrome ... Edg/158`.
 - **YouTube transcripts:** a plain web fetch gets none, and the timedtext URL from the page returns 404 without a token. yt-dlp with `--write-auto-subs --sub-format json3` works.
 - **Antigravity (`agy` 1.5.19):** it has a `-p` print mode. Headless runs need `--dangerously-skip-permissions` (or permission allow rules) to run any command. The user's Plus quota ran out on 2026-11-29 and resets about 2026-12-04.
+- On 2026-12-04, agy updated itself to 1.5.24 when a research agent ran `agy --version`. Image generation on Plus failed with HTTP 500 the same day: see [agy image generation](agy-image-generation.md).
 
 ## Subagent levers, full probe set (2.1.332, proven 2026-11-29 by T3, source: [notes](notes/claude-code/2026-11-29-subagent-levers-2.1.332.md))
 
