@@ -69,3 +69,64 @@ The fix work splits into two specs, A merging first:
 - #283 is the last ticket, in its round-3 fix (an argument list extended after its first `]` passed as a GET; the token text rule narrowed to gh commands by the lead).
 - All 12 tickets merged; `s279-guards` at 3c264b05 (#283 last). Whole-branch reviews: `/mattpocock-skills:code-review` (Standards: no hard breach; duplicated parsing across five hook files, git-guard.mjs at 983 lines with six jobs, three refusals without a reason line; Spec: in line apart from the items below) and omni-reviewer (running).
 - The user's rulings on the spec review (2026-12-04): a writer's commit stays its own plain call (even an in-area `git add && git commit` is refused); the commit-area check's extensions beyond `git commit` (merge `-s`/`-X`, abbreviated options, `rebase --exec`/`-i`, cherry-pick/revert without `-n`, a settled merge dropping the merged branch's change, `-c include.path`) are part of the spec; guard tests may call a guard's exported check directly for parse cases, with a small per-role set through the hook proving the wiring (#283 done, #280's suite to follow); `guard-bash.mjs` and `guard-files.mjs` fail closed on an unreadable payload.
+
+## Handoff to the next lead session (2026-12-04, end of session 6788147a)
+
+State as of `s279-guards` at Doofess/omnichannel-platform@3c264b05 (all 12 tickets merged, pushed).
+
+- **Fix pass running when this session ended** (two setup-writer builders, background, likely stopped with the session; their worktrees keep whatever they committed):
+  - A, guard behaviour: branch `t279-fixA`, worktree `.claude/worktrees/agent-a6bff119b93412fba`. Scope: the merger's `git merge --abort` refused by the unnamed git-guard registration (Important, story 22; check whether a subagent's PreToolUse payload names the agent), role-neutral every-session delete wording, no `--body-file` hint for gh read-only roles, escaped-space scratch paths, a kill by name fed to a shell on stdin, guard-bash and guard-files fail closed (user's ruling), three missing reason lines and the stale `NODE_VALUED` comment, one shared name normaliser in lib.mjs, a test for `time` before `cd`.
+  - B, suite time and docs: branch `t279-fixB`, worktree `.claude/worktrees/agent-aa6a5fa5d3f49b372`. Scope: restructure `git-guard-area.test.mjs` like #283's gh tests (direct calls plus a small hook-seam set) to bring `test:hooks` well under 120 s (it was 110-119 s); CLAUDE.md line 47 (what git-guard judges) and line 55 (remove each worktree's `%TEMP%\omni-scratch\<worktree>\` with it).
+  - Next session: `git log` each branch; finish or re-brief from the scope above (fresh builders from the branch tips); each merges `origin/s279-guards` before reporting.
+- **Then:** merger merges A and B into `s279-guards`; test-runner runs CI's checks on it; one PR closing #279 and #272 #274 #277 #280-#288 (`docs/agents/issue-tracker.md`); one follow-up issue from the list below; the `pre-merge-review` skill (claude-setup 4007acb: 2 full rounds, then only defects the PR introduces) and its merge. The review detaches the lead's `agent-rollout` checkout: start no merger or builder while it is detached.
+- **After merge:** remove the worktrees (`git worktree remove`) and their `%TEMP%\omni-scratch\<worktree>\` folders; ask the user before deleting the old scratch folders (`…\scratchpad\s279\`, about 2.2 GB incl. #272's Node download and #277's zips); switch the advisor off (`advisor-switch`); restart so no session keeps the WhatsApp server (`main`'s `.mcp.json` still declares it until the PR merges).
+- **SIM work due:** a retro candidate and SIM record for the stray `gh pr close 5` a builder ran from probe text typed into a shell (see above); sim 0026's observation at the first standalone PR; Spec B after Spec A merges (the user runs `/mattpocock-skills:to-spec`).
+- **Spec B additions from this run:** CLAUDE.md:56 ("Anything longer goes in a script file") against the script-commit ruling; `environment.md`'s merge paragraph against claude-setup 4007acb; git-guard refuses a writer's `git init`; briefs and builder files carry the base check and tip merge.
+- **Wiki note:** on 2026-12-04 a `git pull --ff-only` here failed because another session's uncommitted wiki edits sat in this shared clone; it cleared once that session committed. Several lead sessions write `C:\dev\agent-wiki` at once.
+
+### Follow-up issue list (gaps left, not defects the PR introduces)
+
+## #282 recursive deletes
+- Bash `rm -rf dist *>&1` is read as PowerShell's redirect, so its `*` isn't judged (listed in the header).
+- The lead may recursively delete subfolders of the main checkout (`rm -rf C:/dev/omnichannel-platform/apps` passes guard-bash).
+- The temp-only roles' agent files (merger, omni-reviewer, test-runner, live-checker) still put scratch in the folder the brief names, usually under `<temp>\claude\`; under the ruling they can create it but not clean it up.
+- A UNC target (`//server/share/x`) takes about 2.8 s to judge, against the 10 s hook timeout.
+- An unwritable temp stops every writer from starting (worktree-create fails closed): decide whether a writer may start without its scratch folder.
+- Known limits in recursive-delete.mjs's header: `$(...)`/backticks, `sh -c` under find/xargs, package runners (`pnpm exec rm`, `npx shx`, del-cli), `wsl rm`, `robocopy /MIR`, FileSystemObject, VB DeleteDirectory, Perl/Ruby/Deno deletes, a folder holding an unknown repo, script files.
+
+## #283 gh by role
+- Credential-side control: a read-only GitHub token for the five read-only agents (a text guard can't stop a written-then-run script).
+- Known limits in gh-reads.mjs's header (PowerShell `+=`/`??=`/`foreach`/`return`, gh's hosts.yml, a renamed gh copy, git's configured programs, written-then-run scripts).
+- Interpreter code naming gh as a template literal (`` spawnSync(`gh`, …) ``) or by a spaced path (`C:/Program Files/GitHub CLI/gh.exe`) isn't read.
+- Reads missing from the allowlist: `gh release download`, `gh config get/list`, `gh secret list`/`variable list`, `gh extension list`.
+- No test checks each agent file passes the same role name `GH_READ_ONLY` uses.
+- gh-reads.mjs's heredoc pattern slows on many `<< word` pairs (62 KB crafted input: 6.1 s; ~80 KB would pass the 10 s limit and be refused).
+- lib.mjs `shellScripts` does not unwrap prefix commands (`timeout 30 bash -c ...`) for the other guards (.env, kill, migration); gh-reads.mjs does it on its own.
+- Builders' probes: a setup-writer ran a real `gh pr close 5` from probe text on the shell line (refused by GitHub, PR already merged). SIM candidate: probe strings go in files.
+
+## #280 area at commit
+- `-c core.hooksPath`-style routes beyond include.path; GIT_EDITOR/core.editor (probe showed nothing staged).
+- Odd inputs past the 10 s hook timeout (fail closed): nested template literals >8,000 deep (crash), the heredoc regex over 32k-line scripts (unterminated heredoc >20 s, `$((1<<x))` 12 s), the `/[` regex case 2.4 s.
+- Script reading misses: Python `from subprocess import run` / `import subprocess as sp`, a heredoc fed to a shell inside a .sh file, `pnpm tsx x.ts`, aliases (`import subprocess as sp`, `execFileSync as run`).
+- A clean `git merge` of another ticket's branch brings other areas' files in unchecked.
+- `.git/hooks` and `.git/config`, shared by every worktree, can be written from the shell.
+- Parser: the rest of a heredoc's first line is dropped (`cat <<'EOF' && taskkill /IM node.exe` passes guard-bash).
+- `| sed`/`awk`/`cut`/`ForEach-Object` beside a commit are refused (sed can write files).
+
+## Spec B
+- CLAUDE.md:56 ("Anything longer goes in a script file") contradicts the script-commit ruling.
+- environment.md's merge paragraph against claude-setup 4007acb.
+- git-guard refuses a writer's `git init` (no scratch repos from the shell).
+- Briefs and agent files: scratch folder `<temp>\omni-scratch\<worktree folder>\`.
+
+## Suite time
+- `test:hooks` on #280's head alone: 996 tests, 119 s (at the Bash 120 s default). Measure per-file time on the merged branch and bring it well under 120 s in the fix pass.
+
+## Whole-branch review (2026-12-04)
+- Prefix/launcher/interpreter lists live in three models (gh-reads `PREFIXES`/`PREFIX_VALUED`, recursive-delete `PREFIXES`/`runnerProgram`, git-guard `launched()`); their value options have drifted (`sudo`, `env` long forms). Unify in lib.mjs.
+- git-guard.mjs is ~983 lines with six jobs; move interpreter-launch and script-file detection (`scriptOf`, `launched`, `NODE_VALUED`, `entryOf`, `moduleFile`) beside `script-git.mjs`.
+- The roster is listed in four places (`ROLE_OF`, `GH_READ_ONLY`, `DELETE_PLACES`, agent-areas.mjs); a test or one table would keep them in step.
+- Two detectors for code that shells out (recursive-delete `SHELL_OUT`, script-git `JS_CALLS`/`PY_CALLS`).
+- whatsapp-reader: tools with an `action` parameter are limited by prose only; check the ten tools' schemas for write actions. Confirm `claude --agent whatsapp-reader` loads the agent file's `mcpServers` for the owner's sign-in.
+- Running sessions keep the WhatsApp server until restarted; the merge handoff says to restart.
+- POSIX-only cases (slot helper-stop, /proc and ps start times) first run in the PR's CI `check`.
