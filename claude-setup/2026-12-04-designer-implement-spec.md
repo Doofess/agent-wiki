@@ -47,3 +47,4 @@ platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools
 - #192 (skill-writer): the `designer-brief` skill and its text pins. Builder head b5163b7, merged as Doofess/claude-setup@e76b4f5, 1277 OK. Its `SKILL.md` names designer-loop's scripts only in general terms, and #191's builder was told to name them.
 - #193 (skill-writer): the `designer-taste` skill, with taste notes at `<OneDrive>\Claude\designer\taste.md`. The lead gave #196's builder that folder on 2026-12-04, following the spec. Builder head f815339, merged as Doofess/claude-setup@bc811c3, 1281 OK. The README and manual skill lists went to #200 as a comment.
 - #203 (skill-writer) was dispatched once #192 finished.
+- #203 (skill-writer): the Scope line in `global/CLAUDE.md`, word for word, pinned in `tests/test_global_rules.py`, with the same exception in `docs/manual.md:143`. Builder head ea7ace9, merged as Doofess/claude-setup@8cc8e17, 1282 OK.
