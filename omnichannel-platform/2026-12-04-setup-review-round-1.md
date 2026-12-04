@@ -1,0 +1,35 @@
+# 2026-12-04 omnichannel-platform setup-review round 1
+
+Round 1 of `/setup-review` on omnichannel-platform, run by the lead at Doofess/omnichannel-platform@8b6388a6 (the `agent-rollout` worktree, equal to `main`). Workflow run `wf_ed12cc22-80b`, 19 agents, about 1.77M subagent tokens, 23 minutes. Report (not kept in the wiki, OS temp): `setup-review-agent-rollout-round-1-20261204-121255.md`. Earlier history: [the rollout page](2026-12-01-agent-workflow-rollout.md).
+
+## Result
+
+- 59 raised, 48 confirmed (9 important, 39 nits), 11 refuted.
+- Workflow integrity flagged ignored files only: `supabase/.temp/cli-latest` (6 bytes, the Supabase CLI's version check) and `node_modules/.pnpm-workspace-state-v1.json`. No tracked or untracked change. The lead judged both caches from reviewers' read-only commands and left them.
+- Important findings, as of 8b6388a6:
+  - AGENTS.md sends the lead and seven roster agents to read about 293 KB of docs before any work.
+  - The whatsapp_biz MCP server's 26 tools, sending and account-changing ones included, reach every session and subagent with nothing denying them under bypassPermissions.
+  - The kill-by-image-name guard misses wrapped shells (`powershell -Command`, `cmd //c`) and `Stop-Process -Id` loops over a name.
+  - chief-of-staff's roster-routing.md says builders do implement-spec's base check and integration-tip merge; no builder file has either.
+  - The edit-area guard covers only Edit, Write and NotebookEdit; shell writes pass it.
+  - Only test-runner is told what to do when a command passes the 180 s foreground cap.
+  - `git worktree remove` fails on this clone's long pnpm paths (core.longpaths unset).
+
+## The user's decisions (2026-12-04)
+
+- whatsapp_biz leaves `.mcp.json` for a new read-only agent (for example `whatsapp-reader`) whose frontmatter lists only the read tools; the lead sends account questions there.
+- Shell writes: git-guard refuses a writer's commit whose staged paths leave its area (the commit-time check), not shell parsing.
+- AGENTS.md's reading list is scoped by area.
+- Implement-spec's base check and integration-tip merge go into each builder file.
+- A guard refuses recursive deletes of a variable-built or empty path, outside the agent's worktree and the temp folder, the main or lead checkout, or under `~/.claude`.
+- Per-role gh lists: reader roles, the merger and the scout get gh reads and `gh api` GET only.
+- Every confirmed nit in this repo goes into the fix spec. The global-layer ones (chief-of-staff's adr line and roster-routing claim, the installed `autoCompactWindow` against the template) went to the claude-setup session as an issue to file generically; #148/#149 is already there.
+- The auto-memory index's duplicate "claude-setup stays generic" entry: the lead merged the two memories (2026-12-04).
+
+## The fix spec takes in
+
+Round 1's confirmed findings and the decisions above; #272 (slot-lock liveness), #274 (git-guard's round-3 gaps) and #277 (the pinned SHA-256); the accepted SIM attempts of 2026-12-03 (sim 0003 attempt 4, 0007 attempt 9, 0017 attempt 4's cap line, 0019 attempt 3, 0021, 0022, 0023); `docs.md` against `CLAUDE.md` on the edit route (sim 0006, 0022); a `tools.md` line on the Kotlin expiry warning (#278).
+
+## Claude-setup alongside
+
+- claude-setup#148 (the pre-merge-review lines of sim 0024, 0016 attempt 3 and 0026) is PR Doofess/claude-setup#149. On 2026-12-04 its round 3 still found changes, and the claude-setup lead stopped for the user. Its step-2 `git switch --detach` ran in claude-setup's lead checkout three times without a guard refusal.

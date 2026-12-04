@@ -58,6 +58,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 ## omnichannel-platform
 
 - [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the surveys, Matt's plugin (PR #239) and per-repo setup (95edb1d8, PR #240), the five grilling rounds of 2026-12-01 (clients + server builders, superpowers out, tracking docs frozen, road map, glossary), the findings (hook tests, the short-path migration gap, no Android SDK) and GLOSSARY.md (ac85e675). Then #240's three review rounds and merge (63c75f94, 2026-12-03), the expired Kotlin pin (#275, 5772729d) and its warning (#278, 8b6388a6), and the next-session list of 2026-12-04.
+- [2026-12-04 setup-review round 1](omnichannel-platform/2026-12-04-setup-review-round-1.md): round 1 at 8b6388a6 (48 confirmed, 9 important), the user's decisions on WhatsApp tools, shell writes, the reading list, base checks, delete and gh guards, and what the fix spec takes in.
 
 ## claude-setup
 
