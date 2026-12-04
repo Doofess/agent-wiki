@@ -77,3 +77,9 @@
 - An Explore agent read `C:\dev\claude-setup` at its local HEAD. A normal `install.ps1` run keeps extra `hooks` (the merge walks only the template's keys, `install.ps1` 196-235). `setup-check` (`skills/setup-check/SKILL.md` 47-49) treats any `hooks` key as an unfinished reset. Every install replaces `statusLine` wholesale (`install.ps1` 193, 230-231). The clean slate (`install.ps1` 1300-1306, keyed on `$cleanSlateId`) erases everything if its id is bumped.
 - Marshell's Doctor reports a replaced Claude Code status line as Installed (`hooks.rs` 305-316).
 - Filed: [claude-setup#202](https://github.com/Doofess/claude-setup/issues/202) (generic wording), and [marshell#292](https://github.com/Doofess/marshell/issues/292). The lead's advice: fix at least #202's status-line half before moving in.
+
+## Moving in: the owner's decisions (2026-12-05)
+- The installer `target\release\bundle\nsis\Marshell_0.1.0_x64-setup.exe`, built from Doofess/marshell@da52e96a, was still current at Doofess/marshell@e19d3a24: every change since touched only `.claude/`, `docs/`, `AGENTS.md` and `CLAUDE.md`. Marshell was not installed, and the real `~/.marshell` held only dev-run leftovers from 2026-10-17 to 10-21, with no `settings.json`, so onboarding shows on first launch.
+- **#221 timing:** install and onboard now; [#221](https://github.com/Doofess/marshell/issues/221) (dev and installed builds share `dev.marshell.app`) is the next fix branch, before the harness-removal slice's implement-spec needs a live check. The installed build keeps its identifier, so it needs no reinstall.
+- **Set up:** the owner presses Set up for Claude Code, Codex CLI and Antigravity only. Copilot CLI and Qwen Code are skipped, so the removal slice has no real hooks of theirs to clean up on this PC.
+- **Old data:** the October leftovers in `~/.marshell` stay; anything odd they cause is a `dogfood` issue.
