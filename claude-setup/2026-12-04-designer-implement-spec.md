@@ -68,5 +68,5 @@ During the run the user asked that the designer also use the Antigravity CLI (`a
 - An agy image is not a paid step, but it is capped: the designer asks before going over a set number of agy images per job, and stops and says so when the quota runs out.
 - Permissions are the narrowest setup that works: a scratch workspace and per-run `--settings`. If nothing narrower than `--dangerously-skip-permissions` exists, the lead goes back to the user.
 - `agy --help` (1.5.20) lists no image subcommand, so images would come from the agent inside an `agy -p` turn. A read-only research agent was dispatched; its findings go to a page here.
-- #195, follow-up: the opt-in Photoshop run (user-approved, 2026-12-04) passed all 4 tests on the second rerun. The fix d3ed911 runs each COM call in a child `pwsh` that the wrapper starts and ends at the timeout, because `Stop-Job` waits for a blocked call. Builder head efae658, 1353 OK, 7 skipped, with the merge in progress.
+- #195, follow-up: the opt-in Photoshop run (user-approved, 2026-12-04) passed all 4 tests on the second rerun. The fix d3ed911 runs each COM call in a child `pwsh` that the wrapper starts and ends at the timeout, because `Stop-Job` waits for a blocked call. Builder head efae658, merged as Doofess/claude-setup@086e0ec, 1353 OK, 7 skipped.
 - #199 (installer-dev) was dispatched once #194 merged.
