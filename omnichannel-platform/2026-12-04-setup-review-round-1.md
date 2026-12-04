@@ -33,3 +33,9 @@ Round 1's confirmed findings and the decisions above; #272 (slot-lock liveness),
 ## Claude-setup alongside
 
 - claude-setup#148 (the pre-merge-review lines of sim 0024, 0016 attempt 3 and 0026) is PR Doofess/claude-setup#149. On 2026-12-04 its round 3 still found changes, and the claude-setup lead stopped for the user. Its step-2 `git switch --detach` ran in claude-setup's lead checkout three times without a guard refusal.
+
+## Two specs (the user, 2026-12-04)
+
+The fix work splits into two specs, A merging first:
+- **Spec A, guards and safety:** the area check at commit; the kill, recursive-delete and per-role gh guards; the WhatsApp read-only agent; #272, #274 and #277; the guard nits.
+- **Spec B, context, docs and speed:** AGENTS.md's reading list by area; duplicated and lead-only text; the base check and tip merge in builders; the 180 s line; core.longpaths for worktree removal; the drift nits; the SIM attempts' lines; the docs edit route; the tools.md Kotlin expiry line.
