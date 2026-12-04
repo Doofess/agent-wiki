@@ -44,3 +44,6 @@ platform-scout's notes are `shared/notes/windows/2026-12-04-designer-local-tools
 ## Second session (2026-12-04)
 - Resumed from the handoff with `spec-182-designer` at Doofess/claude-setup@bdd6eae. The step check still held for skill-writer and installer-dev.
 - Four builders were dispatched at once, each in a fresh worktree: skill-writer on #191 (it also takes #191's `inkscape.com` comment), #192 and #193, and installer-dev on #196. #203 is queued for the next free slot.
+- #192 (skill-writer): the `designer-brief` skill and its text pins. Builder head b5163b7, merged as Doofess/claude-setup@e76b4f5, 1277 OK. Its `SKILL.md` names designer-loop's scripts only in general terms, and #191's builder was told to name them.
+- #193 (skill-writer): the `designer-taste` skill, with taste notes at `<OneDrive>\Claude\designer\taste.md`. The lead gave #196's builder that folder on 2026-12-04, following the spec. Builder head f815339, 1277 OK, with the merge in progress. The README and manual skill lists went to #200 as a comment.
+- #203 (skill-writer) was dispatched once #192 finished.
