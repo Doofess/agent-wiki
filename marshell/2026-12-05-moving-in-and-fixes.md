@@ -30,3 +30,13 @@ All three are standalone fix branches from `main` at e19d3a24, each to ship by `
 - A fresh core-builder took #221 from d9d73ca7 in a new worktree. A test-runner is running #305's remaining marshell-ship checks on f09a101d.
 - On 2026-12-05 the owner asked to remove the approve card: answering a CLI's permission prompt or question from Marshell's UI. Marshell keeps only the "Needs you" state and a notification, and the user answers in the CLI itself. The owner chose to fold this into the harness-removal slice (one grilling, one spec), because both touch the per-CLI hook and answer code. An Explore agent is mapping the approval feature for the grilling.
 - On 2026-12-05 the owner reported a dogfood bug: Doctor sat on "Checking…". Diagnosis: no hang. Each run takes about 50 seconds (the usage scan), and the page starts a new run on every open and shows nothing until it ends. Filed as #309 (Config: show the last report while a check runs; Run again joins the current run) and #311 (Adapters: scan speed, with a read-only timing run against the real CLI folders allowed). #310 (Shell: a dev build doesn't register the `marshell:` link handler) ships with #221 and #307. `~/Marshell` stays shared between the dev and installed builds (owner, 2026-12-05).
+- Owner's rulings, 2026-12-05 (dogfood):
+  - The coloured selection bar stays only on the sidebar's selected terminal; elsewhere a selected item has the fill and a neutral cue (#313).
+  - Resize dividers don't light up on hover or drag (#314 shell, #315 side pane). The sidebar edge has no resting line.
+  - Markdown is coloured and styled in the source view and more colourful when rendered (#312).
+  - #312 to #315 ship as one batch PR from `fix-ui-batch` (worktree `.claude/worktrees/ui-fixes`, merged at 91048fbc).
+  - The built-in default folder becomes `C:\Marshell`. If it can't be made, Marshell asks the user to pick a folder, once. `~/Marshell` is left as it is (#316, shell).
+  - The install stays per-user in `%LOCALAPPDATA%`.
+- On 2026-12-05 the lead checked Claude Code's notification setting against the docs (claude-code-guide). The setting is `preferredNotifChannel`: `auto`, `terminal_bell`, `iterm2`, `kitty`, `ghostty`. On Windows it gives at most a bell, so Marshell gains nothing over its `Notification` hook banners.
+- On 2026-12-05 a "UserPromptSubmit hook timed out after 30s" message in an omnichannel session came from omnichannel's vendored security-guidance prompt hook, which sets no timeout. Marshell's hook has 5 s. Filed as Doofess/omnichannel-platform#313.
+- Order, 2026-12-05: every live check waits for #221. Until it lands, a dev build hands off to the installed app through the shared single-instance identifier.
