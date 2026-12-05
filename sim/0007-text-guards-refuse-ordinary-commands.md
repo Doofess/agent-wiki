@@ -93,5 +93,5 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: the next skill-writer ticket that changes the live-check skill reports no demo_guard refusal over the stop script's name.
 - accepted: yes, by the user, 2026-12-05 ("One line in skill-writer.md").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@4562c8c.
-- observed: due at the next skill-writer ticket that changes `.claude/skills/live-check/`.
+- observed: 2026-12-05, held. #226's skill-writer changed `.claude/skills/live-check/` (capture.ps1, empty_scratch.py, SKILL.md) and reported no friction. #229's builder, which changed demo_guard's message, reported "the guard refused none of my commands". Both had the line in their brief as well as their file, so this shows the brief or the file working, not the file alone.
 - status: current
