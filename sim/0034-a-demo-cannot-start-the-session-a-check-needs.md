@@ -10,5 +10,5 @@ opened: 2026-12-05
 - predicted: #223's live check, a demo `designer` session that captures `/context` after the agent's first turn, runs from capture.ps1 alone, and the next live check that needs an agent session needs no step by the owner.
 - accepted: yes, by the user, 2026-12-05 ("Yes, add both").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@60a4c14.
-- observed: due at #223's live check, then the next live check that needs an agent session.
+- observed: 2026-12-05, #223's live check held. One `capture.ps1 -Agent designer -Then /context` call on c7cb559 started `@designer`, waited for `/designer-loop`'s turn to end, sent `/context`, captured its output (28.3k/300k) and stopped the demo, in about 26 s with no step by the owner and no trust prompt. Focus wasn't observable from the agent. Still due: the next live check that needs an agent session.
 - status: current
