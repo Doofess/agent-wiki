@@ -86,3 +86,12 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
 - observed: due at the first omnichannel-platform spec built after round 1's fixes merge.
 - status: current
+
+## Attempt 10 (2026-12-05, claude-setup)
+- what: one line in `.claude/agents/skill-writer.md`: never name the live-check stop script in a shell command, a path or a commit message; stage with `git add -u`, commit with `git commit -F <file>`. Pinned in `tests/test_roster.py`. The guard itself doesn't change. Doofess/claude-setup#227, skill-writer, integration branch `sim0007-stop-script-note`.
+- why: on 2026-12-05 demo_guard refused a skill-writer's git command three times because it named the stop script (`stop-demo.ps1` holds a stop word): two commit messages and a `git add` path on #223's builders ([the follow-ups page](../claude-setup/2026-12-05-followups-221-to-224.md)). It was also on the designer run's friction list ([designer run](../claude-setup/2026-12-04-designer-implement-spec.md), "After the merge"). Each builder found the same workaround on its own. The owner chose the prose line over teaching the guard the file name.
+- predicted: the next skill-writer ticket that changes the live-check skill reports no demo_guard refusal over the stop script's name.
+- accepted: yes, by the user, 2026-12-05 ("One line in skill-writer.md").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@4562c8c.
+- observed: due at the next skill-writer ticket that changes `.claude/skills/live-check/`.
+- status: current
