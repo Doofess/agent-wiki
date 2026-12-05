@@ -1,0 +1,35 @@
+# 2026-12-06 Four fix PRs shipped, agent colours
+
+Continues [2026-12-05 moving in, and three fix branches](2026-12-05-moving-in-and-fixes.md) from its last section. Main ended at Doofess/marshell@d3eb702b.
+
+## Merged (2026-12-05 to 2026-12-06)
+- **PR #328 (#306, Claude Code's critter mark)** and **PR #329 (#325, Peek from the row menu and Space)** merged at their round-3 and round-4 heads. The nits are left to #332 and #331.
+- **PR #335 (agent colours).** The owner asked for a `color:` on each roster agent. Claude Code allows eight (red, blue, green, yellow, purple, orange, pink, cyan; sub-agents docs, frontmatter reference). As of Doofess/marshell@d3eb702b:
+  - builders: shell blue, side-pane cyan, adapters purple, config orange, core red, release pink;
+  - marshell-reviewer yellow and merger green, each its colour alone;
+  - setup-writer pink, docs-writer purple;
+  - scout cyan, live-checker blue, test-runner orange.
+
+  The owner's rule (2026-12-05): no two agents in one ticket's chain (builder or writer, then reviewer, then merger) share a colour, and the two writers differ. `setup-contract.test.mjs` checks it. The lead's first mapping broke the rule, and the setup-writer caught it before building.
+- **PR #327 (#309, the Doctor shows the last report and joins a running check)** merged after six pre-merge rounds. Owner's decisions:
+  - round 4: fix only the regression (a failed follow-on run hid the newer report), file the stamp holes;
+  - round 5: fix only the stuck-on-"Checking…" race (page opened before the first summary, joined run failed);
+  - round 6 only recorded.
+
+  Leftovers: #337, items 1 to 13 across its comments.
+- **PR #330 (#312–#317, the UI batch)** merged after six rounds. Owner's rulings:
+  - an existing `C:\Marshell` is used as it is, no issue (named in the PR's known limits);
+  - the collapsed rail's selected terminal keeps the accent bar, and icon-only items (PDF thumbnails) get a neutral bar;
+  - a launcher dropdown opens beside its chip, never over it (a second click had picked Bypass);
+  - every list using the shared selected mark dims its other rows to `--text-2`, and `dimmedRows.css.test.ts` finds each user of the mark. The lead let the Changes diff keep its code colours.
+
+  Round 6 only recorded. Leftovers: #336, items 1 to 11; item 9 (the folder picker opens in the unwritable folder) is important.
+
+## Open (2026-12-06)
+- **PR #338** restores `docs/research/2026-12-05-dev-marker-live-check.md` (#323's note). It had ridden into #327's branch, was removed there, and so missed main. It is in pre-merge review.
+- Flaky tests: `new_creates_then_fills` failed CI on #328 and #330 (tracked in #304); `history::recorder::tests::flush_copies_at_once_without_waiting_the_settle` failed once on main at cc9c6ac3.
+
+## Lessons (2026-12-06)
+- **Review rounds on the Doctor's stamps didn't converge.** Each round found a new way a file can change unseen: a junction to a share, a read-only flip, a kept mtime, a delete. This repeats the deny-list lesson from #323 (2026-12-05). The owner's "fix the regression, file the rest" after round 4 is what closed it.
+- **`git worktree remove` on Windows unregisters a worktree but can leave its folder behind** (node_modules stubs, a `target`). On 2026-12-06, `.claude/worktrees` held 87 unregistered folders. One held a 33 GB `target`, removed by literal path with the owner's OK. The rest are small and hold pnpm junctions, so they were left: never `rm -rf` through a junction.
+- **A resumed agent's worktree base:** a fresh builder starts at the lead's HEAD (main), so `--ff-only` onto an older fix branch fails. Builders then branched with `git switch -c <name> origin/<branch>`, which the git guard allows.
