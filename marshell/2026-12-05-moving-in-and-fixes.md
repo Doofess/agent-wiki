@@ -40,3 +40,11 @@ All three are standalone fix branches from `main` at e19d3a24, each to ship by `
 - On 2026-12-05 the lead checked Claude Code's notification setting against the docs (claude-code-guide). The setting is `preferredNotifChannel`: `auto`, `terminal_bell`, `iterm2`, `kitty`, `ghostty`. On Windows it gives at most a bell, so Marshell gains nothing over its `Notification` hook banners.
 - On 2026-12-05 a "UserPromptSubmit hook timed out after 30s" message in an omnichannel session came from omnichannel's vendored security-guidance prompt hook, which sets no timeout. Marshell's hook has 5 s. Filed as Doofess/omnichannel-platform#313.
 - Order, 2026-12-05: every live check waits for #221. Until it lands, a dev build hands off to the installed app through the shared single-instance identifier.
+- State at about 06:30 local on 2026-12-05:
+  - **PR #308 (#305):** merged as b3b6123f after three pre-merge rounds; the round-3 leftovers are filed as #318. The installer dry run's smoke test hung once and passed on rerun; that is a new flake, noted on the PR.
+  - **`fix-dev-isolation`** (worktree `.claude/worktrees/dev-isolation`) holds #221 (f446c162), #307 (f6b28433) and a merge of `main` (7b59398e); the uninstall fence (0ea1dcee) and #310 (47525d26) are being merged in. marshell-reviewer failed #307 with one Important finding: a junction or symlink gets around the fence. A fresh config-builder is fixing it.
+  - Owner's ruling, 2026-12-05: a dev build honours the CLI home variables only when `MARSHELL_HOME` was set explicitly. Lead's ruling: with `MARSHELL_HOME` unset, a dev `marshell` CLI defaults to `~/.marshell-dev`.
+  - **`fix-ui-batch`** (worktree `.claude/worktrees/ui-fixes`) at a7e2d8a7 holds #312-#317 and #316; every check passes. It waits for #221 before its live check.
+  - **#309:** 0eb63c23 has the review fixes. The last item, the stale join, gets option (b): record each file's size and modified time when a run starts.
+  - **#311:** 37006a83 is done: Claude Code's first full scan dropped from 62 s to 8-13 s. marshell-reviewer is reading it.
+- Friction, 2026-12-05: an agent that stops with no changes loses its worktree (Claude Code cleans it up), so diagnose-then-resume and a stopped base step both lost theirs. The lead also cut `fix-dev-isolation` before #308 merged, so two builders' fast-forwards failed. Both are SIM candidates.
