@@ -48,3 +48,11 @@ All three are standalone fix branches from `main` at e19d3a24, each to ship by `
   - **#309:** 0eb63c23 has the review fixes. The last item, the stale join, gets option (b): record each file's size and modified time when a run starts.
   - **#311:** 37006a83 is done: Claude Code's first full scan dropped from 62 s to 8-13 s. marshell-reviewer is reading it.
 - Friction, 2026-12-05: an agent that stops with no changes loses its worktree (Claude Code cleans it up), so diagnose-then-resume and a stopped base step both lost theirs. The lead also cut `fix-dev-isolation` before #308 merged, so two builders' fast-forwards failed. Both are SIM candidates.
+- **Later on 2026-12-05:**
+  - **PR #321 (#311, the usage scan) merged** as cc9c6ac3, after four pre-merge rounds. The round-4 nits went to #319 by the owner's decision.
+  - **PR #323** (#221, #307, #310, dev isolation) is open. Its live check passed: separate instance, `~/.marshell-dev`, Set up refused, link switch off, real config hashes unchanged.
+  - **The owner ruled the dev fence becomes an allow-list.** Writes go only under scratch roots beside a scratch `MARSHELL_HOME`; everything else is refused. The reason: three review rounds in a row each found a new path spelling past the deny-list (a link, WSL `/mnt/c`, an admin share, a WSL automount root of `/`).
+  - **#309 passed review** at 74778ec1, after the owner chose to keep the file stamps but skip WSL paths. It waits for #323, then a live check and a PR.
+  - **#320 (blank lower rows after a maximize) was diagnosed** from the code alone. The likely cause is xterm's `windowsPty` being unset. It needs a live check.
+  - **Filed:** #319 (#311's leftovers), #322 (dev-isolation leftovers), #324 (#309 stamp leftovers).
+- **Lesson, 2026-12-05:** a write fence built as a deny-list of path spellings didn't converge on Windows. Next time, design a safety fence as an allow-list from the start. This is a SIM candidate, next to the guard-parser round budget.
