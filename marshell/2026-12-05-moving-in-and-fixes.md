@@ -23,3 +23,8 @@ All three are standalone fix branches from `main` at e19d3a24, each to ship by `
 - **#306**, shell-builder, branch `worktree-agent-a2bf75b54fd40aba4`, worktree `.claude/worktrees/agent-a2bf75b54fd40aba4`, head 362618b3, one commit touching seven files (AgentMark, `motion.css`, `docs/PLAN.md` 197, `critterWalk.test.tsx` replacing `breathingLayers.test.tsx`). Builder's report: `pnpm test` 8746/8746, `pnpm build` ok, the walk test failed first. The mark keeps the `--brand-claude-mark` token (the AgentMark tests forbid literal colours). Next: the live check (the mark at 16 px and in forced colors), then marshell-ship.
 - **Next for the owner:** the harness-removal slice's grilling, the first session inside the installed Marshell (`/mattpocock-skills:grill-with-docs`; maps and questions in [CLI support direction](2026-12-04-cli-support-direction.md)).
 - **SIM:** no due check's event happened in this session.
+
+## Next session (2026-12-05, inside the installed Marshell)
+- The owner answered #221's open question: a dev build refuses to write the real CLI configs, and the UI says why (ruling comment on #221). Filed as #307 (config-builder, high risk, blocked by #221), to ship in one PR with #221. Reason: after #221, every plain dev run starts on a fresh `~/.marshell-dev` and goes through onboarding.
+- As of Doofess/marshell@e19d3a24, `src-tauri/src/main.rs` registers `tauri_plugin_single_instance` with the shared identifier. A live check on a branch without #221 therefore hands off to the installed Marshell, so #306's live check waits for #221.
+- A fresh core-builder took #221 from d9d73ca7 in a new worktree. A test-runner is running #305's remaining marshell-ship checks on f09a101d.
