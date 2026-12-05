@@ -161,3 +161,8 @@ During the run the user asked that the designer also use the Antigravity CLI (`a
 - On 2026-12-05 the owner said the second PC cannot run Photoshop. The setup already treats that as `kept`, not a failure. Whether `designer-photoshop`'s exit-3 advice ("Photoshop is theirs to install") should change is offered to the owner.
 - Still open on 2026-12-05: #191 (the designer scripts' test run on the second PC), #197 (closes after the second PC reinstalls from main at 60a4c14), and then #182.
 - On 2026-12-05 the second PC's designer tests passed: 61 tests, OK, 7 skipped (six opt-in Photoshop cases, one rembg-model case). #191 closed. The owner reported the install from main passing there, so #197 closed, and #182 closed with it. Follow-ups still open: #206 (parked), #207, #213, #216, #218, #219.
+
+## Handoff (2026-12-05, end of session)
+Two offers waited on the owner when the session ended:
+1. `designer-photoshop`'s exit-3 advice ("Photoshop is theirs to install") is wrong for a PC that can't run Photoshop. The offer: say that picture edits need the PC with Photoshop, and offer rembg or ImageMagick meanwhile (a skill-writer ticket).
+2. SIM 0008: the rule that a suite result counts only with its "Ran N tests … OK" line, with empty output meaning no result and no second run while one is going. The alternative is `/mattpocock-skills:retro` on round 4's setup-check builder first, to find why its background-suite notices read "completed" early. Also offered with it: the two live-check fixes, `capture.ps1 --agent` with a second-message option, and a standing trusted scratch folder under `C:\dev` emptied before each check.
