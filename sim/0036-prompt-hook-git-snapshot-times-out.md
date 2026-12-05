@@ -10,5 +10,5 @@ opened: 2026-12-05
 - predicted: no more prompt-hook timeouts in omnichannel-platform, even during a spec's worktree creation and cleanup; checkable at the next spec's cleanup (dozens of worktrees removed while prompts arrive), where the user sees no timeout and the log shows no slow UPS line.
 - accepted: by the user, 2026-12-05 (chose "skip it when review is off" over a raised timeout, dropping the entry, or an upstream check first).
 - provenance: omnichannel-platform, lead session (Opus 5.5), during spec 291's cleanup; #314.
-- observed: due at the next spec's cleanup in omnichannel-platform.
+- observed: 2026-12-06, partial. Since #315 merged (86151ce2, 2026-12-05 ~14:00 local), `~/.claude/security/log.txt` shows 18 prompts with `UPS: took` at most 0.11s (before: up to 21.67s), and the owner reported no timeout. That span held #317's flow (Doofess/omnichannel-platform PR #319, merged 85bff057): two worktrees created and removed, two local-stack restarts, CI runs. The predicted test, a spec cleanup removing dozens of worktrees, has not happened yet: still due at the next such cleanup.
 - status: current
