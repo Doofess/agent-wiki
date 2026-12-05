@@ -26,7 +26,7 @@ Continues [2026-12-05 moving in, and three fix branches](2026-12-05-moving-in-an
   Round 6 only recorded. Leftovers: #336, items 1 to 11; item 9 (the folder picker opens in the unwritable folder) is important.
 
 ## Open (2026-12-06)
-- **PR #338** restores `docs/research/2026-12-05-dev-marker-live-check.md` (#323's note). It had ridden into #327's branch, was removed there, and so missed main. It is in pre-merge review.
+- **PR #338** restored `docs/research/2026-12-05-dev-marker-live-check.md` (#323's note), unchanged from 5b7d978f; merged on 2026-12-06. Its CI rerun passed after a new flake, #339 (`a_tick_compresses_a_finished_recording_and_skips_an_open_one`). The review noted that run 3 of that live check pointed a dev build at the real `~/.marshell` to test the fence; raised with the owner on 2026-12-06.
 - Flaky tests: `new_creates_then_fills` failed CI on #328 and #330 (tracked in #304); `history::recorder::tests::flush_copies_at_once_without_waiting_the_settle` failed once on main at cc9c6ac3.
 
 ## Lessons (2026-12-06)
