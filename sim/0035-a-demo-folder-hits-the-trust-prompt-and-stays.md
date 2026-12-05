@@ -10,5 +10,5 @@ opened: 2026-12-05
 - predicted: the next live check that needs a project folder shows no trust prompt and leaves no new folder under `C:\dev`.
 - accepted: yes, by the user, 2026-12-05 ("Yes, one standing folder").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@60a4c14.
-- observed: due at #224's live check, then the next live check that needs a project folder.
+- observed: 2026-12-05, #224's live check held. `capture.ps1 -Project lc-designer -Agent designer` on 5bf57e9 started `@designer` in `C:\dev\livecheck-scratch\lc-designer` with no trust prompt and no step by the owner, since `C:\dev` was already saved as trusted and covered it. The only new folder under `C:\dev` was `livecheck-scratch`, and `empty_scratch.py` emptied it afterwards; about 23 s. Why `C:\dev\lc-*` prompted on 2026-12-05 under the same trusted parent is unknown (a `.git` in them would explain it; not checked). Still due: the next live check that needs a project folder.
 - status: current
