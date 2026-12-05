@@ -198,3 +198,10 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **What "skipped" covers:** that one draw. The mod stays loaded, and the message shows once per plugin and event.
 - **Not new in 2.1.337:** 2.1.335 has the same limit. The session-cards message, "ui.render hook skipped: ran past its 30s budget", was seen 5 times by 2026-12-04, from 2.1.332 on. In 3 of them it was followed by "session-cards was unloaded: it crashed the hooks worker".
 - **Cause unknown as of 2026-12-04.** One occurrence, at 22:45, overlapped 4 full suite runs with the CPU at 100%; the other four had no known load. A possible slow path is the mod's `promptTimes` (`register.tsx:795`, `:838` at Doofess/claude-setup@e29bed1). It grows with every prompt and is copied whole on each `UserMessage` draw. To settle it, check an interactive `--debug-file` log ("heartbeat verdict") and the size of `promptTimes` in a long session.
+
+## Folder trust and subfolders (2.1.337, read from the binary and the docs on 2026-12-05 by engine-scout, no probe; source: [notes](notes/claude-code/2026-12-05-trust-dialog-subfolders.md))
+- Trust is stored in `~/.claude.json` as `projects["<key>"].hasTrustDialogAccepted`. The start-up check walks up the ancestors, so outside a git repo, a trusted folder covers its subfolders (high confidence).
+- Inside a git repo, the key is the repo root and the walk stops there, so a nested repo inside a trusted folder prompts again (high).
+- The home folder's trust is per session and never saved (high).
+- In an interactive session, neither `--agent` nor the permission mode skips the dialog; `-p` does (medium-high). `CLAUDE_CODE_IGNORE_PERSISTED_TRUST` or `--ignore-persisted-trust` ignores saved trust (high).
+- Unverified (docs only): a subfolder's own `.claude/settings.json` allow rules may not apply on the parent's trust alone.
