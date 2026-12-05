@@ -56,3 +56,26 @@ All three are standalone fix branches from `main` at e19d3a24, each to ship by `
   - **#320 (blank lower rows after a maximize) was diagnosed** from the code alone. The likely cause is xterm's `windowsPty` being unset. It needs a live check.
   - **Filed:** #319 (#311's leftovers), #322 (dev-isolation leftovers), #324 (#309 stamp leftovers).
 - **Lesson, 2026-12-05:** a write fence built as a deny-list of path spellings didn't converge on Windows. Next time, design a safety fence as an allow-list from the start. This is a SIM candidate, next to the guard-parser round budget.
+
+## Later on 2026-12-05 (second lead session)
+
+- **#323 merged** at Doofess/marshell@39dd89cc (#221, #307, #310). The owner's rulings:
+  - the dev fence is an allow-list of scratch roots;
+  - its refusal text is "A dev build only writes configs inside its scratch folders.";
+  - the side pane's save stays outside the fence;
+  - a dev build is in scratch mode only with `MARSHELL_LIVE_CHECK=1`, otherwise it uses `~/.marshell-dev` and writes nothing;
+  - round 4's nits were filed (#322, items 1–15).
+
+  Lesson: the first deny-list design needed three review rounds of new spellings, so a safety fence is designed as an allow-list from the start.
+- **#309, the Doctor (PR #327).** The owner ruled **narrow stamps**: stamp only the config, MCP and instruction files the checks read, plus the skills and rules folders. A project opened, a plugin toggled or a CLI installed mid-run is a documented limit, which Run again picks up. Stamping every walked folder made a second run on any file edit.
+- **#325 (PR #329).** Peek opens from the row's right-click menu ("Peek", hint Space) and Space, never on hover, in the terminal's font family at Peek's own size. A click outside only closes it; Esc returns to the terminal. P reaches Peek before Pause.
+- **#306 (PR #328).** The critter's eyes are 2 cells tall. Crisp edges apply only at 20 px; smaller sizes are antialiased so cells don't vanish.
+- **UI batch (PR #330, #312–#317).** The owner's rulings:
+  - the launcher's active program gets a fill, not an underline;
+  - History's prompt bars stay;
+  - after a pick, focus moves on to Start or the prompt;
+  - a `C:\Marshell` that Marshell creates is private to the user (owner-only ACL).
+- **Filed:**
+  - #333, "Marshell's Terminal": rename the shell panel, add a shell picker, and move it to the sessions list when a harness starts. It needs grilling.
+  - #334, RAM. The 9.2 GB under the installed app was mostly tsc (5.6 GB) and rust-analyzer (1.9 GB), started by the lead's Claude Code session; Marshell itself used about 0.5 GB.
+- **Disk.** C: filled up from about 60 agent worktrees, each with a `target` folder of up to 24 GB. On the owner's word they were removed, with their branches kept. Remove worktrees after each merge.
