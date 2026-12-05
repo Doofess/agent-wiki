@@ -166,3 +166,5 @@ During the run the user asked that the designer also use the Antigravity CLI (`a
 Two offers waited on the owner when the session ended:
 1. `designer-photoshop`'s exit-3 advice ("Photoshop is theirs to install") is wrong for a PC that can't run Photoshop. The offer: say that picture edits need the PC with Photoshop, and offer rembg or ImageMagick meanwhile (a skill-writer ticket).
 2. SIM 0008: the rule that a suite result counts only with its "Ran N tests … OK" line, with empty output meaning no result and no second run while one is going. The alternative is `/mattpocock-skills:retro` on round 4's setup-check builder first, to find why its background-suite notices read "completed" early. Also offered with it: the two live-check fixes, `capture.ps1 --agent` with a second-message option, and a standing trusted scratch folder under `C:\dev` emptied before each check.
+
+- On 2026-12-05 the owner accepted both offers: [follow-ups #221 to #224](2026-12-05-followups-221-to-224.md).

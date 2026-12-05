@@ -39,6 +39,8 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0031 parallel agents' test suites starve each other into timeouts](sim/0031-parallel-test-runs-starve-each-other.md): Vitest timeouts, the machine-wide lock, route-cargo.
 - [0032 a cargo run is killed for low memory although the lock allows one at a time](sim/0032-cargo-killed-for-low-memory-under-the-lock.md): cargo-lock, memory, record only.
 - [0033 agents change files by script despite the Edit-and-Write rule](sim/0033-builders-change-files-by-script.md): Python heredoc rewrites, ticket-loop, the editing rule.
+- [0034 a demo can't start the session a live check needs](sim/0034-a-demo-cannot-start-the-session-a-check-needs.md): capture.ps1, `--agent`, a second prompt, `/context`.
+- [0035 a demo in a fresh folder stops at the trust prompt and stays behind](sim/0035-a-demo-folder-hits-the-trust-prompt-and-stays.md): trust dialog, scratch folders under `C:\dev`, live-check.
 
 ## Shared
 
@@ -82,5 +84,6 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [2026-12-04 designer implement-spec run](claude-setup/2026-12-04-designer-implement-spec.md): spec #182's run, the handoff state: integration branch `spec-182-designer`, draft PR #204, #190, #197 and #198 merged, #203 (the global rules' Scope line), the frontier and next steps.
 - [2026-12-04 #202 settings room](claude-setup/2026-12-04-issue-202-settings-room.md): keeping another app's `statusLine` and hooks (Marshell's onboarding): the user's decisions, tickets #209 and #210, integration branch `issue-202-settings-room`.
 - [2026-12-04 designer agent](claude-setup/2026-12-04-designer-agent.md): the user's decisions for the `claude --agent designer` build (source in claude-setup, a designer-only plugin launcher, no Figma, Recraft free, flat Apple icons for now), what the probes proved on 2.1.336: `skills` and `effort` ignored in `--agent` mode, the `--settings` plugin route, Photoshop 2026 COM working and 2027 crashing, the local tools installed; then spec #182 and tickets #190 to #201.
+- [2026-12-05 follow-ups #221 to #224](claude-setup/2026-12-05-followups-221-to-224.md): the owner's answers to the designer run's last offers (designer-photoshop's exit 3, SIM 0008's counts-line rule with a retro, capture.ps1's `--agent`, a standing trusted scratch folder), integration branch `followups-2026-12-05`.
 - [Demo window captures](claude-setup/demo-window-captures.md): how a real Claude Code window gets screenshotted, from hand captures (2026-10) to the live-check skill and stop-demo.ps1.
 - [session-cards mod](claude-setup/session-cards-mod.md): how the mod is loaded and live-checked, and the changes the engine's surfaces forced (2026-10).

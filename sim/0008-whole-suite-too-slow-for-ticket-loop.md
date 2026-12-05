@@ -59,3 +59,12 @@ opened: 2026-11-30
 - status: current
 
 ---
+
+## Attempt 7 (2026-12-05, claude-setup)
+- what: the seven agent files that run a whole suite (`.claude/agents/` docs-writer, installer-dev, merger, mod-dev, skill-writer, statusbar-dev, test-runner) gain a rule: a suite result counts only when its output holds the runner's counts line, a completion notice with empty output is no result, and no second whole-suite run starts while one is going. Pinned in `tests/test_roster.py`. Doofess/claude-setup#222, skill-writer, integration branch `followups-2026-12-05`.
+- why: matched to this record, since the friction is a backgrounded whole-suite run whose end the agent misread. In PR #204's round 4 (2026-12-04), the setup-check skill-writer got "completed (exit 0)" notices with empty output long before its runs ended, and started three duplicate runs: up to 4 suites at once, CPU at 100% ([the designer run](../claude-setup/2026-12-04-designer-implement-spec.md), fourth session). Attempt 3's wait-for-the-notice line doesn't cover an early or empty notice. The early notice's cause is unknown; the owner runs `/mattpocock-skills:retro` on that session (800703f4, subagent a0728570125959ceb).
+- predicted: in the next claude-setup batch with three or more builders, no report gives a suite result without its counts line, and no agent starts a second whole-suite run while one of its own is going (its transcript's shell calls).
+- accepted: yes, by the user, 2026-12-05 ("Rule now, retro too").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@60a4c14.
+- observed: due at the next claude-setup batch with three or more builders.
+- status: current
