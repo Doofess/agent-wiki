@@ -29,6 +29,10 @@ Continues [2026-12-05 moving in, and three fix branches](2026-12-05-moving-in-an
 - **PR #338** restored `docs/research/2026-12-05-dev-marker-live-check.md` (#323's note), unchanged from 5b7d978f; merged on 2026-12-06. Its CI rerun passed after a new flake, #339 (`a_tick_compresses_a_finished_recording_and_skips_an_open_one`). The review noted that run 3 of that live check pointed a dev build at the real `~/.marshell` to test the fence; raised with the owner on 2026-12-06.
 - Flaky tests: `new_creates_then_fills` failed CI on #328 and #330 (tracked in #304); `history::recorder::tests::flush_copies_at_once_without_waiting_the_settle` failed once on main at cc9c6ac3.
 
+## Owner's ruling: one account per PC (2026-12-06)
+- Several Windows accounts on one PC are out of scope. The agent CLIs' own model stands: a CLI reads the instruction files in its folder and asks its own trust question, and a user who shares a PC keeps projects where the other person can't reach them. So the pre-created `C:\Marshell` finding and #336 item 3 are won't fix, and the default folder gets no trust prompt (comment on #336).
+- The default folder keeps its name, `C:\Marshell`. The owner considered `.marshell` and dropped it: a projects folder must stay visible, and `~/.marshell` is already Marshell's data home on every OS.
+
 ## Lessons (2026-12-06)
 - **Review rounds on the Doctor's stamps didn't converge.** Each round found a new way a file can change unseen: a junction to a share, a read-only flip, a kept mtime, a delete. This repeats the deny-list lesson from #323 (2026-12-05). The owner's "fix the regression, file the rest" after round 4 is what closed it.
 - **`git worktree remove` on Windows unregisters a worktree but can leave its folder behind** (node_modules stubs, a `target`). On 2026-12-06, `.claude/worktrees` held 87 unregistered folders. One held a 33 GB `target`, removed by literal path with the owner's OK. The rest are small and hold pnpm junctions, so they were left: never `rm -rf` through a junction.
