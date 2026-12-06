@@ -21,3 +21,10 @@ Sources: the scouts' notes [theme facts](../shared/notes/claude-code/2026-12-06-
 6. The template stops pinning a theme. The plugin ships `clear` (dark, user-message background `#121212`, Marshell's dark background, replacing `#0c0c0c`) and a new `clear-light` (base light, `#f6f5f3`). At session start the mod maps plain `light` to clear-light and plain `dark` to clear; if the engine refuses a `custom:` value, the installer does that mapping once per install.
 7. Order: a first ticket ships the cards' fixes (prompt store, timers, redraws), their light colours and the violet tool verbs on their own; the port and the themes build on it.
 8. Lightweight is guarded by deterministic bounded-state tests and before/after numbers in the PR, with no wall-clock assertions.
+9. The roster's `statusbar-dev` retires with `statusbar.py` (11 agents to 10); the bar's code is `mod-dev`'s area.
+10. The no-Nerd-Font switch (today `--labels`) reaches the mod as an env var the installer writes into the settings `env` block.
+
+## The work (from 2026-12-06)
+
+- The user agreed the plan of six tickets (T1 cards fixes; T2 the port; T3 plugin themes; T4 installer; T5 skills, agents, `CLAUDE.md`, roster; T6 docs) and chose to start T1 at once, then `/mattpocock-skills:grill-with-docs` (the ADR, glossary terms) and `/mattpocock-skills:to-spec` for T2 to T6.
+- T1 is Doofess/claude-setup#231, integration branch `cards-light-perf` (cut from `c245c3e`), given to `mod-dev` on 2026-12-06.
