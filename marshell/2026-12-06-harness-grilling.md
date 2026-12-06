@@ -26,4 +26,8 @@ A grill-with-docs session on Doofess/marshell@725a5792. It started on 6aa-2b ([#
 - Road map #236 updated: #350, then #238, then #351, before the switch; #352 after it.
 
 ## Next
-- The owner types `/mattpocock-skills:to-spec` for #350 in this session.
+- After the spec: `/mattpocock-skills:to-tickets 353`.
+
+## Spec (2026-12-06)
+- The owner approved the test seams (the local API first, the frontend row and launcher models, the bridge tests unchanged). Spec [#353](https://github.com/Doofess/marshell/issues/353), sub-issue of #350, labelled ready-for-agent.
+- Dogfood bug filed the same session: [#354](https://github.com/Doofess/marshell/issues/354), Ctrl+V paste takes 5 s or more while the right-click Paste is instant.
