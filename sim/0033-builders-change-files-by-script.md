@@ -12,3 +12,12 @@ opened: 2026-12-04
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@da52e96a, issue #297.
 - observed: due at the next marshell spec.
 - status: current
+
+## Attempt 2 (2026-12-06, claude-setup)
+- what: the session-cards hook sources write every private-use glyph as a `\u{...}` escape, and a mod test refuses a literal one. Doofess/claude-setup#238, mod-dev.
+- why: on 2026-12-06 T1's builder edited `register.tsx` with Python because the Edit tool would not match lines holding literal Nerd Font glyphs, so the after-edit lint skipped those edits ([the light-mode page](../claude-setup/2026-12-06-light-mode-and-mod-status-bar.md)). Matched here: a cause of scripted edits that the rule alone can't remove.
+- predicted: the next session-cards builder transcript shows no file edited by script.
+- accepted: yes, by the user, 2026-12-06 ("Escaped icons in mod source").
+- provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@a94a81e.
+- observed: due at the next session-cards ticket after #238 merges.
+- status: current
