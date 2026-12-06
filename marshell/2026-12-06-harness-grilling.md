@@ -33,3 +33,11 @@ A grill-with-docs session on Doofess/marshell@725a5792. It started on 6aa-2b ([#
 - Dogfood bug filed the same session: [#354](https://github.com/Doofess/marshell/issues/354), Ctrl+V paste takes 5 s or more while the right-click Paste is instant.
 - Tickets (`/mattpocock-skills:to-tickets 353`, the owner approving the breakdown as proposed on 2026-12-06): #355 to #366, sub-issues of #353, ready-for-agent, native edges. #355 adapters recognised table (Rust) -> #356 core start/restart/no status/History (Rust) and #358 config Doctor/library/uninstall (Rust); #356 -> #357 shell stopped notice (Rust); #359 delete Copilot (runs alone) after #356, #357, #358; #360 delete Qwen (runs alone) after #359; #361 adapters TS, #362 config TS, #364 shell TS (end-to-end, live check, also after #357) after #360; #363 side pane string, #365 docs, #366 setup start at once.
 - The glossary and ADR 0003/0004 drafts were posted on #365; the guard refused restoring them in the main checkout, so they stay uncommitted there until #365 merges.
+
+## implement-spec run, first session (2026-12-06)
+- Integration branch `harnesses-353`, draft PR [#367](https://github.com/Doofess/marshell/pull/367). Merged by the session's end: #365, #366, #355, #358 (Doofess/marshell@2f61b1d4).
+- marshell-reviewer on #355 found an Important bug: an administrator start of a recognised harness got a 400 for forced Manual mode. It was routed to #356 by a comment, and fixed there. On #358 it found nothing. On #356 it found a Critical bug: History retention lost its protection for pinned Copilot and Qwen conversations (`history/mod.rs` `sidecar_allowed_in`). A fresh core-builder ran fix-round 1 because the first builder's context had grown large (about 320k tokens, after hitting the 250-turn limit once).
+- The owner's ruling: the setup's remaining "agent CLI" wording and the live-check skill's Copilot and Qwen fake recipes go to a follow-up ticket, [#368](https://github.com/Doofess/marshell/issues/368), blocked by #360.
+- Findings routed by comment: Copilot's shim and found-path launch to #359; `offeredModes` to #361; `/v1/doctor/keep`'s TypeScript caller to #362; `manifests.json` and `resumeCommand.ts` to #364.
+- Dogfood issues filed: #369 to #372.
+- The handoff to a new session: the OS temp `handoff-marshell-353.md`.
