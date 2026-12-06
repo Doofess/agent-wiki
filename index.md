@@ -42,6 +42,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0034 a demo can't start the session a live check needs](sim/0034-a-demo-cannot-start-the-session-a-check-needs.md): capture.ps1, `--agent`, a second prompt, `/context`.
 - [0035 a demo in a fresh folder stops at the trust prompt and stays behind](sim/0035-a-demo-folder-hits-the-trust-prompt-and-stays.md): trust dialog, scratch folders under `C:\dev`, live-check.
 - [0036 a per-prompt hook's git snapshot times out under disk activity](sim/0036-prompt-hook-git-snapshot-times-out.md): security-guidance UserPromptSubmit, omnichannel-platform #314.
+- [0037 a test of a guard aims at the real data it protects](sim/0037-a-guard-test-aims-at-the-real-data.md): marshell's dev-marker live check pointed a dev build at the real ~/.marshell; live-check rule, 2026-12-06.
 
 ## Shared
 
