@@ -46,6 +46,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0038 parallel builders' language servers exhaust memory](sim/0038-parallel-builders-language-servers-exhaust-memory.md): marshell caps builders at two, never Rust beside TypeScript; a new ticket changes one language, 2026-12-06.
 - [0039 a live check loads a worktree its builder is still editing](sim/0039-a-live-check-loads-a-worktree-still-being-edited.md): live checks load a frozen copy of the reported commit, 2026-12-06.
 - [0040 a test fakes an engine event in a shape the engine never sends](sim/0040-a-test-fakes-an-engine-event-in-a-shape-the-engine-never-sends.md): mod-dev's event-faking tests cite d.ts or binary evidence, 2026-12-06.
+- [0041 a stray PowerShell module cache lands in a worktree root](sim/0041-a-stray-powershell-cache-lands-in-a-worktree.md): cause under investigation by platform-scout, 2026-12-07.
 
 ## Shared
 
