@@ -19,7 +19,7 @@ All on the recommended option unless noted.
 - **Main agent:** Opus at xhigh from the user settings template.
 - **Lead role:** it delegates all building; trivial jobs only it does itself.
 - **Tracker:** GitHub Issues. **Loop:** Matt's agent loop (implement-spec). **Pilot:** claude-setup. **Agent files:** per project only.
-- **Grill rule:** the dialog, in the global CLAUDE.md. The user added: "we need to decide what toolset and rules the global settings and CLAUDE.md gets".
+- **Grill rule:** the dialog, in the global CLAUDE.md. (Superseded on 2026-12-07: the user chose Matt's own chat format for all grilling and the dialog rule was removed, Doofess/claude-setup#240.) The user added: "we need to decide what toolset and rules the global settings and CLAUDE.md gets".
 - **Global rules:** team-lead rules, Matt's plan lines, GitHub via gh (the skill-router hint was not chosen).
 - **Skill trims:** the 11 universal ones move to the user template.
 - **Roster:** the first 6-agent proposal was rejected. The user: "bigger roster for bigger variety and make sure each project's roster is best suited for it". An 11-agent roster sized from 74 PRs was approved.
