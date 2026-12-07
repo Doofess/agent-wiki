@@ -20,7 +20,7 @@ opened: 2026-12-03
 - predicted: at the next spec's clean-up, removal leaves no folder behind under `.claude/worktrees/`, and the lead writes no Remove-Item by hand. The script needs long-path support (for example `git -c core.longpaths=true worktree remove`) to get there.
 - accepted: yes, by the user, 2026-12-03 ("Add the script (Recommended)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, agent-rollout at eebfa21d.
-- observed: due at the clean-up of the first omnichannel-platform spec after round 1's fixes merge.
+- observed: 2026-12-05, held (found by the 2026-12-08 sweep; the user ruled on 2026-12-08 that spec #291's clean-up, the first after `remove.mjs` merged, counts as the event). `remove.mjs` removed all 29 worktrees with nothing left behind, and the lead removed only the `%TEMP%` scratch folders by hand (`C--dev-omnichannel-platform\698de5b4-279b-451c-8b2a-70bd2824d8d5.jsonl`). An empty `agent-rollout\supabase\snippets` reappeared under `.claude\worktrees\` about nine hours later, from something outside the removal (a guess: the Supabase stack; not checked).
 - status: current
 
 ---
