@@ -47,6 +47,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0039 a live check loads a worktree its builder is still editing](sim/0039-a-live-check-loads-a-worktree-still-being-edited.md): live checks load a frozen copy of the reported commit, 2026-12-06.
 - [0040 a test fakes an engine event in a shape the engine never sends](sim/0040-a-test-fakes-an-engine-event-in-a-shape-the-engine-never-sends.md): mod-dev's event-faking tests cite d.ts or binary evidence, 2026-12-06.
 - [0041 a stray PowerShell module cache lands in a worktree root](sim/0041-a-stray-powershell-cache-lands-in-a-worktree.md): cause under investigation by platform-scout, 2026-12-07.
+- [0042 a ticket outgrows one builder's context and turn budget](sim/0042-a-ticket-outgrows-one-builder.md): marshell's lead splits a ticket over about 40 files by sequence, 2026-12-08.
 
 ## Shared
 
