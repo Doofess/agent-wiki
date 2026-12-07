@@ -12,4 +12,5 @@ opened: 2026-12-06
 - accepted: by the user, 2026-12-06.
 - provenance: marshell, lead (Opus 5.5), session of 2026-12-05/06.
 - observed: due at the owner's report from the next parallel builder runs.
+- evidence (2026-12-07, lead, not the owner's report): during spec #353 the PC ran low on memory and stopped a scout's background `find /` search. That was the `research-mod-without-install` scout, reported by the previous lead session. Builders ran within the two-same-language cap at the time. Which process held the memory wasn't sampled.
 - status: current.
