@@ -21,3 +21,12 @@ opened: 2026-12-04
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@a94a81e.
 - observed: due at the next session-cards ticket after #238 merges.
 - status: current
+
+## Attempt 3 (2026-12-08, marshell)
+- what: marshell's `.claude/skills/ticket-loop/SKILL.md` editing line names the engine note and gives the reason: in bypass mode Claude Code's own note allows edits by sed, heredoc or script, but in this repo Edit and Write win, because the file guard (`guard-files.mjs`) runs only on them. setup-writer, on the fix branch that also carries [0042](0042-a-ticket-outgrows-one-builder.md)'s line.
+- why: attempt 1's prediction failed in #360's first builder (see its observed line). Matched here: the same root cause, with the engine note as a newly seen driver. Offered on 2026-12-08: a stricter permission mode for builders (rejected after the docs showed a bypass main session forces its mode on every subagent), and a check of the branch's result in `marshell-ship` (passed over). The user chose this line; if it fails, the next step offered is a hook that checks files after each Bash call, which is the user's call.
+- predicted: in the next marshell spec, no builder transcript shows a repo file rewritten through Python, node, sed or another script.
+- accepted: yes, by the user, 2026-12-08 ("we will go with this").
+- provenance: marshell, lead, claude-opus-5-5, base Doofess/marshell@9cb10a36.
+- observed: due at the next marshell spec.
+- status: current
