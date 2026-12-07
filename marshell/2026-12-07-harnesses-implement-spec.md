@@ -35,3 +35,28 @@ The second and third lead sessions of `/mattpocock-skills:implement-spec 353` in
 ## State at the end of this page (2026-12-07)
 - `harnesses-353` at `781174cd`. Building: #361 (adapters-builder) and #364 (shell-builder), both TypeScript.
 - Still to come: #368 (Setup), #362 (Config, Rust and TypeScript, alone), #383 (Rust), then the live check, `/mattpocock-skills:code-review` and PR #367.
+- *Superseded the same day by "Shipped" below.*
+
+## Shipped, 2026-12-07
+- **Merged:** PR #367 reached `main` as merge `9cb10a36` (`Doofess/marshell`). It closed #353 and its 16 tickets, and the lead closed slice #350.
+- **Live check passed:** `docs/research/2026-12-07-harnesses-live-check.md`. One fail, the launcher's cmd first-prompt note for a recognised harness, was fixed in `1daa50b8`.
+- **End review fixes** (two axes, `/mattpocock-skills:code-review`):
+  - `marshell --help` and the Marshell skill say "harness";
+  - the `aider.cmd` test stops its stand-in by PID through a drop guard that matches the full path;
+  - the config guard no longer admits `.qwen` or `.copilot`, and no longer opens `QWEN_HOME` or `COPILOT_HOME`. The dev fence still refuses the real folders;
+  - the live-check script's guard reasons were corrected.
+- **Code smells:** filed as #386.
+- **Pre-merge review:** three rounds. GitHub refuses a PR diff of more than 300 files, so the review ran on the local branch at the PR's head. Fixes:
+  - no "needs you" attention for a recognised harness (the owner's ruling), including attention set before one comes to the front;
+  - a launch refused for a rejected program now names the file it found ("…isn't Copilot CLI").
+- **Findings left as decided:** every round re-raised the same five. Three are the spec's no-leftover-cleanup decision, and two are known limits (#374/#375 and cmd).
+- **The owner's rulings of 2026-12-07:**
+  - `SCOPE.md` line 37 says "harnesses";
+  - the test exception widened to empty placeholder files that are never run;
+  - "Restart" on an ended recognised row (#387);
+  - the live check writes no-self-update settings (#388);
+  - merge before the hand checks, which wait in #389 with the deferred WSL launch.
+
+## Lessons from the end
+- **A reviewer's "not fixed" note is worth sending back in the same round.** The bell fix's builder named a leftover-attention gap. Closing it before the review saved a round.
+- **The pre-merge review re-raises decided findings every round.** The verdict file cites the spec line or the owner's ruling each time; that is what lets round 3 record.
