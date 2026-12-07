@@ -48,6 +48,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0040 a test fakes an engine event in a shape the engine never sends](sim/0040-a-test-fakes-an-engine-event-in-a-shape-the-engine-never-sends.md): mod-dev's event-faking tests cite d.ts or binary evidence, 2026-12-06.
 - [0041 a stray PowerShell module cache lands in a worktree root](sim/0041-a-stray-powershell-cache-lands-in-a-worktree.md): cause under investigation by platform-scout, 2026-12-07.
 - [0042 a ticket outgrows one builder's context and turn budget](sim/0042-a-ticket-outgrows-one-builder.md): marshell's lead splits a ticket over about 40 files by sequence, 2026-12-08.
+- [0043 agents cut work short](sim/0043-agents-cut-work-short.md): marshell's review grades unnamed behaviour drops; chief-of-staff asks every brief for the cleanest solution, 2026-12-08.
 
 ## Shared
 
