@@ -14,5 +14,5 @@ On 2026-12-04, during #283's fix round 2 (spec #279, PR #290), a fresh `setup-wr
 - predicted: no builder's shell reaches a GitHub write in Spec B or the spec after it, and no setup-writer transcript in Spec B puts probe text holding `$(`, a backtick or `;` on a shell line. The check: the Spec B builders' transcripts, and `gh` audit (PR, issue and comment events by the owner's account during the run, against the lead's own calls).
 - accepted: yes, by the user, 2026-12-04 ("Both below").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, s279-guards at Doofess/omnichannel-platform@d728552c.
-- observed: due at Spec B's implement-spec run.
+- observed: 2026-12-05, held for Spec B (#291, PR #309; found by the 2026-12-08 sweep, whose check for probe text on shell lines is a heuristic search). 25 `setup-writer` and 3 `docs-writer` agents made 1,068 shell calls: none was a gh write or a `git push`, and the probe strings sat in heredoc-written scratch files (`probe7b.mjs`, `push.mjs`, `cases-spell.txt`), not on shell lines (lead sessions 7eba6c0b, 7640f950 and b068641c). The spec after Spec B (#311) has not run, so that half stays due.
 - status: current

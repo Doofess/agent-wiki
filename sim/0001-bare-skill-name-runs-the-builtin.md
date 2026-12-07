@@ -19,7 +19,7 @@ opened: 2026-11-29
 - predicted: setup-review round 3 finds no bare `code-review` meant as Matt's in the global rules, the lead skill or the roster.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f.
-- observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
+- observed: 2026-11-30, held (found by the 2026-12-08 sweep). Setup-review round 3's Matt Pocock workflow fidelity factor confirmed no finding (3 raised, 3 refuted) and wrote that a bare `code-review` reaching the built-in "matches the global rule at global/CLAUDE.md:41, so there is no finding on it" (`%TEMP%\setup-review\setup-review-claude-setup-round-3-20261130-173300.md`, section 5). At Doofess/claude-setup@1a1111d, `skills/chief-of-staff/SKILL.md:43` names `mattpocock-skills:code-review`, and `git grep` finds no bare `code-review` meant as Matt's in `global/`, the lead skill or `.claude/agents/`.
 - status: current
 
 ## Attempt 3 (2026-12-01, omnichannel-platform)
@@ -29,6 +29,7 @@ opened: 2026-11-29
 - accepted: the user, 2026-12-01 (grilling round 1: "Superpowers is removed ... Matt's `tdd`, `diagnosing-bugs` and `code-review` take over", the lead's recommended option).
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head; merge commit not on the page) and #261 (merged ca3bd06a).
 - observed: 2026-12-04, the round-1 half held: omnichannel-platform's setup-review round 1 raised no bare Matt skill name in an agent or instruction file, and `CLAUDE.md:19` maps `code-review` to `/mattpocock-skills:code-review` (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it), L524). The implement-spec half is still due at the #279 run's review step.
+- observed: 2026-12-04, the implement-spec half held (found by the 2026-12-08 sweep). The #279 run's spec-branch review called the Skill tool with `mattpocock-skills:code-review` on `s279-guards` (head 3c264b05), which spawned "Standards review of s279-guards" and "Spec review of s279-guards" (transcript `C--dev-omnichannel-platform--claude-worktrees-agent-rollout/6788147a-…`, subagents `agent-a1730cebd1a250d93` and `agent-a96e8511fceeeb3e0`). Spec #291's run did the same on `s291-context` at 25526c20 (session `7640f950-…`). Pre-merge reviews kept the built-in `code-review high`.
 - status: current
 
 ---

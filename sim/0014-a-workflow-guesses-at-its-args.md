@@ -10,5 +10,5 @@ opened: 2026-11-30
 - predicted: `/setup-review round 4` (or `for round 4`) reaches the workflow as round 4, with the session's directory as the target. Text the parser can't read fails within seconds, with no agent spawned.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@1a1111d.
-- observed: due at the next `/setup-review` run.
+- observed: 2026-12-01, held for readable args; text the parser can't read is untested (found by the 2026-12-08 sweep). Marshell's run (`C--dev-Airport\ff4db50d`) passed `"args":"round 1 spec 250"`, and its report (`%TEMP%\setup-review\setup-review-Airport-round-1-20261201-122016.md`) reads round 1, spec #250, target `C:\dev\Airport`. Omnichannel's run on 2026-12-04 took `round 1 project=<path>` the same way. No run has failed on its args.
 - status: current

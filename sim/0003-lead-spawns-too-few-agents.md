@@ -10,7 +10,7 @@ opened: 2026-11-29
 - predicted: in sessions under the installed rules, research, building and verifying run side by side, with three to four agents live whenever the work splits.
 - accepted: yes, by the user, 2026-11-29 ("at least 3-4 subagents while i work").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@6173f7e (T1, #76).
-- observed: due at review rounds 1 to 5 after the restart.
+- observed: 2026-11-30, held for rounds 1 to 3, the only rounds that ran (found by the 2026-12-08 sweep). Each round's fix batch ran builders side by side at the rule's ceiling: round 1, five builders at once, then 11 spawns at most four at once; round 2, nine spawns at most four at once; round 3, eight spawns at most four at once, then four fix builders in parallel (the round pages for rounds 1 to 3). Rounds 4 and 5 never ran, by the user's decision to cap claude-setup at three rounds.
 - observed (2026-11-30, the plans-and-roster session, PRs #121 to #128): mostly one or two agents ran at once. Each PR was a chain (builder, merger, review, fix builder, merger, review), and the flow allows one integration branch and one merger at a time in the lead's checkout. Parallel runs came only from side work beside the chain (wiki, cross-session messages, an engine-scout during the retro). The flow's chain shape, not the rule, bounded it.
 - status: current
 
@@ -21,7 +21,7 @@ opened: 2026-11-29
 - accepted: yes, by the user, 2026-11-30 ("Add it").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@16a95f3, #120.
 - outcome (2026-11-30): merged as Doofess/claude-setup@64d5464 (PR #121). #122 moves the line above the end-of-plan line and marks it in GLOSSARY.md as this setup's own, not Matt's.
-- observed: due at the first plan shown after #120 is installed.
+- observed: 2026-11-30, partly held (found by the 2026-12-08 sweep, which searched lead transcripts for plan-like text and could miss a plan worded otherwise). The first plan found after the install (marshell rollout session `712965b3`, 22:18Z) named an agent for each step but marked no parallel lanes: the steps ran as a chain. Later plans marked them: marshell's of 2026-12-05 (`9e6e1e40`) and claude-setup's of 2026-12-06 (`2fc36262`). Not seen: three to four agents at once off those plans (the 2026-12-05 plan ran two).
 - status: current
 
 ## Attempt 3 (2026-12-01, omnichannel-platform)

@@ -33,7 +33,7 @@ opened: 2026-11-30
 - predicted: at the next marshell ticket with three or more review rounds, the third round goes to a fresh agent of the same role, no subagent's reported usage passes about 150k tokens, and a fresh round costs about 40-55k tokens (attempt 1's figure for a fresh spawn).
 - accepted: yes, by the user, 2026-12-03 ("Cap at two rounds (Recommended)").
 - provenance: marshell, lead, claude-opus-5-5, the branch `fix-heredoc-wrapped-shell` (builder head `3bacbed2`).
-- observed: due at the next marshell ticket with three or more review rounds after #277 merges.
+- observed: 2026-12-04, partly held (found by the 2026-12-08 sweep). PRs #299 (#295) and #300 (#296) had four rounds each. Each setup-writer was resumed for exactly two fix rounds (the round-2 SendMessage says "your second and last fix round", `C--dev-Airport\e2a0dc5f`) and ended near 117k and 107k tokens. The round-3 fixes (d6379759, 6694731d), though, were the lead's own doc lines, not a fresh agent's. On PR #290 (spec #284, five rounds) every round's fixes went to a fresh builder, at about 67k to 159k tokens each against the predicted 40-55k.
 - status: current
 - 2026-12-04: merged as Doofess/marshell@f81229f3 (PR #281). The pre-merge rounds changed the wording: as of that commit, `CLAUDE.md`'s Flow says "An agent is resumed for at most two fix rounds", and "a fresh agent of the same kind takes over". How a fresh agent takes over the old branch, and keeping round counts through a compaction, are open on Doofess/marshell#283.
 

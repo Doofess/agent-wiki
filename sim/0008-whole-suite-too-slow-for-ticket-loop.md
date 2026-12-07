@@ -56,6 +56,7 @@ opened: 2026-11-30
 - accepted: the user, 2026-12-01 (grilling round 3: "Models as drafted ... test runner Haiku low", the lead's recommended option; the turn limit under "`maxTurns` on every agent").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head; merge commit not on the page).
 - observed: partly: on #256's merged tip the `test-runner` returned "484 pass, 0 fail" (2026-12-01). Whether it polled or hit a limit is not on the page; due at the first spec's whole-spec test run (step 6).
+- observed: 2026-12-01, partly held (found by the 2026-12-08 sweep). #251's whole-spec `test-runner` (`153fea1b` subagent `agent-a4e399ec3938a240a`) ran the gate in one background call, stopped well short of its turn limit and waited for the completion notice before reporting. Once, though, 23 s after the gate moved to the background, it read the running task's output file (`tasks/bp17hyotj.output`), against the rule. Docker was down, so the db and api suites didn't run. The next two specs held fully: #279's runner ran in the foreground, and #291's read its output only after the notice.
 - status: current
 
 ---
@@ -66,5 +67,5 @@ opened: 2026-11-30
 - predicted: in the next claude-setup batch with three or more builders, no report gives a suite result without its counts line, and no agent starts a second whole-suite run while one of its own is going (its transcript's shell calls).
 - accepted: yes, by the user, 2026-12-05 ("Rule now, retro too").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@60a4c14.
-- observed: due at the next claude-setup batch with three or more builders.
+- observed: 2026-12-06, held, on thin evidence (found by the 2026-12-08 sweep). The batch ran four builders at once (#236 to #239, session `696be117`). The only one to report, #239's (`agent-ae18c1a091a3470cc`), quoted "Ran 1508 tests, OK (9 skipped)" from one foreground `tests/run.py` run. #238's (`agent-acd9aa78c8c40c181`) ran the whole suite twice, one after the other, after a tip merge. No builder overlapped two whole-suite runs of its own. The owner paused #236 to #238 before they reported, so three of the four reports were never written.
 - status: current

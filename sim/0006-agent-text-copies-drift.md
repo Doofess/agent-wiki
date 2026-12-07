@@ -24,7 +24,7 @@ opened: 2026-11-30
 - predicted: setup-review round 3 finds none of these three drifted. Prose copies with no pin (the manual, README) still yield drift nits.
 - accepted: yes, by the user, 2026-11-30 ("yes on all three": file and fix setup-review round 2's findings as in round 1).
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@460929f. Builders: skill-writer on #101 and #103.
-- observed: due at the next setup-review of claude-setup. Its event, setup-review round 3 (2026-11-30), ran, but the round-3 page did not record this check.
+- observed: 2026-11-30, held (found by the 2026-12-08 sweep). Setup-review round 3's Drift factor re-checked round 2's findings and recorded "test_workflows is a pinned skill-writer seam" and "tests/run.py and the lint pins have owners (pinned by OWNED_FILES)" (`%TEMP%\setup-review\setup-review-claude-setup-round-3-20261130-173300.md`, L779 and L344). Prose copies with no pin still drifted, as predicted: README's mod line count (L759) and the manual's pnpm step (L742).
 - status: current
 
 ## Attempt 3 (2026-12-01, marshell)

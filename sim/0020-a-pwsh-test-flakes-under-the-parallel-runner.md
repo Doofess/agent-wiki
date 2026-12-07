@@ -10,5 +10,5 @@ opened: 2026-12-01
 - predicted: due at the whole-suite runs of the PR that fixes it and of the next PR after it. Across those builders' and mergers' runs, no failure of `NewPcTest_pwsh` and no `BrokenProcessPool`. The fix names the cause it found.
 - accepted: yes, by the user, 2026-12-01 ("yes go on").
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@0c20431.
-- observed: due at the whole-suite runs of the fixing PR and the next PR after it.
+- observed: 2026-12-01, held (found by the 2026-12-08 sweep). The fix (#141, PR #142, 8791be8) names the cause: every pwsh shared the runner's console, so a test that set code page 437 or 850 made the pwsh beside it write non-UTF-8 bytes. Once the fix was in, the whole-suite runs of #142's merger (1001 OK) and of the next PR #146's builders show no `NewPcTest_pwsh` failure and no `BrokenProcessPool` (`C--dev-claude-setup\a292abff` subagents). #140's builder hit the flake once, before the fix reached its branch.
 - status: current

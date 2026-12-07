@@ -10,5 +10,5 @@ opened: 2026-12-04
 - predicted: after the next spec merges, the main checkout's `target` stays in the low tens of GB, and the lead's after-merge report quotes the `cargo clean` "Removed ... total" line.
 - accepted: yes, by the user, 2026-12-04 (the lead offered "a periodic clean-up step, for example after each spec merges"; the user answered "yes").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@da52e96a.
-- observed: due at the next marshell spec's merge.
+- observed: 2026-12-07, held (found by the 2026-12-08 sweep). PR Doofess/marshell#367 (spec #353) merged as 9cb10a36. The lead ran `cargo clean --profile dev --manifest-path C:/dev/Airport/Cargo.toml`, which printed "Removed 2186 files, 3.0GiB total" (transcript `C--dev-Airport--claude-worktrees-harnesses-353/303955e4-….jsonl`). On 2026-12-08, `C:\dev\Airport\target` holds 7.0 GB. Since efa0fab1, `marshell-ship` offers the clean for the owner's OK instead of running it unasked.
 - status: current

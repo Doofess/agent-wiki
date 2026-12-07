@@ -19,7 +19,8 @@ opened: 2026-11-30
 - predicted: in the first implement-spec run's tickets, no builder misses a comment item or an issue body; setup-review round 1 finds no ticket or spec read that drops the body or the comments.
 - accepted: the user, 2026-12-01 (Matt's per-repo setup: "the user had the tracker doc match marshell's (issue reads keep `author` and each comment's `authorAssociation`)").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, #254 (e1ee2610, head), #263 (merged 76423c17), fix pass D2 (integration tip 924d3715; D2's own merge not on the page).
-- observed: due at the first #279 builder transcript that reads a ticket's comments. Round 1 (2026-12-04) did not show it: no finding on ticket reads, and it lists issue-body handling as not checked (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)).
+- observed: 2026-12-04, held (found by the 2026-12-08 sweep). #272's setup-writer (`6788147a` subagent `agent-ac306fa10e069e13d`) ran `gh issue view 272 --json number,title,author,body,labels,comments`, got the body and the owner's round-3 comment, and its commit d1bedcb7 builds that comment's Windows item. The #274, #277, #281, #283, #284 and #285 builders used the same JSON form, though the lead's briefs wrote the bare `gh issue view <n> --comments`.
+- observed (earlier note): due at the first #279 builder transcript that reads a ticket's comments. Round 1 (2026-12-04) did not show it: no finding on ticket reads, and it lists issue-body handling as not checked (the round-1 report (OS temp, as [the round's page](../omnichannel-platform/2026-12-04-setup-review-round-1.md) cites it)).
 - status: current
 
 ---

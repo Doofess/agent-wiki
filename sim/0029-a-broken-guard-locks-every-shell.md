@@ -14,5 +14,5 @@ On 2026-12-04 (session 2 of spec #279), the merger merged `t279-fixB` into `s279
 - predicted: a broken guard file never again needs an Edit-tool rescue. The check: the loader's tests (a guard file with conflict markers, `git merge --abort` passes, `git push` is refused), and the next conflict in `.claude/hooks/` is settled from the shell.
 - accepted: yes, by the user, 2026-12-04 ("Loader with escape").
 - provenance: omnichannel-platform, lead, claude-opus-5-5, s279-guards at Doofess/omnichannel-platform@d728552c.
-- observed: due at the loader's tests in Spec B, then the next merge conflict in `.claude/hooks/`.
+- observed: 2026-12-05, partly held (found by the 2026-12-08 sweep). #300's loader tests passed and merged (bbf744f2; `load-guard.test.mjs` builds real merge conflicts and checks that the lead's `git merge --abort` gets through a broken guard). The next conflict in `.claude/hooks/` (`t291-fixB` in `git-guard.mjs`, 2026-12-04 about 21:56Z) was settled from the shell, but the conflicted file wasn't live: the sessions loaded hooks from the main checkout on ec8e5d5b, which had no loader yet. No conflict has hit live hooks since the loader reached main (PR #309, 2026-12-05), so that half is untested.
 - status: current
