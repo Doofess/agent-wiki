@@ -20,3 +20,19 @@ Continues [2026-12-07 harnesses: the implement-spec run of #353](2026-12-07-harn
 
 ## Left open at the cut
 - Research branches from 2026-12-06/07 still unmerged, each pushed with one note: recognised-info a, b and copilot-qwen (#352), wait-signals claude, codex and antigravity, harness-footer (#379), left-click-open, right-click-paste, mod-without-install; and `diag-374`, an unpushed ignored red repro for #374.
+
+## After the power cut (same day, next session)
+- **#391 diagnosed.** A core builder's red repro, `crates/core/tests/crash_resume.rs` on `diag-391` (`64484f7d`, pushed), showed on `07e4f521` that Resume reads only the tab's launch agent and start folder, never the tab's latest conversation in session history. Launch kind: a plain pwsh tab that ran Claude Code (owner confirmed). The crash itself played no part. On the way, #399 was filed (store writes not flushed before the rename).
+- **Grilling of #391 + #393 (owner's decisions, 2026-12-08)**, recorded on #391, #393, #239 and #397:
+  - Resume reruns the harness with session history's command, in the tab's own shell, as the launch command (nothing typed);
+  - Launch directory and Current directory are the words, and "directory" replaces "folder" app-wide (#397);
+  - the side pane follows every `cd`, with the harness's reported directory winning while it runs;
+  - the row's harness and name follow what runs, both ways, so #374 and #375's naming join;
+  - paths are shown exactly, never translated; WSL distro files open through an exact `\wsl.localhost` match;
+  - SSH tabs get a second row line, `SSH : user@host → path`;
+  - "Allow Marshell to Input" (off) unlocks only the shell panel `cd` and Resume into a live shell, from the window only. The CLI pressing Enter was pushed back;
+  - rerunning a shell's command was dropped (#401 closed, not planned);
+  - Projects gets a simplified overhaul on #239 (grouping only; Repository when connected to GitHub, else Project).
+- **Spec #400** with tickets #402 to #416 (sub-issues, native blocked-by edges). Research on pushed branches `research-shell-current-folder` (`73474773`), `research-marshell-input-toggle` (`302c86d8`) and `research-ssh-tabs` (`446400a2`).
+- **PR #417** (an input-route hardening, owner-approved; the repo is public, so the issue stays neutral) merged as `85c3a77d`. `marshell-reviewer` passed it; round 1 of the pre-merge review fixed nothing, and its leftovers are #418.
+- The integration worktree `.claude/worktrees/current-directory-400` (branch `current-directory-400`, from `85c3a77d`, no upstream) is ready for a new session to run implement-spec.
