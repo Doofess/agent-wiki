@@ -10,5 +10,6 @@ opened: 2026-12-08
 - predicted: the next marshell ticket whose footprint passes 40 files is split before a builder takes it, and no builder of the split tickets is compacted or stops at its turn limit.
 - accepted: yes, by the user, 2026-12-08 (retro items 1 and 3, "recommended").
 - provenance: marshell, lead, claude-opus-5-5, base Doofess/marshell@9cb10a36.
+- outcome (2026-12-08): merged as Doofess/marshell@091de7e8 (PR #390) after four pre-merge rounds. The rounds reshaped the line: as of that commit, the count is `git grep -il -e <spelling> -- crates src src-tauri scripts ':!src/generated'`, one `-e` per spelling of the whole identifier, and every split is additive (any new field or name first, callers by folder with Rust before TypeScript, the old one's removal last), each ticket green on its own. Uncovered cases went to #394.
 - observed: due at the next marshell ticket with a footprint over 40 files.
 - status: current

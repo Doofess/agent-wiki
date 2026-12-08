@@ -28,5 +28,6 @@ opened: 2026-12-04
 - predicted: in the next marshell spec, no builder transcript shows a repo file rewritten through Python, node, sed or another script.
 - accepted: yes, by the user, 2026-12-08 ("we will go with this").
 - provenance: marshell, lead, claude-opus-5-5, base Doofess/marshell@9cb10a36.
+- outcome (2026-12-08): merged as Doofess/marshell@091de7e8 (PR #390). As of that commit, step 3 reads "Claude Code's bypass-mode note offers sed, heredocs or scripts for small file changes; here Edit and Write win, since a shell write skips the file guard, `guard-files.mjs`". `setup-contract.test.mjs` bans heredoc, sed, python, awk and "file guard" in the rest of step 3, and python, awk, "fails often" and replace_all in the note's sentence. That the sentence's meaning isn't checked went to #394.
 - observed: due at the next marshell spec.
 - status: current

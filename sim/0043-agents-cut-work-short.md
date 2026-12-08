@@ -10,6 +10,7 @@ opened: 2026-12-08
 - predicted: in the next marshell spec, every behaviour a branch drops is named by its ticket or raised as a question in the builder's report, and any that isn't shows up as a review finding before merge, never in a later handoff or after the merge.
 - accepted: yes, by the user, 2026-12-08 ("recommended", 4a+4b).
 - provenance: marshell, lead, claude-opus-5-5, base Doofess/marshell@9cb10a36.
+- outcome (2026-12-08): merged as Doofess/marshell@091de7e8 (PR #390). Round 2 moved part (b) from `ticket-loop` into `AGENTS.md`'s Working rules, so every harness reads it, and added what to do meanwhile: "keep the behaviour, finish the rest, and name any criterion that keeping it blocks"; `ticket-loop` step 3 points there. Part (a) names "its ticket, spec or fix", and `marshell-reviewer.md` repeats it. Uncovered cases (report-less harness sessions, a blocked criterion's grade and report status, a fix branch's scope) went to #394.
 - observed: due at the next marshell spec.
 - status: current
 
