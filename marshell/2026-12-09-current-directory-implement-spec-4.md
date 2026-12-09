@@ -36,3 +36,7 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - Reviewer's view on the owner questions: the pwsh/fish profile order is accepted by the review note §4.1, so keep the limit. fish's fd 9 is minor, inside the local-code limit. Both still await the owner.
 - That builder's context was ~200k, so a fresh core-builder took fix round 1 from `14438f4c` (SIM [0043](../sim/0043-agents-cut-work-short.md) lesson).
 - Lead slip: the fix brief called the two pending owner questions "rulings". Corrected by SendMessage minutes later.
+
+## #420 built, #422 started (2026-12-09)
+- Core-builder `worktree-agent-a01abda369bd07aa5@53b31e9e` (5 files; core suite 4048 passed, clippy clean): a launched own agent shows its `agents.json` name. Fix commit `53b31e9e`: in PowerShell an own agent whose program is a supported harness's (a preset running `codex`) now stays the own agent's row, as cmd already did, so that harness's hooks no longer feed its status. Held from merge until the owner answers whether the row keeps the harness's hook status. Not high risk: no reviewer.
+- #422 started (core-builder), from `5130eb8e`.
