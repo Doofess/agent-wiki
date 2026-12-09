@@ -169,3 +169,11 @@ The owner accepted every recommendation. Each is recorded on its issue.
 - The owner sent three questions to the claude.ai Project (2026-12-09): typing without bracketed paste (#411 ruling 14), internal-form link targets (#441), and the Store PowerShell test failure (#439). #441 waits for the Project's answer before it starts. The answer on question 1 goes to #411's next review round.
 - claude-setup PR #245 merged as `e22f769` before the lead's question A. The owner had already ruled, in the claude-setup session (pre-merge round 3), that claude-setup's own settings keep `disableClaudeAiConnectors`. The lead posted a correction on the PR; the merged state stands unless the owner rules again.
 - #444 merged as `Doofess/marshell@cf73ba5b`: the probe rule in ticket-loop, marshell-reviewer and scout; `pty.md` and the reviewer's input rule now follow ADR 0007; the roster gives `crates/core/src/ssh` to core runtime, which fixes the ownership contract test. `pnpm test:claude`: 3112 passed, 0 failed. SIM 0045's attempt is live.
+
+## Feature requests filed (2026-12-09)
+The owner asked, with screenshots, for future Changes features and a GitHub OAuth account. All filed as needs-triage, for after #400:
+- #445: a line comment goes straight into the prompt. Line comments already exist (`CommentBox.tsx`, batched by `SendBar.tsx`).
+- #446: a new file's name shows in green.
+- #447: Mark as viewed, synced with the pull request's Viewed state through `gh api graphql`, which fits 6r-4a's gh-only design.
+- #448: a file bar's ⋯ menu.
+- #449: GitHub OAuth sign-in and direct API use. It overlaps PLAN phase 10's 2026-11-28 redesign and departs from 6r-4a's "Marshell handles no token", so it needs grilling.
