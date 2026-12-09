@@ -19,4 +19,26 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
   - moving the entries on at slice end is a criterion on the slice's last ticket, not a commit after the merge;
   - the owner's answer to a manifest offer is filed, dated, in the project's wiki folder, so the offer is not repeated.
 - The merger merged it as `0459ff7` (no conflicts; mod suites 119 pass). PR #247 was opened 2026-12-09.
+
+## The review: four rounds
+
+- **Round 1** (`0459ff7`): 7 findings. The owner decided four of them on 2026-12-09:
+  - the lead opens a manifest-only PR right after `to-spec`;
+  - each entry goes with the change that needs it, so any builder edits its own feature's entry;
+  - the project's CLAUDE.md or AGENTS.md names the manifest's path;
+  - "shipped" means on main, not a health flag.
+
+  The others were wording fixes. The lead fixed the glossary (`90ac5dc`, "every session reads it").
+- **Round 2** (`a8528ba`): 10 findings. The owner decided:
+  - only a change to what an entry records needs an entry update;
+  - changed features are marked "being built" ahead of the slice;
+  - a dropped slice's entries are moved back by another manifest-only PR;
+  - no work is proposed on a "removed" feature.
+
+  The manifest-only PR merges before the integration branch is cut.
+- **Round 3** (`1259b17`): 5 defects fixed. Three open cases went to the follow-up issue Doofess/claude-setup#248.
+- **Round 4** (`0552b23`): 8 nits, none a defect the PR introduced, all left to #248. Recorded clean.
+- Merged 2026-12-09 as `Doofess/claude-setup@f5ac1b7` (squash) and installed from main on the desktop PC; every `-Check` row passed.
+- Decision 6 filed as Doofess/claude-setup#250 (claude-setup's own manifest).
+- Lesson, as SIM 0016 predicts: prose rules drew new findings every round, since each added clause opened another case. The round-3 cut ("only defects the PR introduces") is what ended the loop.
 - While this ran, the marshell lead was reviewing PR #245 (installer, claude.ai sync keys) in its own session; this session left that PR to it.
