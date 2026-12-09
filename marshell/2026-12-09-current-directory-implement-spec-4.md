@@ -59,3 +59,15 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - `marshell-reviewer` on `c74aa375`: two Important findings, both in the value-option tables. Bun's `--inspect*`, `-c` and `--config` take a value only after `=` (proved on bun 1.4.2). Deno's table disagrees with `libs/cli_parser` at `d196f635`: `--v8-flags` and `--watch-exclude` wrongly listed; `--lock`, `--cpu-prof-*`, `--inspect-publish-uid` and aliases missing; short-option clusters not handled. The hold rule, npm specs and look-alikes are fine. `bunx` shows as its own process on Windows; `dx` never does (it is a `.cmd` running `deno x`). The note was wrong that `deno x` is one process. A fresh core-builder took fix round 1, with a binding probe-safety rule.
 - Open for the owner: a first reading that sees nothing (the start mark wakes the watcher before `bun.exe` exists) drops a hook's name at the next reading of `bun`.
 - **Incident.** Probing bun's `-r`/`--preload`, the reviewer passed a bare `a.js`. Bun 1.4.2 read it as a package name, downloaded `a.js@0.0.1` from registry.npmjs.org and ran it; the package is `alert(123);`. It left `~\.bun\install\cache\a.js` and `a.js@0.0.1@@@1` in the owner's real bun cache, which the lead confirmed. Nothing was deleted; removal is the owner's call. A SIM change was offered to the owner (package runners in probes).
+
+## #434 rounds 2 to 3 (2026-12-09)
+- Fix round 2 (fresh core-builder `worktree-agent-ad9b03dba45fc6536@d0570606`):
+  - the attested C clears the ssh hint;
+  - a report naming the attested folder is never kept as a hint;
+  - `PLAN.md` limits name Debian-family files;
+  - the lead's two rulings are written in.
+- Review round 3 passed `d0570606`. Two Minor findings and one stale comment were sent back to the same builder (its first resume):
+  - the filter also drops a foreign-host `FileUri` report;
+  - the "feeds nothing" text holds only when the ssh's start time is readable;
+  - `tests/ssh.rs:423` comment.
+- Open for the owner: the new PLAN clause drops a remote folder spelled exactly like the local one until the ssh row shows. It is the builder's named cost, not yet ruled.
