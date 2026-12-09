@@ -79,3 +79,4 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - The builder's two questions, for the lead:
   - Unix `deno x` exec leaves only a cache `file:///` path, so nothing names the harness. Linux and macOS are planned, not supported: list it as a known limit.
   - `deno -A run npm:…` still names the package, though deno itself exits on it. Harmless.
+- `core_killed.rs` failed 6 of 6 runs, alternating the integration tip `5130eb8e` and #434's `2ee204d6`: pre-existing, not #434's. Both tests need the Store PowerShell 7, so CI skips them. Store pwsh is 7.7.0.0, installed 2026-11-13, so no update today. Filed #439 (needs-triage, outside the spec). #434 sent to the merger.
