@@ -123,3 +123,15 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - Owner questions raised:
   - should any live background descendant on the console refuse, not only ssh;
   - Resume's typed line runs `cd <launch directory>`, which conflicts with the spec's current directory.
+
+## #422 passes (2026-12-09)
+- Fix round 4 (`7c1269f4`): `%XX` is decoded in `file:` URLs only, matching the `url` crate deno uses, and a decoded `/` or `\` names nothing. The deno cache rule applies only when the folder after the last `node_modules` starts with `.` or `_`.
+- The final review passed with no Critical or Important findings. The whole-crate run on `7c1269f4` passed: 3002 tests in the largest binary, 79 result lines, 0 failed. Sent to the merger.
+- **End-review list for #422** (Minors, from the final review):
+  1. `?` and `#` don't end a `file:` URL path (`detect.rs:1192`): a typed URL can give a wrong name.
+  2. Invalid UTF-8 is decoded lossily, where deno on Windows refuses it.
+  3. Tabs and newlines aren't dropped as the URL parser does.
+  4. A changed, unnamed result: `/x/npm/h/@openai/codex/1.0/proj/node_modules/.cache/deno/npm/…/vite/…` now names Codex.
+  5. Round 3's assertion was deleted instead of flipped (`detect.rs:3538`).
+  6. Untested branches: `%2F`/`%5C`, `%25` decoding once, a bare `%`.
+  - Open question for the end review: what reads a row's harness name beyond its label (hooks, notifications)? If anything does, Minors 1, 2 and 4 need a second look.
