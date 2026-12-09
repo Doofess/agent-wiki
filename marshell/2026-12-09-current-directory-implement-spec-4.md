@@ -107,3 +107,8 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   - the path rules read non-`file:` URLs and `%`-encoded `..` as paths, so a crafted line names a harness, #406's `node_modules` rule included;
   - the cache rule is skipped under a `node_modules` above `DENO_DIR`.
 - The reviewer's view: `-h`/`--help` naming is not a finding. #406's node rule makes the same choice, and if the owner wants it changed, it should be one follow-up covering node, bun and deno.
+- #422 fix round 3 (`11048e9f`): `local_file` added, nearest package folder wins, citations fixed.
+- Review round 4 passed it with two new Minors:
+  1. `%` is refused everywhere, but deno decodes it only in `file:` URLs;
+  2. nearest-wins lets a cache-shaped folder inside a real `node_modules` package name the wrong harness, a regression of round 3.
+- Each Minor fix keeps opening another Minor. The lead made round 4 the last fix round: the builder's second and final resume. Any later Minor goes to the end review, not another round.
