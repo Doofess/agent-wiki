@@ -85,3 +85,10 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - #434 merged as `Doofess/marshell@c76828b5`. 22 files. After the merge, `--lib registry` passed 132 and `--test ssh` passed 10.
 - #411 started (core-builder, high risk) from `c76828b5`. Feature (b) reuses History's resume command. #410's route waits until after #411, since both touch Resume in `sessions.rs`.
 - #413 (shell, TypeScript) is now unblocked, but it waits until no Rust agent is running.
+
+## #422 review round 2 (2026-12-09)
+- Round-1 fixes confirmed against upstream: bun-v1.4.2 `Arguments.rs` and `streaming.rs`; deno `defs.rs` and `parse.rs` at `d196f635`.
+- One Important finding: on Linux and macOS, `deno x` execs into `deno run file:///…/npm/<registry>/<pkg>/<ver>/…`, so nothing names the harness. This supersedes the lead's earlier "known limit" call for it: AC1 covers every shape the note finds, and the fix is a cache-path rule.
+- Minor findings: the subcommand word isn't found the way bun's `which()` and deno's `resolve_subcommand` find it; `--` and `-` are wrongly applied to bunx; a note error about bun's `-c`.
+- A fresh core-builder took fix round 2 from `c0f89bae`, merging in #434's tip.
+- Left for the owner: `deno watch`, and the `denox`/`dnx` program names.
