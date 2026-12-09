@@ -71,3 +71,11 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   - the "feeds nothing" text holds only when the ssh's start time is readable;
   - `tests/ssh.rs:423` comment.
 - Open for the owner: the new PLAN clause drops a remote folder spelled exactly like the local one until the ssh row shows. It is the builder's named cost, not yet ruled.
+
+## #434 passes; #422 round 1 fixed (2026-12-09)
+- #434 fix rounds 3 and 4 (the same builder, resumed twice): a foreign-host OSC 7 and OSC 3008 stay the ssh hint, and the text matches the code. Review round 5 passed `2ee204d6`; nothing open.
+- Whole-crate run on `2ee204d6`: core 2982 passed, every target ok, and the #438 flake didn't fire. Host: `tests/core_killed.rs` failed 2 of 2 tests ("the child never printed its pid: Timeout"). The round-0 and round-1 builders saw it fail too, then pass. A test-runner is alternating base and branch runs to tell flake from regression before the merge.
+- #422 fix round 1 (fresh core-builder `worktree-agent-a9b743910faf6d401@c0f89bae`): bun and deno tables rebuilt from upstream source; bun hidden options, clusters, `--linker` and bunx whole-word reading added; note corrected for `deno x` and `dx`. Review round 2 started (fresh reviewer).
+- The builder's two questions, for the lead:
+  - Unix `deno x` exec leaves only a cache `file:///` path, so nothing names the harness. Linux and macOS are planned, not supported: list it as a known limit.
+  - `deno -A run npm:…` still names the package, though deno itself exits on it. Harmless.
