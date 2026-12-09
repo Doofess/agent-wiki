@@ -45,3 +45,12 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - #422: core-builder `worktree-agent-a99c73eb5e1f9bee1@c74aa375` (3 files, +532). bun and deno shapes from the note named; deno shapes are from the docs only (deno not installed). The hold covers `bun`, `deno` and `node`. Owner question: also `bunx` and `dx`? It parses command lines, so it is high risk: `marshell-reviewer` round 1 started.
 - #434 fix round 1: fresh core-builder `worktree-agent-adfbb1d3d49d5bf90@2ecb91e4` fixed all four findings, each with a failing-first test. The WSL hand-off was proven on Ubuntu 26.04.1, where `/bin/sh` is dash. Ubuntu's and Git's bash run `/etc/bash.bashrc` before `--init-file`; Git's still has `MARSHELL_NONCE` in its environment then. This contradicts the reviewer's round-1 probe, so round 2 settles it. Raw scrollback with nonce marks reaches only the pty WebSocket; recordings are stripped. Review round 2 started.
 - Both builders' whole-crate runs were cut short. Claude Code killed one for critically low memory, and one stopped at the flaky `hook.rs` test, so later test files never ran. Filed #438 (adapters: the test waits on the session's folder while the note reads the row's), a sub-issue of #400. Clean whole-crate runs (with `--no-fail-fast`) are still owed for #422 and #434.
+
+## #434 review round 2 (2026-12-09)
+- Passed `2ecb91e4`: all four round-1 fixes verified to fail on `14438f4c`. The reviewer withdrew its round-1 claim: Git's bash 5.3 does run `/etc/bash.bashrc` before `--init-file`, with the nonce visible.
+- Two Minor findings, fixed anyway (the owner wants no real finding left):
+  1. The shell's plain OSC 7 hint before the first attested C can become the ssh row's remote folder (`osc133.rs:271`, `ssh.rs:198-204`).
+  2. The limits text names only Ubuntu and `/etc/zshenv`.
+- Lead rulings recorded for `PLAN.md`: an rc that `exec`s another shell now keeps #409's rules, replacing the ticket's "keeps the tab at Run" limit; reports are dropped only at a trusted prompt.
+- Owner question: once a shell has sent one attested C it is trusted for good, even if C marks stop later (`shopt -u promptvars`, `Remove-Module PSReadLine`), the same as #409's `ever_executed` latch.
+- A fresh core-builder took fix round 2. The whole-crate run is owed after it.
