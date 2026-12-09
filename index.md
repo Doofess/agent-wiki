@@ -50,6 +50,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0042 a ticket outgrows one builder's context and turn budget](sim/0042-a-ticket-outgrows-one-builder.md): marshell's lead splits a ticket over about 40 files by sequence, 2026-12-08.
 - [0043 agents cut work short](sim/0043-agents-cut-work-short.md): marshell's review grades unnamed behaviour drops; chief-of-staff asks every brief for the cleanest solution, 2026-12-08.
 - [0044 a feature's lifecycle lives only in an issue](sim/0044-a-features-lifecycle-lives-only-in-an-issue.md): a lead proposed work on a feature being removed (#435 vs #238); a DevOps manifest as a global rule (claude-setup#246, marshell#436), 2026-12-09.
+- [0045 a probe lets a package runner fetch and run](sim/0045-a-probe-lets-a-package-runner-fetch-and-run.md): bun downloaded and ran `a.js@0.0.1` during #422's review; probe rule in ticket-loop, reviewer and scout (marshell#444), 2026-12-09.
 
 ## Shared
 

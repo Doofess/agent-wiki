@@ -142,3 +142,27 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - The owner's screenshot: a Claude Code session working in `C:\dev\claude-setup` was shown as "PowerShell 7 · Marshell". "Marshell" was the launch folder, Marshell's default folder `C:\Users\Home Office\Marshell`, not the Marshell repo. This is #391/#393's case.
 - The core side (#405 current directory, #408 hook-reported directory) is on the integration branch. The row and header display is #413, not yet built: TypeScript, waiting for the Rust agents to finish.
 - Added to #413 as a live-check case (comment on #413). No new issue: #413 and #393 cover it.
+
+## Owner's rulings on the open questions (2026-12-09)
+The owner accepted every recommendation. Each is recorded on its issue.
+- **claude-setup PR #245:** claude-setup's own project keeps connectors on, and `CLAUDE.md:5`'s clause is dropped. Marshell keeps its project-level `disableClaudeAiConnectors`.
+- **Bun cache:** the two `a.js` entries were deleted by the lead, by literal path.
+- **#437 rulings:**
+  1. A refused transcript is refused with a true reason, on the tab and in History. History's side is #440.
+  2. A config folder on a network share is a known limit; the importer refuses before listing (#440).
+  3. The guard refuses internal-form link targets: #441 (side pane, high risk).
+- **#434 rulings 4, 5, 8 and 11:** all four are known limits for the PR.
+- **#420 ruling 6:** an own agent keeps its name and the harness's hook status.
+- **#422 rulings:**
+  - 7: `bunx` joins the hold, in #442, blocked by #423;
+  - 9: accepted, and live-checked;
+  - 12: `deno watch`, `denox` and `dnx` are out.
+- **Ruling 10:** the probe rule, as SIM [0045](../sim/0045-a-probe-lets-a-package-runner-fetch-and-run.md) and #444 (setup-writer, started). #444 also fixes `pty.md`'s stale "never presses Enter".
+- **#411 rulings:**
+  - 13: launched tabs, Windows and WSL, get the integration and nonce, in #423, with its scope widened;
+  - 14: a plain single line when bracketed paste is off;
+  - 15: the Tauri command and its capability entry, as #443;
+  - 16: any live descendant refuses;
+  - 17: Resume's line uses the harness's last directory.
+  - 14, 16 and 17 went to #411's fix round.
+- **Dogfood:** the screenshot case was added to #413.
