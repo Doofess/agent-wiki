@@ -223,3 +223,4 @@ These are in `OneDrive\Projects\Marshell\`:
   - 37: the WSL nonce reaching Windows programs is a known limit, and #423 corrects `shell.rs:83` and `PLAN.md:3138`.
   - 38: the lead removed the leftover `scratchpad/base-0389461a` worktree.
 - Owner, 2026-12-09, questions 39 and 40: both are known limits. An Antigravity interrupt with no Stop, and a lost Claude Code SessionEnd, each make the next conversation count as nested. #411 round 3 (fresh agent): PowerShell and cmd are refused NoPaste by shell family, and attested_at is re-anchored at each attested A.
+- 2026-12-09, evening: drive C: filled (37 MB free), and #411 round 3 failed to link with LNK1180. With the owner's OK (question 41), the lead deleted the `target` folders of 29 merged or replaced agent worktrees, by literal path, which left 756 GB free. Lesson: about 58 worktrees, each with its own `target`, filled 1.9 TB. Superseded worktrees' targets need pruning during a spec, not only after the PR.
