@@ -204,3 +204,4 @@ The owner settled the scope of typing "once and for all":
 The owner froze #400: no new changes; the open tickets finish before the package planned for the evening of 2026-12-10.
 - Owner, 2026-12-09: release on the night of 2026-12-10, from `main` after the #400 PR merges, which may be after 18:00. Everything open ships, #450 included. Reviews keep their full rounds; no lighter process.
 - Owner, 2026-12-09: the freeze lets in very small changes (wording-sized) and nothing bigger. The first, added to #414: the Files filter placeholder reads "Filter, or ? to search in repository" on a GitHub-connected checkout.
+- Owner, 2026-12-09 (question 31): a launched tab whose harness ran in zsh or fish gets no shell integration after the harness exits. It is a known limit for the release notes. #411 merges without "Feature (b) works"; that criterion moved to #450, together with replacing the TypedSince flag and the leftover first prompt that has no attested C.
