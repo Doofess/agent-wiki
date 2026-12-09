@@ -62,3 +62,12 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 - #411's gate now has the three conditions. #433 is the per-command-state slice, outside the spec.
 - The owner's Claude Project gets #432 (WSL foreground program) as a cold, independent test. A scout studies the same question on `research-wsl-foreground`.
 - #409 round 3 merged #408 with conflicts in `registry.rs` and `foreground.rs`. Reviewer round 4 checks the resolution and a flaky `console_host_tells_a_process_on_another_console`.
+
+## #432 WSL foreground program (2026-12-09)
+- The Project's cold test and a scout reached the same design independently: a pid report, then reading `/proc` over the `\\wsl.localhost` share. The scout proved the share serves procfs text, at about 4 ms a read. The Project added the `children` walk and a per-pass deadline. The scout's security rule was taken: the distro name comes from the profile, never from the shell. Both notes are being merged into `current-directory-400`.
+- Owner's rulings (on #432):
+  - the deciding live check runs when convenient, or in #400's live check;
+  - the reading beats a hook in WSL;
+  - the shutdown race is a known limit;
+  - #432 is its own slice after #400, including the WSL ssh row.
+- claude-setup PR #245 adds `disableClaudeAiConnectors`, `syncClaudeAiPlugins` and `syncClaudeAiSkills` to the template. The pre-merge review is running. The PC's `~/.claude/settings.json` has all three.
