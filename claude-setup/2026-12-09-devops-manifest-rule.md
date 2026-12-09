@@ -42,3 +42,14 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
 - Decision 6 filed as Doofess/claude-setup#250 (claude-setup's own manifest).
 - Lesson, as SIM 0016 predicts: prose rules drew new findings every round, since each added clause opened another case. The round-3 cut ("only defects the PR introduces") is what ended the loop.
 - While this ran, the marshell lead was reviewing PR #245 (installer, claude.ai sync keys) in its own session; this session left that PR to it.
+
+## Follow-ups: #248 and PR #251
+
+- On 2026-12-09 the lead grilled #248's eight questions; the owner took every recommendation (decisions comment on #248; [SIM 0044](../sim/0044-a-features-lifecycle-lives-only-in-an-issue.md) attempt 2). Item 4 revised the round-2 decision: a changed shipped feature keeps "shipped", with a "being changed by #N" pointer.
+- A fresh skill-writer built it; PR #251 took four review rounds. Round 1 brought one more owner decision (the pointer joins the global rule's list: read spec #N first, propose nothing conflicting). Round 2 turned the offer's per-area tickets into a chain and cut the manifest PR's worktree from `origin/<default branch>`. Round 3 fixed three defects of its own fixes and filed four cases as Doofess/claude-setup#252. In round 4 the owner chose to merge and leave five wording nits to #252.
+- Merged as `Doofess/claude-setup@e9652d9` and installed on the desktop PC; every `-Check` row passed. As of that commit `global/CLAUDE.md` is 4091 of its 4096-byte budget, so the next rule there needs a cut.
+
+## PR #245 handed over
+
+- On 2026-12-09 the marshell lead, closing its session, handed PR #245 to this session: the installer's claude.ai sync switches, and `disableClaudeAiConnectors` out of the template by the owner's ruling. The owner's rulings reached this session only through that session's message.
+- This session ran round 5 at `34049a9`: no defect the PR introduced. Its nits went to Doofess/claude-setup#249 with the drift-check row. Merged as `Doofess/claude-setup@e22f769` and installed; every check passed.
