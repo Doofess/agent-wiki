@@ -26,3 +26,13 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - Owner questions: pwsh profiles and fish config run before the script clears `MARSHELL_NONCE` (the builder put it in PLAN.md as a known limit); fish can't close fd 9 under WSL. Unnamed behaviour change, sent to the reviewer: a WSL tab without Marshell's script gets a nonce and loses OSC 7 directory moves.
 - `hook.rs` `a_wsl_prompt_gets_linux_paths_in_its_note` failed 4 of 5 runs at `443283fb` in this builder's runs.
 - #420 started (core-builder). A merger is merging `research-file-guard-links`.
+
+## #434 review round 1 (2026-12-09)
+- `marshell-reviewer` on `14438f4c`: three Important findings, no Critical.
+  1. Nonce mode is fixed at spawn, so a tab whose integration never loads (WSL dispatcher's `*)` arm, pwsh under Constrained Language Mode) loses today's rules. Fix: switch at the first attested mark.
+  2. A shell with no attested C (pwsh without PSReadLine) is trusted at Prompt forever, so the watcher stops reading the chain.
+  3. `WSLENV` comes from Marshell's start-time environment, not the registry-refreshed one portable-pty gives the child.
+  - Minor: the limits text should name `/etc/zshenv` and native Linux and macOS.
+- Reviewer's view on the owner questions: the pwsh/fish profile order is accepted by the review note §4.1, so keep the limit. fish's fd 9 is minor, inside the local-code limit. Both still await the owner.
+- That builder's context was ~200k, so a fresh core-builder took fix round 1 from `14438f4c` (SIM [0043](../sim/0043-agents-cut-work-short.md) lesson).
+- Lead slip: the fix brief called the two pending owner questions "rulings". Corrected by SendMessage minutes later.
