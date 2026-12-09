@@ -137,3 +137,8 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   - Open question for the end review: what reads a row's harness name beyond its label (hooks, notifications)? If anything does, Minors 1, 2 and 4 need a second look.
 - #422 merged as `Doofess/marshell@3d3b0830`: 4 files; after the merge, `--lib detect` passed 102 and `--lib registry` passed 133.
 - #423 started (core-builder) from `3d3b0830`. Its brief covers the WSL launched tab's leftover shell getting the integration and nonce, the hook-report generation, and the owner's end-the-old-conversation ruling. Windows launched tabs are left alone until question 13 is answered.
+
+## Dogfood case (2026-12-09)
+- The owner's screenshot: a Claude Code session working in `C:\dev\claude-setup` was shown as "PowerShell 7 · Marshell". "Marshell" was the launch folder, Marshell's default folder `C:\Users\Home Office\Marshell`, not the Marshell repo. This is #391/#393's case.
+- The core side (#405 current directory, #408 hook-reported directory) is on the integration branch. The row and header display is #413, not yet built: TypeScript, waiting for the Rust agents to finish.
+- Added to #413 as a live-check case (comment on #413). No new issue: #413 and #393 cover it.
