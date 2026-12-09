@@ -71,3 +71,15 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
 - Merged as `Doofess/claude-setup@31fafea` and installed; every check passed. As of that commit `global/CLAUDE.md` is 4060 of 4096 bytes.
 - The owner's ruling (2026-12-09): #254 waits (`ready-for-human`) until a project has a real manifest (marshell#436), so real use picks which of the reviewers' imagined cases matter. All three PRs took four rounds each, and every round found new edge cases in the prose (SIM 0016's pattern).
 - Friction, 2026-12-09: in its first pass the #252 builder emptied `tests/test_global_rules.py` with a scripted `open()` and restored it from HEAD (SIM 0033's root cause, observed in claude-setup's skill-writer). Its round-3 grep was refused by git_guard for a `gh pr list` pattern (SIM 0007's known false refusal).
+
+## Environment fixes offered (2026-12-09)
+
+- After the three PRs, the lead offered fixes for SIM 0016 and SIM 0033. The owner accepted:
+  - A1, a case pass before building a rule change (#255; SIM 0016 attempt 5);
+  - B, the builders' Edit-or-Write line (#256; SIM 0033 attempt 4).
+
+  Both are built on `agent-process-255` by two skill-writers in parallel.
+
+## Declined offers
+
+- A2: one full review round for prose-only PRs, then defect-only fixes (SIM 0016), offered 2026-12-09. The owner chose A1 alone.

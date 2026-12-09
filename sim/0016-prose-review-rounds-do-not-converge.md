@@ -6,6 +6,7 @@ opened: 2026-11-30
 
 ## Declined offers
 - [plans and the roster](../claude-setup/2026-11-30-plans-and-the-roster.md), "Declined offers": a repeated review finding keeps its earlier verdict (offered 2026-11-30).
+- [the DevOps manifest rule](../claude-setup/2026-12-09-devops-manifest-rule.md), "Declined offers": one full review round for prose-only PRs, then defect-only fixes (offered 2026-12-09).
 
 ## Attempt 1 (2026-11-30)
 - what: one line in the `pre-merge-review` skill's fix step (`skills/pre-merge-review/SKILL.md`, step 5). On prose (rules, skills, docs), fix a finding by removing text or pointing at what already says it before adding a clause, and bring a finding that is really a process question to the user. Filed as a skill-writer ticket, to build after PR #125 merges.
@@ -52,4 +53,13 @@ opened: 2026-11-30
 - provenance: claude-setup lead session, claude-opus-5-5; PRs #149, #153, #154.
 - outcome (2026-12-04): built as Doofess/claude-setup#159, merged as Doofess/claude-setup@91e41aa (squash, reviewed head 7fa4898); `install.ps1` from 91e41aa exited 0. The final wording, after round 1: full rounds cap at 2; from round 3 only a defect the PR introduces (a fix round included) is fixed, other findings go to one follow-up issue and the PR merges without asking; the user is asked if round 4 or later still finds a defect, or there is no tracker. "Regression" became "defect the PR introduces", since a round-2 fix that adds a broken guard is not a regression of pre-PR behaviour. PR #159 ran under its own rule: rounds 1-2 full fixes, round 3 fixed 3 defects (one from round 2) and sent 1 gap to claude-setup#160, round 4 found none and merged without asking. Reported by the claude-setup lead session.
 - observed (2026-12-04, read from the PRs' record comments by the claude-setup lead): partly. Doofess/claude-setup#161, the first after 91e41aa, closed in two full rounds, so the cap never came into play. #163 held: rounds 3 and 4 fixed only a defect the PR brought in, the rest went to one issue (#166), and it merged without a question; it took two rounds past the cap, not one, since the round after a defect fix is the one that finds none. #162 and #164 did not hold: each round 4 still found defects the PR brought in (from round 2 and 3 fixes), so the skill asked the user, who chose to merge and file them (#165, #167). omnichannel #279's PR not checked here.
+- status: current
+
+## Attempt 5 (2026-12-09, claude-setup)
+- what: a case pass before building a rule change. Before the lead briefs a builder on new or reworked rule, skill or agent text, a fresh read-only agent lists the edge cases the design leaves open; the lead grills the owner on all of them in one round, and the brief points at the answers. In `skills/chief-of-staff` (Doofess/claude-setup#255, skill-writer).
+- why: on 2026-12-09 PRs #247, #251 and #253 (the DevOps manifest rule) each took four review rounds under attempt 4's cap. Most findings were design gaps, not wording, and each round-3 fix opened new cases. When #252's brief asked the builder to check the hard cases first, round 1 fell to five nits ([page](../claude-setup/2026-12-09-devops-manifest-rule.md)).
+- predicted: the next PR that adds or reworks a rule after the case pass merges within two review rounds.
+- accepted: by the owner, 2026-12-09 (A1 alone, "1"; the one-round cap for prose PRs, A2, was passed over).
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#255.
+- observed: due at the next rule PR built after a case pass.
 - status: current
