@@ -76,3 +76,8 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 - The lead proposed an "unknown" card state (#435). The owner reminded the lead that #238 removes the approval cards (Needs you / Done only). #435 was closed, and #431 keeps only the security fix (comment on #431). Saved to auto-memory.
 - The owner asked for a "DevOps manifest" of features: #436 (Marshell; research the industry-standard format first; a slice after #400; workflow touchpoints accepted). It is also a global rule of work: claude-setup#246. SIM [0044](../sim/0044-a-features-lifecycle-lives-only-in-an-issue.md). The project guard refused a direct edit of `~/.claude/CLAUDE.md`, so the rule lands through claude-setup's install.
 - #409 passed review round 4 and is being merged. To fix before the PR: a pid-reuse flake in `proctree.rs:458-461` (the ping test), and `tests/permissions.rs:158` timing out once on the integration branch.
+
+## Handoff (2026-12-09)
+- Merged: #409 as `4a01b3e7`, #431 as `443283fb` (tip). #437 is filed: transcript links in three core files, from #431's sweep.
+- The handoff comment on #400 is issuecomment-7551773300. It holds the frontier (#420, #422, #410, #434, #437, #424 ready), the notes for briefs, the fixes before the PR, the live-check list and the known limits.
+- claude-setup PR #245 is in pre-merge round 2. The open question for the owner is whether to keep `disableClaudeAiConnectors` global: it also turns off Claude in Chrome's tab reading and the `/schedule` connector setup. The lead recommends dropping it from the template and from the PC's settings, and keeping the plugins and skills switches.
