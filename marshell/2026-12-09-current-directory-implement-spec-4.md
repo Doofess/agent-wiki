@@ -222,3 +222,4 @@ These are in `OneDrive\Projects\Marshell\`:
   - 33 to 36: the README overhaul is a separate draft PR to main, merged just before the tag. A docs-writer is on it.
   - 37: the WSL nonce reaching Windows programs is a known limit, and #423 corrects `shell.rs:83` and `PLAN.md:3138`.
   - 38: the lead removed the leftover `scratchpad/base-0389461a` worktree.
+- Owner, 2026-12-09, questions 39 and 40: both are known limits. An Antigravity interrupt with no Stop, and a lost Claude Code SessionEnd, each make the next conversation count as nested. #411 round 3 (fresh agent): PowerShell and cmd are refused NoPaste by shell family, and attested_at is re-anchored at each attested A.
