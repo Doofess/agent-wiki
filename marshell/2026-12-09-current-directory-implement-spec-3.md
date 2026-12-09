@@ -46,3 +46,19 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 - Scout note `docs/research/2026-12-09-prompt-marker-nonce.md` (branch `research-prompt-marker-nonce@f0ab129a`, being merged). It recommends a per-tab nonce in `MARSHELL_NONCE` (plus `WSLENV`), which the script reads and then clears. Attested OSC 633 marks in VS Code's positional form (`A;<nonce>`, `C`, `D`, `E`, `P;Cwd=`); 633 rather than 133 because recordings strip 633. Local state comes only from attested marks. Rule: an ssh is in front when an interactive ssh is alive and the local shell is not at an attested prompt. #411 types only at an attested prompt. Limits: local same-user code can forge marks; a WSL child can read the nonce from `/proc/<ppid>/environ`; a builtin loop beside a background ssh; cmd gets none; Windows 10 before 22000 may echo it. Unproven: Ctrl+Z/`fg` under ConPTY, and zsh and fish.
 - Process: the scout copied upstream sources to `AppData\Local\Temp\scoutnonce\`, outside its sanctioned scratch folder. Cleanup was left to the owner.
 - The owner set up a claude.ai Claude Project connected to the repo for hard-problem research. Its first test is the same question (sent with `/send-to-project`), so the two answers can be compared.
+
+## Rulings on the nonce design, and new issues (2026-12-09)
+- The owner answered "recommended" to all of these:
+  - adopt the review's amendments (a)–(d);
+  - close the WSL `/proc/environ` leak with an fd hand-off, or list it as a known limit;
+  - leave out the creation-time refinement;
+  - leave the ssh typed inside WSL unseen (#432);
+  - commit the review note with the owner's name removed;
+  - no "Not an ssh session" action;
+  - file the per-command-state slice;
+  - add the plugin block to claude-setup's template.
+- The review note is merged as `Doofess/marshell@acf5462e`.
+- #434 is filed (Core: nonce prompt marks), a sub-issue of #400, blocked by #409 and blocking #411 and #413. The advisor caught two draft gaps: the drop rule must spare the harness end mark `633;P;MarshellEnd`, and `P;Cwd` must use the strict OSC 7 decoder.
+- #411's gate now has the three conditions. #433 is the per-command-state slice, outside the spec.
+- The owner's Claude Project gets #432 (WSL foreground program) as a cold, independent test. A scout studies the same question on `research-wsl-foreground`.
+- #409 round 3 merged #408 with conflicts in `registry.rs` and `foreground.rs`. Reviewer round 4 checks the resolution and a flaky `console_host_tells_a_process_on_another_console`.
