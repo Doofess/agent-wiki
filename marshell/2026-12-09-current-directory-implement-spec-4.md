@@ -80,3 +80,8 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   - Unix `deno x` exec leaves only a cache `file:///` path, so nothing names the harness. Linux and macOS are planned, not supported: list it as a known limit.
   - `deno -A run npm:…` still names the package, though deno itself exits on it. Harmless.
 - `core_killed.rs` failed 6 of 6 runs, alternating the integration tip `5130eb8e` and #434's `2ee204d6`: pre-existing, not #434's. Both tests need the Store PowerShell 7, so CI skips them. Store pwsh is 7.7.0.0, installed 2026-11-13, so no update today. Filed #439 (needs-triage, outside the spec). #434 sent to the merger.
+
+## #434 merged; #411 started (2026-12-09)
+- #434 merged as `Doofess/marshell@c76828b5`. 22 files. After the merge, `--lib registry` passed 132 and `--test ssh` passed 10.
+- #411 started (core-builder, high risk) from `c76828b5`. Feature (b) reuses History's resume command. #410's route waits until after #411, since both touch Resume in `sessions.rs`.
+- #413 (shell, TypeScript) is now unblocked, but it waits until no Rust agent is running.
