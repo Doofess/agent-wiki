@@ -11,3 +11,6 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 ## Work started this session
 - #409 fix round 2, a fresh core-builder fast-forwarded from `worktree-agent-a01a3896626b520e5@27342fd0`.
 - #408 fix round 3, a fresh adapters-builder fast-forwarded from `worktree-agent-a28ef687cbbc0fc7a@64c8936a`.
+
+## Research merged
+- Session end order on a conversation switch (`Doofess/marshell@51e81ba5`, note `docs/research/2026-12-09-session-end-order.md`, read not run). Claude Code's `/resume` and `/clear` send the old session's end before the new start; `/compact` sends a start only. Codex CLI's `/new`, `/clear` and `/resume` don't end the old thread, so a new Codex session looks nested. Antigravity has no end event. This goes to the #423 brief, and to the owner if it needs a ruling.
