@@ -135,3 +135,5 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   5. Round 3's assertion was deleted instead of flipped (`detect.rs:3538`).
   6. Untested branches: `%2F`/`%5C`, `%25` decoding once, a bare `%`.
   - Open question for the end review: what reads a row's harness name beyond its label (hooks, notifications)? If anything does, Minors 1, 2 and 4 need a second look.
+- #422 merged as `Doofess/marshell@3d3b0830`: 4 files; after the merge, `--lib detect` passed 102 and `--lib registry` passed 133.
+- #423 started (core-builder) from `3d3b0830`. Its brief covers the WSL launched tab's leftover shell getting the integration and nonce, the hook-report generation, and the owner's end-the-old-conversation ruling. Windows launched tabs are left alone until question 13 is answered.
