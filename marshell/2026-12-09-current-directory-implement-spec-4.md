@@ -92,3 +92,14 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - Minor findings: the subcommand word isn't found the way bun's `which()` and deno's `resolve_subcommand` find it; `--` and `-` are wrongly applied to bunx; a note error about bun's `-c`.
 - A fresh core-builder took fix round 2 from `c0f89bae`, merging in #434's tip.
 - Left for the owner: `deno watch`, and the `denox`/`dnx` program names.
+
+## #411 built; #422 round 2 fixed (2026-12-09)
+- #422 fix round 2 (fresh core-builder `worktree-agent-aa39a76133985abda@0ca27ea6`):
+  - `package_of_deno_cache` added;
+  - bun's and deno's subcommand rules ported;
+  - `bunx_runs` is a port of bunx's `parse`.
+  - Review round 3 runs on the round-2 reviewer, resumed.
+- #411 built (core-builder `worktree-agent-ab44017fe71db86c7@dd3987e1`, 18 files): the toggle, allow list, gated write (`Session::write_at_prompt`, `server/typing.rs`), log line and `typed` event.
+  - Feature (b) is not met. Launched harness tabs get no integration or nonce, so their leftover shell never attests. Both PowerShells leave bracketed paste off under ConPTY, so every PowerShell tab is refused. No window command reaches `Supervisor::typist()` without a change to `src-tauri/capabilities/default.json` (SCOPE: ask first), which blocks #415 and #416.
+  - Notes: `PUT /v1/settings` ignores `allow_input`; `tab_resume_line` is in adapters' `server/outside.rs`; `.claude/rules/pty.md`'s last bullet ("never presses Enter") is stale against ADR 0007, which is setup-writer work.
+  - Review round 1 started.
