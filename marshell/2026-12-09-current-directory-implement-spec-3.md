@@ -17,3 +17,6 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 
 ## Outside study (private; never cited in Marshell's repo)
 - 2026-12-09: on the owner's request, a general-purpose agent read herdr-app at `68723d07` and herdr-core at `8519dde1` (both Apache-2.0) for their ssh handling. They do almost nothing with an ssh typed in a terminal: they show an SSH icon only. Their remote work runs their own core on the far host over `ssh -T`. On Windows they pick the newest direct child of the shell, and their own code admits it can't tell a shell from its jobs, which is the same weakness as #409's Important 2. They pass the destination as typed, which agrees with ruling 1. Ideas noted for later: restart in the last folder, an opt-in resume escape, reconnect backoff, and remote links never opened locally. The full notes were in the session scratchpad (`study-ssh/notes.md`), which is not durable.
+
+## Owner's ruling, 2026-12-09: a new conversation ends the old one
+- A harness that starts a new conversation in a tab whose last one hasn't ended ends the old one, and the new one becomes the tab's. This covers Codex's `/new`, `/clear` and `/resume`. Carried by #423, and recorded on that issue.
