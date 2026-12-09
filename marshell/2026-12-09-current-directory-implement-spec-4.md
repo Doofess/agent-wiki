@@ -103,3 +103,7 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   - Feature (b) is not met. Launched harness tabs get no integration or nonce, so their leftover shell never attests. Both PowerShells leave bracketed paste off under ConPTY, so every PowerShell tab is refused. No window command reaches `Supervisor::typist()` without a change to `src-tauri/capabilities/default.json` (SCOPE: ask first), which blocks #415 and #416.
   - Notes: `PUT /v1/settings` ignores `allow_input`; `tab_resume_line` is in adapters' `server/outside.rs`; `.claude/rules/pty.md`'s last bullet ("never presses Enter") is stale against ADR 0007, which is setup-writer work.
   - Review round 1 started.
+- #422 review round 3 passed `0ca27ea6`: the round-2 findings are fixed against upstream. Two Minor findings and a stale citation went back to the same builder (its first resume):
+  - the path rules read non-`file:` URLs and `%`-encoded `..` as paths, so a crafted line names a harness, #406's `node_modules` rule included;
+  - the cache rule is skipped under a `node_modules` above `DENO_DIR`.
+- The reviewer's view: `-h`/`--help` naming is not a finding. #406's node rule makes the same choice, and if the owner wants it changed, it should be one follow-up covering node, bun and deno.
