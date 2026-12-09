@@ -34,3 +34,10 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 
 ## #408 round 4 fix
 - Fresh adapters-builder `worktree-agent-a0d205cf41c4cbc6c@3789f3a6`: each distro entry is one `/bin/sh -c '<script>' '<bridge>' <role> …` with no args. Reviewer round 5 started.
+
+## #408 merged
+- Review round 5 passed `3789f3a6` (probe: hostile bridge paths, payloads and `WSLENV` all inert). Merged as `Doofess/marshell@18587cdc`. Left for the live check: whether Grok Build runs a spaced `command` through a shell or splits it (either way stdin is never a script).
+- #431 started (fresh adapters-builder).
+
+## Setup change, 2026-12-09 (owner's request)
+- The owner turned on a GitHub plugin in Claude Desktop and wants it kept out of the CLI. The lead set `disableClaudeAiConnectors: true` and `syncClaudeAiPlugins: false` in `~/.claude/settings.json` on this PC. The project already had both (`.claude/settings.json` and `settings.local.json`). Not yet in claude-setup's template, so the laptop lacks it.
