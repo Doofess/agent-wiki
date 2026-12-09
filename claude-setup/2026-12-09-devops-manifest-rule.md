@@ -83,3 +83,13 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
 ## Declined offers
 
 - A2: one full review round for prose-only PRs, then defect-only fixes (SIM 0016), offered 2026-12-09. The owner chose A1 alone.
+
+## PR #257: the case pass and the Edit-or-Write line (2026-12-10)
+
+- Two skill-writers built #255 (case pass) and #256 (Edit or Write) in parallel on `agent-process-255`; PR #257 took four review rounds.
+  - Round 1 widened the Edit-or-Write line to the whole ticket loop, and made a spec's decisions reach its tickets.
+  - Round 2 scoped the line to a file's text (generated files by their tool, deletes and renames by git), and moved the case pass before `to-spec`. It also added a manual paragraph, NotebookEdit, and SIM attempts.
+  - Round 3 fixed untracked deletes and the SIM-attempt skips, and filed Doofess/claude-setup#258.
+  - In round 4 (5 nits) the owner chose to merge.
+- Merged as `Doofess/claude-setup@f4cbf9b` and installed; every check passed. #258 holds the merger's conflict edits, open cases in large work, and five wording nits.
+- No builder in the #255 or #256 sessions edited a file by script, the first of the three sessions SIM 0033 attempt 4 waits for, though the line only landed with this PR. One whole-suite run had a timing flake in `CaptureScriptTest.test_a_kept_second_prompt_demo_keeps_its_turn_marker` (passed on rerun).
