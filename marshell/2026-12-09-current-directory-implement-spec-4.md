@@ -230,3 +230,4 @@ These are in `OneDrive\Projects\Marshell\`:
 
 ## Pause for usage (2026-12-10)
 Usage reached 97% and resets at 15:00. The lead posted a full handoff on #400 (the latest comment): in-flight branches, the queue and the next steps. No new agents start until the reset.
+- 2026-12-10: the session ended for a fresh one (owner). The handoff addendum on #400 lists in-flight agents to check by branch, ruling 46 (#454 is the follow-up), and the four questions pending with the Project.
