@@ -71,3 +71,8 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
   - the shutdown race is a known limit;
   - #432 is its own slice after #400, including the WSL ssh row.
 - claude-setup PR #245 adds `disableClaudeAiConnectors`, `syncClaudeAiPlugins` and `syncClaudeAiSkills` to the template. The pre-merge review is running. The PC's `~/.claude/settings.json` has all three.
+
+## Approval cards and the DevOps manifest (2026-12-09)
+- The lead proposed an "unknown" card state (#435). The owner reminded the lead that #238 removes the approval cards (Needs you / Done only). #435 was closed, and #431 keeps only the security fix (comment on #431). Saved to auto-memory.
+- The owner asked for a "DevOps manifest" of features: #436 (Marshell; research the industry-standard format first; a slice after #400; workflow touchpoints accepted). It is also a global rule of work: claude-setup#246. SIM [0044](../sim/0044-a-features-lifecycle-lives-only-in-an-issue.md). The project guard refused a direct edit of `~/.claude/CLAUDE.md`, so the rule lands through claude-setup's install.
+- #409 passed review round 4 and is being merged. To fix before the PR: a pid-reuse flake in `proctree.rs:458-461` (the ping test), and `tests/permissions.rs:158` timing out once on the integration branch.
