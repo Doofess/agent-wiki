@@ -30,3 +30,7 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 ## #409 round 2 landed on the builder's branch
 - A fresh core-builder at `worktree-agent-a5127addbc088dfad@3bf03615` built ruling 1: the destination as typed, first-wins `-l`, `-p`, `user@`, `ssh://` and `-o`, and no `-G` or config reads. An ssh on another console is ignored, through undocumented `NtQueryInformationProcess` class 49. Reviewer round 3 started.
 - Owner's ruling, 2026-12-09 (recorded on #409): a background `ssh box &` in Git Bash or zsh on the tab's own console still takes over the tab. Known limit for the PR.
+- Superseded the same day: the owner pasted a second opinion from a claude.ai chat. A stopped background ssh stays alive; `-f` and ControlPersist background themselves; the suggested remedy was a nonce in OSC 133 prompt markers, as VS Code does. The owner chose the nonce (recorded on #409). A scout is researching the cleanest design on `research-prompt-marker-nonce`. It becomes its own core ticket after #409, blocking #411 and #413. The open questions are whether a "Not an ssh session" escape is wanted (the lead recommends no) and whether to file a per-command-state slice (the lead recommends yes, after #400).
+
+## #408 round 4 fix
+- Fresh adapters-builder `worktree-agent-a0d205cf41c4cbc6c@3789f3a6`: each distro entry is one `/bin/sh -c '<script>' '<bridge>' <role> …` with no args. Reviewer round 5 started.
