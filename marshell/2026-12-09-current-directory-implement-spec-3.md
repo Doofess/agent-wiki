@@ -1,0 +1,13 @@
+# 2026-12-09 current directory: the implement-spec run of #400, session 3
+
+Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source: the lead session of 2026-12-09 in the worktree `.claude/worktrees/current-directory-400` (integration tip `Doofess/marshell@cd3903d0` at start).
+
+## The owner's rulings on session 2's four questions (2026-12-09)
+- #409 ruling 1 (Doofess/marshell issuecomment-7547648179): the ssh destination is shown as typed, from the command line in ssh's own precedence. Marshell never runs `ssh -G` and never reads an ssh config file. This drops #409's `-G` and `Match exec` criterion parts and the earlier ruling B (the system-wide config scan). Why: each review round found another place where Marshell's copy of ssh's config reading disagreed with ssh, the same pattern as #406's typed-line parser. Supersedes session 2's "#409: … the system-wide ssh config is scanned too".
+- #409 ruling 2: the one-watcher-pass lag before a directory report applies is accepted. It goes in the PR as a known limit against story 15's "as soon as".
+- #408 ruling 3 (issuecomment-7547648720): in WSL, Marshell names the three supported harnesses with their mark and colour. Grok Build and Copilot CLI, which run Claude Code's hooks, must never be named Claude Code; where they can't be named, they keep WSL's mark. The way chosen: the distro hook command adds `GROK_HOOK_EVENT` and `COPILOT_CLI` to `WSLENV`. This is a config write through the config service, and an existing setup shows partial until it is set up again. It needs a live check. Naming recognised harnesses more broadly in WSL is research, #432.
+- #408 ruling 4: approval cards from a typed `wsl` in a PowerShell tab stay refused. #238 (6aa-2b) replaces the cards anyway.
+
+## Work started this session
+- #409 fix round 2, a fresh core-builder fast-forwarded from `worktree-agent-a01a3896626b520e5@27342fd0`.
+- #408 fix round 3, a fresh adapters-builder fast-forwarded from `worktree-agent-a28ef687cbbc0fc7a@64c8936a`.
