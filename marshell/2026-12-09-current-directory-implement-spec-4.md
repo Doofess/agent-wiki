@@ -199,3 +199,6 @@ The owner settled the scope of typing "once and for all":
 - **Feature (a), the shell panel's `cd`, is dropped.** #412 was renamed to "opens in the tab's current directory", and #450 amends ADR 0007.
 - **#451:** the mapped-network-drive gap, filed needs-triage.
 - **A lead's misreading, cleared up.** The lead first read the owner's "supported harnesses only" as Resume. The owner meant pasting into harness prompts.
+
+## Scope freeze (2026-12-09)
+The owner froze #400: no new changes; the open tickets finish before the package planned for the evening of 2026-12-10.
