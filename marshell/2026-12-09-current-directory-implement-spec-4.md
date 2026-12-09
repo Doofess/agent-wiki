@@ -189,3 +189,13 @@ What each settles:
   - The lead held ruling 14 in the #411 fix round on 2026-12-09; PowerShell stays refused, pending the owner.
 - **#441.** On Windows, allow only a drive-absolute (`X:\`, `X:/`) or relative link target. Refuse anything starting with `\` or `/`, and an empty target. Volume GUID targets stay refused. Behaviour change for the PR: a `/x` target is refused on Windows. A mapped network drive is a separate product question.
 - **#439.** The likely cause is the test, which never answers ConPTY's `ESC[6n`, together with a pre-rewrite ConPTY when `conpty.dll` isn't beside `marshell-host.exe`. The fix answers it with `DSR_REPLY` in `watch_for_kid`, as `elevated.rs` does. Diagnose with a `seen` dump first.
+
+## Owner's rulings 18 to 25 (2026-12-09)
+The owner settled the scope of typing "once and for all":
+- **Shells.** Marshell may insert and run commands in any shell opened in it, behind the toggle and from its own window.
+- **Harness prompts.** It may paste content into the prompts of Claude Code, Codex and Antigravity. That is ADR 0001's fill, without Enter.
+- **Ruling 14 withdrawn.** PowerShell is never typed into key by key.
+- **New ticket #450** (core, high risk, blocked by #411, blocks #415 and #416): a nonce-attested query key for PowerShell 7, Windows PowerShell 5.1, bash, zsh and fish, with PSReadLine Insert from a one-shot file under `MARSHELL_HOME/run/` (the owner approved the file). cmd is refused, and the UI says why.
+- **Feature (a), the shell panel's `cd`, is dropped.** #412 was renamed to "opens in the tab's current directory", and #450 amends ADR 0007.
+- **#451:** the mapped-network-drive gap, filed needs-triage.
+- **A lead's misreading, cleared up.** The lead first read the owner's "supported harnesses only" as Resume. The owner meant pasting into harness prompts.
