@@ -25,3 +25,4 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 
 ## #408 round 4
 - Review of `2ecc089b` found a Critical: distro hook entries had a bare `/bin/sh` command with the rest in `args`. Grok Build ignores `args`, so `sh` ran the hook's JSON payload as a script, and `$(…)` in prompts or file content ran before Grok's permission prompt (reproduced). Fix: one self-contained shell string per entry. A fresh adapters-builder took fix round 4 from `2ecc089b`.
+- Codex conversation split (note `docs/research/2026-12-09-codex-conversation-split.md`, read from Codex `rust-v0.175.0` source): `/new` and `/clear` get a new thread id and rollout file, and `/resume` reopens the target's own. Marshell's recorder keys on `(agent, session_id)`, so History already shows two rows. Under the owner's ruling, History needs no new work. Recorded on #423.
