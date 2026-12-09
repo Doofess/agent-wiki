@@ -53,3 +53,21 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
 
 - On 2026-12-09 the marshell lead, closing its session, handed PR #245 to this session: the installer's claude.ai sync switches, and `disableClaudeAiConnectors` out of the template by the owner's ruling. The owner's rulings reached this session only through that session's message.
 - This session ran round 5 at `34049a9`: no defect the PR introduced. Its nits went to Doofess/claude-setup#249 with the drift-check row. Merged as `Doofess/claude-setup@e22f769` and installed; every check passed.
+
+## #252 and PR #253
+
+- On 2026-12-09 the owner confirmed six grilled decisions on #252 (the decisions comment there):
+  - one spec per manifest entry at a time; a clash goes to the owner at `to-spec`;
+  - a removed feature comes back only through a spec;
+  - every entry a spec touches carries its "#N", under one general global clause;
+  - features decided without a slice ride in the next spec's manifest-only PR, or get their own;
+  - the 4096-byte budget is kept by tightening `## DevOps manifest` only;
+  - the five wording fixes.
+- PR #253 took four review rounds:
+  - Round 1 settled features riding along (no pointer, held by the open PR) and an ignored worktree folder.
+  - Round 2 added the "Manifest:" title prefix and its search, "through a spec", fill pointers and a re-check before merging.
+  - Round 3 fixed five defects of its own fixes and filed Doofess/claude-setup#254.
+  - In round 4 the owner chose to merge.
+- Merged as `Doofess/claude-setup@31fafea` and installed; every check passed. As of that commit `global/CLAUDE.md` is 4060 of 4096 bytes.
+- The owner's ruling (2026-12-09): #254 waits (`ready-for-human`) until a project has a real manifest (marshell#436), so real use picks which of the reviewers' imagined cases matter. All three PRs took four rounds each, and every round found new edge cases in the prose (SIM 0016's pattern).
+- Friction, 2026-12-09: in its first pass the #252 builder emptied `tests/test_global_rules.py` with a scripted `open()` and restored it from HEAD (SIM 0033's root cause, observed in claude-setup's skill-writer). Its round-3 grep was refused by git_guard for a `gh pr list` pattern (SIM 0007's known false refusal).
