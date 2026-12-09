@@ -26,3 +26,7 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 ## #408 round 4
 - Review of `2ecc089b` found a Critical: distro hook entries had a bare `/bin/sh` command with the rest in `args`. Grok Build ignores `args`, so `sh` ran the hook's JSON payload as a script, and `$(…)` in prompts or file content ran before Grok's permission prompt (reproduced). Fix: one self-contained shell string per entry. A fresh adapters-builder took fix round 4 from `2ecc089b`.
 - Codex conversation split (note `docs/research/2026-12-09-codex-conversation-split.md`, read from Codex `rust-v0.175.0` source): `/new` and `/clear` get a new thread id and rollout file, and `/resume` reopens the target's own. Marshell's recorder keys on `(agent, session_id)`, so History already shows two rows. Under the owner's ruling, History needs no new work. Recorded on #423.
+
+## #409 round 2 landed on the builder's branch
+- A fresh core-builder at `worktree-agent-a5127addbc088dfad@3bf03615` built ruling 1: the destination as typed, first-wins `-l`, `-p`, `user@`, `ssh://` and `-o`, and no `-G` or config reads. An ssh on another console is ignored, through undocumented `NtQueryInformationProcess` class 49. Reviewer round 3 started.
+- Owner's ruling, 2026-12-09 (recorded on #409): a background `ssh box &` in Git Bash or zsh on the tab's own console still takes over the tab. Known limit for the PR.
