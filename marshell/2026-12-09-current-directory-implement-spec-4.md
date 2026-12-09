@@ -112,3 +112,14 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
   1. `%` is refused everywhere, but deno decodes it only in `file:` URLs;
   2. nearest-wins lets a cache-shaped folder inside a real `node_modules` package name the wrong harness, a regression of round 3.
 - Each Minor fix keeps opening another Minor. The lead made round 4 the last fix round: the builder's second and final resume. Any later Minor goes to the end review, not another round.
+
+## #411 review round 1 (2026-12-09)
+- `marshell-reviewer` on `dd3987e1`: 1 Critical, 2 Important, 3 Minor.
+  - Critical: the gate types into a prompt line that already holds text, so Marshell's Enter runs it. A token holder's `/input` (`curl … | sh; `) or the person's half-typed `rm -rf ` gets executed.
+  - Important: WSL tabs pass the descendant and ssh rules unchecked; the first-prompt clamp drops the margin.
+  - Minor: an unreadable `wsl.exe` counts as "no ssh"; orphaned processes on the console drop out of `tree_in`; wall-clock times.
+  - The lock can't deadlock (the write is a channel send).
+- A fresh core-builder took fix round 1 with fail-closed fixes only. Critical: a per-session "input since the last attested C" flag, set by every write path including the gate's own, cleared only by an attested C; never send Ctrl+U.
+- Owner questions raised:
+  - should any live background descendant on the console refuse, not only ssh;
+  - Resume's typed line runs `cd <launch directory>`, which conflicts with the spec's current directory.
