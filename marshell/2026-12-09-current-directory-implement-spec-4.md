@@ -177,3 +177,15 @@ The owner asked, with screenshots, for future Changes features and a GitHub OAut
 - #447: Mark as viewed, synced with the pull request's Viewed state through `gh api graphql`, which fits 6r-4a's gh-only design.
 - #448: a file bar's ⋯ menu.
 - #449: GitHub OAuth sign-in and direct API use. It overlaps PLAN phase 10's 2026-11-28 redesign and departs from 6r-4a's "Marshell handles no token", so it needs grilling.
+
+## The claude.ai Project's research (2026-12-09)
+The owner saved three notes in `OneDrive\Projects\Marshell\`:
+- `2026-12-09-safe-typing-at-shell-prompts.md` (#411)
+- `2026-12-09-link-target-allow-list-441.md` (#441)
+- `2026-12-09-store-pwsh-test-timeout-439.md` (#439)
+
+What each settles:
+- **#411.** An attested A doesn't mean an empty edit buffer, in any shell. Pre-filled buffers (C-o, PSReadLine AcceptAndGetNext, zsh push-line and `print -z`), Vi command mode and continuation prompts all break it. Without bracketed paste, profile key handlers (PSReadLine SmartInsertQuote) rewrite typed keys. The note proposes a nonce-attested query key: a state query, held user input, a Marshell-bound accept, and for PowerShell an insert through `PSConsoleReadLine::Insert` from a one-shot file under `MARSHELL_HOME/run`.
+  - The lead held ruling 14 in the #411 fix round on 2026-12-09; PowerShell stays refused, pending the owner.
+- **#441.** On Windows, allow only a drive-absolute (`X:\`, `X:/`) or relative link target. Refuse anything starting with `\` or `/`, and an empty target. Volume GUID targets stay refused. Behaviour change for the PR: a `/x` target is refused on Windows. A mapped network drive is a separate product question.
+- **#439.** The likely cause is the test, which never answers ConPTY's `ESC[6n`, together with a pre-rewrite ConPTY when `conpty.dll` isn't beside `marshell-host.exe`. The fix answers it with `DSR_REPLY` in `watch_for_kid`, as `elevated.rs` does. Diagnose with a `seen` dump first.
