@@ -205,3 +205,15 @@ The owner froze #400: no new changes; the open tickets finish before the package
 - Owner, 2026-12-09: release on the night of 2026-12-10, from `main` after the #400 PR merges, which may be after 18:00. Everything open ships, #450 included. Reviews keep their full rounds; no lighter process.
 - Owner, 2026-12-09: the freeze lets in very small changes (wording-sized) and nothing bigger. The first, added to #414: the Files filter placeholder reads "Filter, or ? to search in repository" on a GitHub-connected checkout.
 - Owner, 2026-12-09 (question 31): a launched tab whose harness ran in zsh or fish gets no shell integration after the harness exits. It is a known limit for the release notes. #411 merges without "Feature (b) works"; that criterion moved to #450, together with replacing the TypedSince flag and the leftover first prompt that has no attested C.
+
+## The Project's second round (2026-12-09, evening)
+These are in `OneDrive\Projects\Marshell\`:
+- `Research safe typing at shell prompts\`: draft handlers for #450 (`marshell.{ps1,bash,zsh,fish}`, `cases.sh`). They go to #450's builder as unverified drafts.
+- `2026-12-09-review-434-422-second-opinion.md`, for the end review:
+  - 1.1: fish fd 9 can be re-read when `/bin/sh` is bash below 5.1. Widen the limit text, or make it a pipe.
+  - 1.2: replaying the tab's own output forges marks. A known-limit line.
+  - **3.1, medium:** in bash, D and the exit code now wait for the user's `PROMPT_COMMAND`, which #434 moved without naming it. The owner decides.
+  - 3.2: a WSL distro hostname kept as an ssh hint; `take_unattested` should use `local_host`.
+- `2026-12-09-400-live-check-script.md`, for the live checker.
+- `2026-12-10-next-alpha-draft.md`: release notes for 0.1.0-alpha.3.
+- `README.md`, `DEVELOPING.md`, `NOTES.md`, `README-0.png`, `README-1.png`: the owner's README overhaul request, with four questions in NOTES.
