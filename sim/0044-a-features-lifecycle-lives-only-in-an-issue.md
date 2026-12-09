@@ -15,3 +15,18 @@ opened: 2026-12-09
 - provenance: marshell, lead session (Opus 5.5), 2026-12-09; [page](../marshell/2026-12-09-current-directory-implement-spec-3.md).
 - observed: due at the first grilling after Marshell's DevOps manifest lands.
 - status: current
+
+## Attempt 2 (2026-12-09)
+- what: refinements of attempt 1's rule after PR #247's review (Doofess/claude-setup#248):
+  - the lead opens the manifest-only PR itself;
+  - a dropped slice's new entries are deleted, or become planned;
+  - "change a feature" joins the read trigger, so builders read their entry;
+  - a changed shipped feature keeps shipped, with a "being changed by" pointer;
+  - one manual sentence on the extra PRs, and a pin on the manual paragraph;
+  - the offer settles the format by research first, then cuts tickets per area.
+- why: PR #247's pre-merge rounds 3 and 4 left these cases open ([page](../claude-setup/2026-12-09-devops-manifest-rule.md)).
+- predicted: as attempt 1. In addition, the first spec in a project with a manifest yields exactly one manifest-only PR, marking a reworked shipped feature with a pointer, not as being built.
+- accepted: by the owner, 2026-12-09 ("i'll go with the recommended for all of them").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#248.
+- observed: due at the first spec in a project with a manifest.
+- status: current
