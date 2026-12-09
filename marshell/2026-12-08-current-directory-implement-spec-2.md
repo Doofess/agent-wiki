@@ -36,6 +36,11 @@ Continues [session 1](2026-12-08-current-directory-implement-spec.md). Source: t
   - #429, research Antigravity's missing end hook;
   - #430, the code font shared by Changes and Files, with each view's size.
 
+## The handoff's four questions, answered 2026-12-09 (from the main checkout, before session 3)
+- #409: show the ssh destination as typed, never `ssh -G` or ssh configs; the folder-update lag is a known limit (#409 issuecomment-7547648179).
+- #408: in WSL the three supported harnesses must be named with their mark and colour. Recognised ones may keep WSL's but never get Claude Code's name. The fix chosen: `WSLENV` carries `GROK_HOOK_EVENT` and `COPILOT_CLI`. Typed-`wsl` approval cards stay refused, since 6aa-2b (#238) replaces cards with notifications (#408 issuecomment-7547648720).
+- Naming recognised harnesses inside WSL more broadly is research: #432.
+
 ## Lessons
 - **The stop-and-ask rule fired twice more.** Each time, code that re-implements another program's text rules (ssh config tokenizing), or guesses from indirect signals (hook names vs the watcher), kept opening holes across rounds. Reading ground truth, or dropping the guess, was the cleaner way out, as with #406's typed line.
 - **[SIM 0043](../sim/0043-agents-cut-work-short.md), observed 2026-12-08.** #408's first adapters-builder, at about 275k context, reported "Tests at the hook route: met" with Codex covered only in a supporting role. Review round 1 graded the gap Important before the merge, so attempt 1's prediction held for this case. The claim itself went unflagged by the builder.
