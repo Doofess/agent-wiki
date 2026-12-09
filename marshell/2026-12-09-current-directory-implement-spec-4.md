@@ -227,3 +227,6 @@ These are in `OneDrive\Projects\Marshell\`:
 - 2026-12-09: #423 merged as `326d9c9b` after three rounds. Fresh agents took rounds 1 and 2, and the owner approved tokio `test-util` as a dev-dependency (question 42). #411 round 3 passed review, with two small items being fixed (keep the earliest recomputed first-mark time; an allow-list of POSIX shell program files). #437 fix round 1 (ruling 1) was resumed.
 - 2026-12-10: #411 merged as `d6e611df`. The merger saw `permissions.rs` `a_request_from_a_wsl_tab_marked_by_the_agents_hook_is_held` time out at 5 s; the lead reran it on the base and on the merge, and it passed every time (48 of 48, twice), so it was a cold WSL VM. #450 started in stages (1: core and PowerShell, then a report and stop; 2: bash; 3: zsh and fish; 4: docs). #441 started with the reason split (Network or Other) for #437.
 - Owner, 2026-12-10: question 43, two refusal sentences (Network or Other); question 44, a config folder under a volume mount point is a known limit; question 45, no cut-off: the release goes out when all queued work is done.
+
+## Pause for usage (2026-12-10)
+Usage reached 97% and resets at 15:00. The lead posted a full handoff on #400 (the latest comment): in-flight branches, the queue and the next steps. No new agents start until the reset.
