@@ -20,3 +20,8 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 
 ## Owner's ruling, 2026-12-09: a new conversation ends the old one
 - A harness that starts a new conversation in a tab whose last one hasn't ended ends the old one, and the new one becomes the tab's. This covers Codex's `/new`, `/clear` and `/resume`. Carried by #423, and recorded on that issue.
+- The same day, for Session History (recorded on #423): if Codex keeps each conversation separate and Marshell can read that, History shows two conversations. Otherwise it shows one conversation with a line where the new one began, and Resume picks the latest part. The History work goes with #431, the spec's other Session History ticket. A scout is checking how Codex stores them.
+- #422 ruling (recorded on #422): a hook's name holds through the watcher's first reading of the program the shell started (`bun`, `deno`, `node`). Raised by #408's round-4 reviewer.
+
+## #408 round 4
+- Review of `2ecc089b` found a Critical: distro hook entries had a bare `/bin/sh` command with the rest in `args`. Grok Build ignores `args`, so `sh` ran the hook's JSON payload as a script, and `$(…)` in prompts or file content ran before Grok's permission prompt (reproduced). Fix: one self-contained shell string per entry. A fresh adapters-builder took fix round 4 from `2ecc089b`.
