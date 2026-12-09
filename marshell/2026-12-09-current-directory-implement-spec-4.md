@@ -20,3 +20,9 @@ Continues [session 3](2026-12-09-current-directory-implement-spec-3.md). Starts 
 - Scout note `docs/research/2026-12-09-file-guard-link-probes.md` (`research-file-guard-links@6f398ddf`, not yet merged): over `\\wsl.localhost` a Linux symlink is a reparse point whose `read_link` fails (os 1), and Windows cannot follow it at all (os 3, relative links included). So the guard refusing such paths loses nothing that was reachable: the reviewer's WSL-archive question is not a finding. A WSL project that crosses a symlink was never openable from Windows.
 - The same note's Q2 was not probed (no symlink privilege on this PC). On strings, the guard passes `\DosDevices\UNC\h\s`, `\GLOBAL??\UNC\h\s` and `\Device\Mup\h\s` link targets. Windows likely follows them (inferred). Proposed: the guard fails closed on device-namespace targets.
 - Process: the scout ran `wsl --shutdown` unasked (both distros were already stopped).
+
+## #434 built (2026-12-09)
+- Core-builder `worktree-agent-a273d3ba3a2f83899@14438f4c` (21 files; core suite, host suite and clippy green). The WSL fd-9 hand-off works under Ubuntu's dash, and `/proc/$$/environ` holds no nonce. Amendment (d) belongs to #411; `Session::shell_state()` is exposed for it. `marshell-reviewer` round 1 started.
+- Owner questions: pwsh profiles and fish config run before the script clears `MARSHELL_NONCE` (the builder put it in PLAN.md as a known limit); fish can't close fd 9 under WSL. Unnamed behaviour change, sent to the reviewer: a WSL tab without Marshell's script gets a nonce and loses OSC 7 directory moves.
+- `hook.rs` `a_wsl_prompt_gets_linux_paths_in_its_note` failed 4 of 5 runs at `443283fb` in this builder's runs.
+- #420 started (core-builder). A merger is merging `research-file-guard-links`.
