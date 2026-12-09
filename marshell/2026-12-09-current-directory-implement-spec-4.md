@@ -166,3 +166,5 @@ The owner accepted every recommendation. Each is recorded on its issue.
   - 17: Resume's line uses the harness's last directory.
   - 14, 16 and 17 went to #411's fix round.
 - **Dogfood:** the screenshot case was added to #413.
+- The owner sent three questions to the claude.ai Project (2026-12-09): typing without bracketed paste (#411 ruling 14), internal-form link targets (#441), and the Store PowerShell test failure (#439). #441 waits for the Project's answer before it starts. The answer on question 1 goes to #411's next review round.
+- claude-setup PR #245 merged as `e22f769` before the lead's question A. The owner had already ruled, in the claude-setup session (pre-merge round 3), that claude-setup's own settings keep `disableClaudeAiConnectors`. The lead posted a correction on the PR; the merged state stands unless the owner rules again.
