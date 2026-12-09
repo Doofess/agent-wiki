@@ -217,3 +217,8 @@ These are in `OneDrive\Projects\Marshell\`:
 - `2026-12-09-400-live-check-script.md`, for the live checker.
 - `2026-12-10-next-alpha-draft.md`: release notes for 0.1.0-alpha.3.
 - `README.md`, `DEVELOPING.md`, `NOTES.md`, `README-0.png`, `README-1.png`: the owner's README overhaul request, with four questions in NOTES.
+- Owner, 2026-12-09, questions 32 to 38, the recommended answers:
+  - 32: bash marks go before the user hooks again, in the end review, together with the Project review items 1.1, 1.2 and 3.2.
+  - 33 to 36: the README overhaul is a separate draft PR to main, merged just before the tag. A docs-writer is on it.
+  - 37: the WSL nonce reaching Windows programs is a known limit, and #423 corrects `shell.rs:83` and `PLAN.md:3138`.
+  - 38: the lead removed the leftover `scratchpad/base-0389461a` worktree.
