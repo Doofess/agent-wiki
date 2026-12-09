@@ -203,3 +203,4 @@ The owner settled the scope of typing "once and for all":
 ## Scope freeze (2026-12-09)
 The owner froze #400: no new changes; the open tickets finish before the package planned for the evening of 2026-12-10.
 - Owner, 2026-12-09: release on the night of 2026-12-10, from `main` after the #400 PR merges, which may be after 18:00. Everything open ships, #450 included. Reviews keep their full rounds; no lighter process.
+- Owner, 2026-12-09: the freeze lets in very small changes (wording-sized) and nothing bigger. The first, added to #414: the Files filter placeholder reads "Filter, or ? to search in repository" on a GitHub-connected checkout.
