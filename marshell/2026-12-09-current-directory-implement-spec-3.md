@@ -81,3 +81,9 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 - Merged: #409 as `4a01b3e7`, #431 as `443283fb` (tip). #437 is filed: transcript links in three core files, from #431's sweep.
 - The handoff comment on #400 is issuecomment-7551773300. It holds the frontier (#420, #422, #410, #434, #437, #424 ready), the notes for briefs, the fixes before the PR, the live-check list and the known limits.
 - claude-setup PR #245 is in pre-merge round 2. The open question for the owner is whether to keep `disableClaudeAiConnectors` global: it also turns off Claude in Chrome's tab reading and the `/schedule` connector setup. The lead recommends dropping it from the template and from the PC's settings, and keeping the plugins and skills switches.
+
+## Session close (2026-12-09)
+- The owner ruled that `disableClaudeAiConnectors` leaves the claude-setup template and their global settings. Only `syncClaudeAiPlugins` and `syncClaudeAiSkills` stay global, and claude-setup's own project settings keep connectors off. The edits were made first by another session (`fcfa4a5`, its origin unclear), then kept.
+- claude-setup PR #245: rounds 1–4 are recorded (pending). Head `34049a97` was handed to the claude-setup lead session for round 5, the merge and the install.
+- claude-setup#246 (the DevOps manifest rule) merged as PR #247 (`f5ac1b7`) and is installed on the desktop PC.
+- Claude Code 2.1.340's description of the sync settings: only false is honoured; they are not read from a project's `.claude/settings.json`; at user level, synced items move to `.trash` at the next launch.
