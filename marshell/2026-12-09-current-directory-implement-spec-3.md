@@ -41,3 +41,8 @@ Continues [session 2](2026-12-08-current-directory-implement-spec-2.md). Source:
 
 ## Setup change, 2026-12-09 (owner's request)
 - The owner turned on a GitHub plugin in Claude Desktop and wants it kept out of the CLI. The lead set `disableClaudeAiConnectors: true` and `syncClaudeAiPlugins: false` in `~/.claude/settings.json` on this PC. The project already had both (`.claude/settings.json` and `settings.local.json`). Not yet in claude-setup's template, so the laptop lacks it.
+
+## Nonce research (2026-12-09)
+- Scout note `docs/research/2026-12-09-prompt-marker-nonce.md` (branch `research-prompt-marker-nonce@f0ab129a`, being merged). It recommends a per-tab nonce in `MARSHELL_NONCE` (plus `WSLENV`), which the script reads and then clears. Attested OSC 633 marks in VS Code's positional form (`A;<nonce>`, `C`, `D`, `E`, `P;Cwd=`); 633 rather than 133 because recordings strip 633. Local state comes only from attested marks. Rule: an ssh is in front when an interactive ssh is alive and the local shell is not at an attested prompt. #411 types only at an attested prompt. Limits: local same-user code can forge marks; a WSL child can read the nonce from `/proc/<ppid>/environ`; a builtin loop beside a background ssh; cmd gets none; Windows 10 before 22000 may echo it. Unproven: Ctrl+Z/`fg` under ConPTY, and zsh and fish.
+- Process: the scout copied upstream sources to `AppData\Local\Temp\scoutnonce\`, outside its sanctioned scratch folder. Cleanup was left to the owner.
+- The owner set up a claude.ai Claude Project connected to the repo for hard-problem research. Its first test is the same question (sent with `/send-to-project`), so the two answers can be compared.
