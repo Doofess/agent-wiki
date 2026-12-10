@@ -15,3 +15,12 @@ opened: 2026-12-04
 
 ## Seen in claude-setup, 2026-12-10 (no attempt yet)
 With four or five agents running claude-setup's suites at once (the retro batch, #273 to #278), runs failed that passed alone: a 5-second hook-timeout test (`test_a_long_command_stays_far_inside_the_hooks_timeout`, 0.8 s alone, in a 412 s run), a demo's 30-second second-turn wait (`tests/test_agent_hooks.py:2441`), and the mod's 60-second `bounds.test.tsx` test, each time beside another suite. Builder and merger reports, same day. claude-setup has no attempt on this root cause; marshell's attempt 1 does not reach it.
+
+## Attempt 2 (2026-12-10, claude-setup)
+- what: a whole-suite `python tests/run.py` takes a machine-wide OS file lock (freed when its holder dies), so two whole runs never overlap; `-p` runs and `--list` stay unlocked; a waiting run says so. Doofess/claude-setup#282, skill-writer. Matched here: the same root cause as marshell's attempt 1, in claude-setup's runner.
+- why: the claude-setup failures of 2026-12-10 recorded above.
+- predicted: in the next claude-setup batch with three or more builders, no whole-suite run fails a test that passes on a rerun. Cost to watch: builders' reports show waits before their whole suite.
+- accepted: by the owner, 2026-12-10 ("yes").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#282.
+- observed: due at the next claude-setup batch with three or more builders, once #282 lands.
+- status: current
