@@ -12,5 +12,8 @@ On 2026-12-10 #268's mod-dev ran `python tests/run.py` through `tail`; the run m
 - predicted: no builder report after #278 lands names a suite run whose output stayed empty.
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#278.
+- landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
 - observed: due after the next three builder sessions that run the whole suite, once #278 lands.
 - status: current
+
+Found the same day, before the landing: `tests/run.py` prints its whole report only at the end (`Doofess/claude-setup@ca2c1a6`, `tests/run.py` around line 172), so an unpiped run's output file also stays empty while it runs (#278's builder saw it). The pipe was not the cause; a runner progress line is offered to the owner as the next attempt.

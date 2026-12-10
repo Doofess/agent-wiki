@@ -70,5 +70,6 @@ opened: 2026-11-30
 - predicted: the next one-line new rule is checked for clashes before its brief, and its PR's review finds no rule-clash finding.
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#275.
+- landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
 - observed: due at the next one-line new rule after #275 lands.
 - status: current

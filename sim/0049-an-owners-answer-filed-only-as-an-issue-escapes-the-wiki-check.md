@@ -12,5 +12,6 @@ On 2026-12-10 the claude-setup lead offered the owner a DevOps manifest for clau
 - predicted: the next manifest offer in a project that already has such an issue is not made; the lead cites the issue.
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#274.
+- landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
 - observed: due at the next manifest offer after #274 lands.
 - status: current

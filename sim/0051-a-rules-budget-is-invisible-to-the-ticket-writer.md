@@ -12,5 +12,6 @@ On 2026-12-10 Doofess/claude-setup#259, filed from a Marshell session, asked for
 - predicted: the next ticket that grows `global/CLAUDE.md` names what moves out, and its builder does not stop on the budget.
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#277.
+- landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
 - observed: due at the next ticket that grows `global/CLAUDE.md`, once #277 lands.
 - status: current
