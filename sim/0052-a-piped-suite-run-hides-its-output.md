@@ -17,3 +17,12 @@ On 2026-12-10 #268's mod-dev ran `python tests/run.py` through `tail`; the run m
 - status: current
 
 Found the same day, before the landing: `tests/run.py` prints its whole report only at the end (`Doofess/claude-setup@ca2c1a6`, `tests/run.py` around line 172), so an unpiped run's output file also stays empty while it runs (#278's builder saw it). The pipe was not the cause; a runner progress line is offered to the owner as the next attempt.
+
+## Attempt 2 (2026-12-10, claude-setup)
+- what: `tests/run.py` writes a flushed progress line to stderr as each unit finishes; the report and counts line stay last. Doofess/claude-setup#281, skill-writer. Attempt 1's unpiped note stays: a pipe through `tail` would hide these lines again.
+- why: the corrected cause above: the runner printed nothing until it ended.
+- predicted: the next builder or merger whose whole-suite run moves to the background reads progress from its output file before the run ends, and no report names an empty output file.
+- accepted: by the owner, 2026-12-10 ("recommended on all").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#281.
+- observed: due at the next whole-suite run that moves to the background, once #281 lands.
+- status: current
