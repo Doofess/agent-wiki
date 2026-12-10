@@ -38,5 +38,5 @@ opened: 2026-12-04
 - predicted: the next three claude-setup builder sessions after it lands edit no repo file by script.
 - accepted: by the owner, 2026-12-09 ("do B aswee").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#256.
-- observed: due after the third claude-setup builder session once #256 lands.
-- status: current
+- observed: 2026-12-10, failed. #256 landed in `Doofess/claude-setup@f4cbf9b`; the third builder session after it, statusbar-dev on #262 (branch `worktree-agent-ac717c3155c43d27b`, head `4cca121`), appended its `devops-manifest.toml` entries with a shell heredoc and reported it as friction. No lint was skipped (`check_edit.py` checks no `.toml`), but the rule lost again to the bypass-mode note. The first two sessions (#259's skill-writer, #261's skill-writer) were not checked for scripted edits.
+- status: failed
