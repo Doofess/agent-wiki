@@ -40,3 +40,12 @@ opened: 2026-12-04
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#256.
 - observed: 2026-12-10, failed. #256 landed in `Doofess/claude-setup@f4cbf9b`; the third builder session after it, statusbar-dev on #262 (branch `worktree-agent-ac717c3155c43d27b`, head `4cca121`), appended its `devops-manifest.toml` entries with a shell heredoc and reported it as friction. No lint was skipped (`check_edit.py` checks no `.toml`), but the rule lost again to the bypass-mode note. The first two sessions (#259's skill-writer, #261's skill-writer) were not checked for scripted edits.
 - status: failed
+
+## Attempt 5 (2026-12-10, claude-setup)
+- what: one line in the `chief-of-staff` skill's builder-brief step (`skills/chief-of-staff/roster-routing.md`, Step check): every brief to a builder says to change files with Edit or Write only, never a heredoc, sed or script. Doofess/claude-setup#270, skill-writer.
+- why: attempt 4 failed on 2026-12-10 (#262's statusbar-dev wrote by heredoc); the agent-file line loses to the bypass-mode note, and the brief sits next to the task.
+- predicted: the next three builder sessions whose brief carries the line edit no repo file by script. The lead added the line by hand to #263's and #264's briefs on 2026-12-10, before the attempt was accepted; both reported editing with Edit.
+- accepted: by the owner, 2026-12-10 ("yes on all").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#270.
+- observed: due after the third builder session whose brief carries the line, once #270 lands.
+- status: current
