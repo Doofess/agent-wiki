@@ -93,3 +93,10 @@ The lead grilled six questions in chat, and the owner accepted every recommendat
   - In round 4 (5 nits) the owner chose to merge.
 - Merged as `Doofess/claude-setup@f4cbf9b` and installed; every check passed. #258 holds the merger's conflict edits, open cases in large work, and five wording nits.
 - No builder in the #255 or #256 sessions edited a file by script, the first of the three sessions SIM 0033 attempt 4 waits for, though the line only landed with this PR. One whole-suite run had a timing flake in `CaptureScriptTest.test_a_kept_second_prompt_demo_keeps_its_turn_marker` (passed on rerun).
+
+## 2026-12-10: the owner accepts a manifest for claude-setup
+Offered by the lead after #259 landed (`Doofess/claude-setup@8dd9ede`). The owner accepted, with the lead's recommendations:
+1. claude-setup gets a DevOps manifest.
+2. One format pick serves claude-setup and marshell#436, filed under `shared/`.
+3. Six tickets: one creates the file and writes its path and route (`skill-writer`), then one fill ticket per area (statusbar-dev, mod-dev, installer-dev, skill-writer, docs-writer), chained by "Blocked by"; the last carries the end-to-end check. #254 stays held until this manifest exists.
+4. The format research starts now, beside marshell #400; the pick goes to the owner before any ticket is filed.
