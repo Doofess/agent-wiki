@@ -22,5 +22,6 @@ With four or five agents running claude-setup's suites at once (the retro batch,
 - predicted: in the next claude-setup batch with three or more builders, no whole-suite run fails a test that passes on a rerun. Cost to watch: builders' reports show waits before their whole suite.
 - accepted: by the owner, 2026-12-10 ("yes").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#282.
+- landed: 2026-12-10, `Doofess/claude-setup@f9320bc` (PR #283, two review rounds: round 1 took the lock before discovery, repeated the waiting line every 60 s with no give-up, and kept forked workers from sharing it); `install.ps1` ran from main the same day.
 - observed: due at the next claude-setup batch with three or more builders, once #282 lands.
 - status: current

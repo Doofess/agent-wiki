@@ -24,5 +24,6 @@ Found the same day, before the landing: `tests/run.py` prints its whole report o
 - predicted: the next builder or merger whose whole-suite run moves to the background reads progress from its output file before the run ends, and no report names an empty output file.
 - accepted: by the owner, 2026-12-10 ("recommended on all").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#281.
+- landed: 2026-12-10, `Doofess/claude-setup@f9320bc` (PR #283, two review rounds: round 1 made the line throttle-proof under load in tests); `install.ps1` ran from main the same day.
 - observed: due at the next whole-suite run that moves to the background, once #281 lands.
 - status: current
