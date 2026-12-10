@@ -58,6 +58,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0050 a paused builder's unchanged worktree is removed](sim/0050-a-paused-builders-unchanged-worktree-is-removed.md): #259's first builder could not be resumed, 2026-12-10; attempt 1, #276.
 - [0051 a rules budget is invisible to the ticket writer](sim/0051-a-rules-budget-is-invisible-to-the-ticket-writer.md): #259 filed 125 bytes over budget, 2026-12-10; attempt 1, #277.
 - [0052 a piped suite run hides its output](sim/0052-a-piped-suite-run-hides-its-output.md): #268's backgrounded run stayed empty, 2026-12-10; attempt 1, #278.
+- [0053 a hook's advice reads as an error](sim/0053-a-hooks-advice-to-an-agent-reads-as-an-error.md): check-edit's rustfmt advice labelled "reported a problem", 2026-12-10; attempt 1, marshell#480.
 
 ## Shared
 
