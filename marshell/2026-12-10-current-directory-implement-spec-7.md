@@ -34,3 +34,24 @@ Continues [session 6](2026-12-10-current-directory-implement-spec-6.md) from its
 ## Lessons
 - A workflow can't resume an agent with SendMessage, so each fix round is a fresh builder that merges the previous round's branch. Flow allows that when a resume isn't possible.
 - A research note written on this PC can carry the account name in a path. Check each note before it merges, not only the Project's notes.
+
+## Later (2026-12-10, after 16:00)
+- Workflow 1 finished:
+  - Merged: #458 `2b153251`, #432's probe `f13bf760`, the Grok note squashed `0a735bb3`.
+  - #441's fix round (`worktree-wf_2a2e4a1f-fd0-3`, `d89c0036`) stopped on a builder question.
+  - #450 stage 1 review: 3 Important, 6 Minor (#450, issuecomment-7588748114). One Minor: the PowerShell tests write the developer's real PSReadLine history.
+- #459 review: design sound, plus two tests to add. Its fix round runs by a fresh core-builder. Owner: same-line native codes stay reported; `$PSNativeCommandUseErrorActionPreference` is #473.
+- #472 (dogfood): background-woken turns make the Done sound. Owner: such a turn marks the tab unread, silently. Scout note `research-woken-turn` `e059aa53`: no hook field names the trigger, and the probe needs a sign-in.
+- #438 widened to six flakes.
+- OneDrive check: 5 read-only checkers over 25 notes and 32 screenshots found about 40 gaps. Owner accepted every recommendation:
+  - Cursor CLI gets Copy too.
+  - #449: opt out of expiring tokens before 2027-01-05; sign-out revokes.
+  - #457: a Copy-only Ctrl+C exception, Paste per #421, screen-reader keys reserved.
+  - The diff design goes to #463's grilling.
+  - The four wants from "What Is Marshell" go to IDEAS.
+  - #450's five questions answered; 10b revised to the ticket's own rule (bind only free or Marshell's chords).
+  - Live-check blockers: test-only coverage for WSL writes, zsh and fish installed with the owner, Windows 10 untested.
+  - Project notes committed, names removed.
+  - SIM 0046.
+- Workflow 2 (`marshell-400-rust-2`, `wf_f73d6ba1-da5`): #450 stage 1 fix rounds with review (no merge); #441's ruling, review, merge.
+- Lesson: a builder that writes tests against real pwsh can leak into the developer's real history. The review caught it. A probe's side effects belong in every builder brief that touches shells.
