@@ -54,6 +54,10 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0046 the lead hands the owner a command in the wrong shell's syntax](sim/0046-the-lead-hands-the-owner-a-command-in-the-wrong-shell.md): a PowerShell command given for `!`, which runs Git Bash here (2026-12-08); attempt 1 (one global line, claude-setup#259) accepted 2026-12-10.
 - [0047 a reviewer has no sanctioned way to prove a test guards its line](sim/0047-a-reviewer-cannot-prove-a-test-guards-its-line.md): #459 re-review copied the tree with cp after git archive was refused; accepted once, 2026-12-10; no attempt yet.
 - [0048 a background command reports done while its child is still running](sim/0048-a-background-command-reports-done-before-its-child.md): a cargo-lock wrapper still compiling after the completed notice, 2026-12-10; no attempt yet.
+- [0049 an owner's answer filed only as an issue escapes the lead's wiki check](sim/0049-an-owners-answer-filed-only-as-an-issue-escapes-the-wiki-check.md): a manifest offered twice (claude-setup#250), 2026-12-10; attempt 1, #274.
+- [0050 a paused builder's unchanged worktree is removed](sim/0050-a-paused-builders-unchanged-worktree-is-removed.md): #259's first builder could not be resumed, 2026-12-10; attempt 1, #276.
+- [0051 a rules budget is invisible to the ticket writer](sim/0051-a-rules-budget-is-invisible-to-the-ticket-writer.md): #259 filed 125 bytes over budget, 2026-12-10; attempt 1, #277.
+- [0052 a piped suite run hides its output](sim/0052-a-piped-suite-run-hides-its-output.md): #268's backgrounded run stayed empty, 2026-12-10; attempt 1, #278.
 
 ## Shared
 

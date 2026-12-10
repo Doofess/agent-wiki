@@ -23,3 +23,12 @@ opened: 2026-11-29
 - status: current
 
 ---
+
+## Attempt 3 (2026-12-10, claude-setup)
+- what: each builder's base step resets a fresh worktree to its integration branch unconditionally and checks HEAD equals the tip; the ancestry check stays for resumes. Five files in `.claude/agents/`. Doofess/claude-setup#273, skill-writer.
+- why: matched here: the worktree starts at the lead's HEAD, which may be another integration branch. On 2026-12-10 the lead's checkout was on `devops-manifest-250` (descended from main) when #270's builder started; the ancestry check against `brief-edit-line-270` would have passed and kept the manifest commits. Only a reset the lead wrote into the brief stopped it.
+- predicted: the next builder spawned while the lead's checkout is on another branch reports a base equal to its own integration tip, with no reset in its brief.
+- accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#273.
+- observed: due at the next builder spawned while the lead's checkout is on another branch, once #273 lands.
+- status: current

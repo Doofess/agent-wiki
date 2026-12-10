@@ -1,0 +1,16 @@
+---
+id: 0052
+name: a piped suite run hides its output until it ends
+opened: 2026-12-10
+---
+
+On 2026-12-10 #268's mod-dev ran `python tests/run.py` through `tail`; the run moved to the background at 180 s, and its output file stayed empty until it ended, so the builder waited blind.
+
+## Attempt 1 (2026-12-10, claude-setup)
+- what: each claude-setup builder file's whole-suite step runs `python tests/run.py` unpiped (the runner ends with its counts line); the merger's and test-runner's too if they run it. Doofess/claude-setup#278, skill-writer.
+- why: the 2026-12-10 event above.
+- predicted: no builder report after #278 lands names a suite run whose output stayed empty.
+- accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#278.
+- observed: due after the next three builder sessions that run the whole suite, once #278 lands.
+- status: current

@@ -63,3 +63,12 @@ opened: 2026-11-30
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#255.
 - observed: due at the next rule PR built after a case pass.
 - status: current
+
+## Attempt 6 (2026-12-10, claude-setup)
+- what: the case pass's skip (`skills/chief-of-staff/case-pass.md`, When) covers a fix or rewording of existing text only; a new rule line, even one, gets at least the clash question. Doofess/claude-setup#275, skill-writer.
+- why: on 2026-12-10 the lead skipped the pass for #270, a new one-line rule; its wording clashed with every builder file's exceptions, and PR #271 took two review rounds to narrow it (rounds 1 and 2, same finding). Attempt 5's observation is still due: #270 was not built after a case pass.
+- predicted: the next one-line new rule is checked for clashes before its brief, and its PR's review finds no rule-clash finding.
+- accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#275.
+- observed: due at the next one-line new rule after #275 lands.
+- status: current
