@@ -52,13 +52,17 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0044 a feature's lifecycle lives only in an issue](sim/0044-a-features-lifecycle-lives-only-in-an-issue.md): a lead proposed work on a feature being removed (#435 vs #238); a DevOps manifest as a global rule (claude-setup#246, marshell#436), 2026-12-09.
 - [0045 a probe lets a package runner fetch and run](sim/0045-a-probe-lets-a-package-runner-fetch-and-run.md): bun downloaded and ran `a.js@0.0.1` during #422's review; probe rule in ticket-loop, reviewer and scout (marshell#444), 2026-12-09.
 - [0046 the lead hands the owner a command in the wrong shell's syntax](sim/0046-the-lead-hands-the-owner-a-command-in-the-wrong-shell.md): a PowerShell command given for `!`, which runs Git Bash here (2026-12-08); attempt 1 (one global line, claude-setup#259) accepted 2026-12-10.
-- [0047 a reviewer has no sanctioned way to prove a test guards its line](sim/0047-a-reviewer-cannot-prove-a-test-guards-its-line.md): #459 re-review copied the tree with cp after git archive was refused; accepted once, 2026-12-10; no attempt yet.
+- [0047 a reviewer has no sanctioned way to prove a test guards its line](sim/0047-a-reviewer-cannot-prove-a-test-guards-its-line.md): #459 re-review copied the tree with cp after git archive was refused; accepted once, 2026-12-10; builders' base copies too; attempt 1, marshell#484.
 - [0048 a background command reports done while its child is still running](sim/0048-a-background-command-reports-done-before-its-child.md): a cargo-lock wrapper still compiling after the completed notice, 2026-12-10; no attempt yet.
 - [0049 an owner's answer filed only as an issue escapes the lead's wiki check](sim/0049-an-owners-answer-filed-only-as-an-issue-escapes-the-wiki-check.md): a manifest offered twice (claude-setup#250), 2026-12-10; attempt 1, #274.
 - [0050 a paused builder's unchanged worktree is removed](sim/0050-a-paused-builders-unchanged-worktree-is-removed.md): #259's first builder could not be resumed, 2026-12-10; attempt 1, #276.
 - [0051 a rules budget is invisible to the ticket writer](sim/0051-a-rules-budget-is-invisible-to-the-ticket-writer.md): #259 filed 125 bytes over budget, 2026-12-10; attempt 1, #277.
 - [0052 a piped suite run hides its output](sim/0052-a-piped-suite-run-hides-its-output.md): #268's backgrounded run stayed empty, 2026-12-10; attempt 1, #278.
 - [0053 a hook's advice reads as an error](sim/0053-a-hooks-advice-to-an-agent-reads-as-an-error.md): check-edit's rustfmt advice labelled "reported a problem", 2026-12-10; attempt 1, marshell#480.
+- [0054 a high-risk review gate lives only in the lead's head](sim/0054-a-high-risk-review-gate-lives-only-in-the-leads-head.md): #458 merged without marshell-reviewer, 2026-12-10; attempt 1, marshell#481.
+- [0055 the lead hand-writes each workflow](sim/0055-the-lead-hand-writes-each-workflow.md): three ad hoc scripts, two stops on non-blocking questions, 2026-12-10; attempt 1, marshell#482.
+- [0056 tests assume an idle PC](sim/0056-tests-assume-an-idle-pc.md): five more load flakes after #438, each re-judged by a builder, 2026-12-10; attempt 1, marshell#483.
+- [0057 a silent check leaves no result line](sim/0057-a-silent-check-leaves-no-result-line.md): check:generated printed nothing for the merger to quote, 2026-12-10; attempt 1, marshell#485.
 
 ## Shared
 

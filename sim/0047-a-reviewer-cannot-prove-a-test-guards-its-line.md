@@ -11,3 +11,14 @@ CLAUDE.md (Tools, "The guards") says not to reach a refused end another way. The
 Possible changes, not yet offered:
 - The builder's report proves each test red with its line removed, quoting the failing run, as AGENTS.md's "a test that fails without the fix" asks. The reviewer then checks the quotes, not the mutation.
 - The reviewer gets one sanctioned scratch copy with its own `target`, cleaned up afterwards.
+
+More evidence, 2026-12-10 (session 7): #460's builder made the scratch branch `check-base-460`, and #450's builder a scratch worktree `base-check`, to run tests on the base commit. The guards refused their cleanup, so both went to the owner.
+
+## Attempt 1 (2026-12-11, marshell)
+- what: a project script, `node scripts/agent/with-base.mjs <commit> -- <command>`, that checks a commit out as a detached worktree in the agent's own scratch, with its own `target`, runs one command and removes it, allowed by the git guards. `ticket-loop` and `marshell-reviewer` point at it. Doofess/marshell#484, setup writer, after #400. The match: the same root cause, no sanctioned base copy, now seen in builders too.
+- why: the events above.
+- predicted: no agent makes a scratch branch, worktree or hand copy for a base run, and no cleanup reaches the owner.
+- accepted: by the owner, 2026-12-11 ("recommended", at the retro of #400 session 7).
+- provenance: marshell, lead session 7 of #400, Opus 5.5, `/mattpocock-skills:retro`.
+- observed: due at the first ticket after #484 lands whose builder or reviewer shows a test red without its fix.
+- status: current
