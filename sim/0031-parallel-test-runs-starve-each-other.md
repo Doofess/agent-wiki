@@ -12,3 +12,6 @@ opened: 2026-12-04
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@da52e96a, issue #296.
 - observed: 2026-12-07, spec #353 (more than three builders over two days). The prediction held for `pnpm test`: no builder report showed a Vitest timeout that passed on a rerun (#359: 8942 passed; #360: 8918 passed). A cargo-side variant appeared instead. During PR #380's local run on 2026-12-07, 80 `github_api.rs` tests failed with "Git took too long" while other agents' cargo work ran, and CI passed the same head. The lock serialises cargo, so the load likely came from other processes' git and IO, not from a second suite. Unproven. See [2026-12-07 harnesses implement-spec](../marshell/2026-12-07-harnesses-implement-spec.md).
 - status: current
+
+## Seen in claude-setup, 2026-12-10 (no attempt yet)
+With four or five agents running claude-setup's suites at once (the retro batch, #273 to #278), runs failed that passed alone: a 5-second hook-timeout test (`test_a_long_command_stays_far_inside_the_hooks_timeout`, 0.8 s alone, in a 412 s run), a demo's 30-second second-turn wait (`tests/test_agent_hooks.py:2441`), and the mod's 60-second `bounds.test.tsx` test, each time beside another suite. Builder and merger reports, same day. claude-setup has no attempt on this root cause; marshell's attempt 1 does not reach it.
