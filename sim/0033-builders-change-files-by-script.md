@@ -47,5 +47,6 @@ opened: 2026-12-04
 - predicted: the next three builder sessions whose brief carries the line edit no repo file by script. The lead added the line by hand to #263's and #264's briefs on 2026-12-10, before the attempt was accepted; neither reported a scripted edit (their transcripts were not checked).
 - accepted: by the owner, 2026-12-10 ("yes on all").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#270.
+- landed: 2026-12-10, `Doofess/claude-setup@d61dabe` (PR #271, three review rounds: rounds 1 and 2 narrowed the line to "hand-written text", so generated files and `git rm`/`git mv` stay as each agent file says); `install.ps1` ran from main the same day.
 - observed: due after the third builder session whose brief carries the line, once #270 lands.
 - status: current
