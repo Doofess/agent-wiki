@@ -100,3 +100,5 @@ Offered by the lead after #259 landed (`Doofess/claude-setup@8dd9ede`). The owne
 2. One format pick serves claude-setup and marshell#436, filed under `shared/`.
 3. Six tickets: one creates the file and writes its path and route (`skill-writer`), then one fill ticket per area (statusbar-dev, mod-dev, installer-dev, skill-writer, docs-writer), chained by "Blocked by"; the last carries the end-to-end check. #254 stays held until this manifest exists.
 4. The format research starts now, beside marshell #400; the pick goes to the owner before any ticket is filed.
+
+Correction, same day: the owner had already decided on 2026-12-09 that claude-setup gets its own manifest (Doofess/claude-setup#250); the lead missed it when offering. #250 is the parent; the format decisions are on it, and the six tickets are #261 (skill-writer: file, schema, test, path, route), then #262 to #266 (statusbar-dev, mod-dev, installer-dev, skill-writer, docs-writer), each blocked by the one before, on the integration branch `devops-manifest-250`.

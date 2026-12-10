@@ -16,7 +16,7 @@ A research subagent of the claude-setup lead read the primary sources listed bel
 - **Status mapping** (the subagent's reading): Unleash's five stages (Define, Develop, Production, Cleanup, Archived) match the rule's five one to one. Backstage `spec.lifecycle` is a free string with experimental, production and deprecated as its examples.
 - **Ranked runners-up:** the same shape in YAML (PyYAML is YAML 1.1 and not built in; `serde_yaml` is archived since 2024-03-25); Backstage `catalog-info.yaml` with a custom `kind: Feature` (the only cross-organisation descriptor with lifecycle and owner, but no Feature kind, four wrapper keys per entry, and a name that collides with a real Backstage's discovery); a Markdown table (no schema). Rejected: KEP `kep.yaml` (one file per proposal), OpenTelemetry gate metadata, Unleash and LaunchDarkly (server-side only), OpenFeature `flags.json` (work in progress, no lifecycle), ADR and changelogs (logs, not a register), OpenSLO and OAM (other domains).
 
-The owner's pick: not yet made (2026-12-10).
+The owner's pick, 2026-12-10: the recommendation, at the repo root; a removed feature always carries `replaced_by` (`"nothing"` allowed); claude-setup's test validates with the standard library only; marshell#436 takes the same format. Recorded on Doofess/claude-setup#250 (comment of 2026-12-10).
 
 ## Sources (read 2026-12-10)
 

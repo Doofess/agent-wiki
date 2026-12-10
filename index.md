@@ -57,7 +57,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 
 ## Shared
 
-- [DevOps manifest format](shared/devops-manifest-format.md): the file format for claude-setup's and marshell#436's manifests; 2026-12-10 research recommends `devops-manifest.toml` with a JSON Schema; the owner's pick pending.
+- [DevOps manifest format](shared/devops-manifest-format.md): the file format for claude-setup's and marshell#436's manifests; 2026-12-10 research recommends `devops-manifest.toml` with a JSON Schema; the owner picked it on 2026-12-10.
 - [SIM design history](shared/sim-design-history.md): the paper (arXiv 2611.18856) against our implementation, and the user's 2026-12-01 decisions: one flat `sim/`, read all, accepted attempts only, observed at the predicted event.
 - [Syncing the setup through OneDrive](shared/onedrive-sync.md): what syncs between the PCs through OneDrive\Claude (this setup's shared auto-memory, keybindings) and what stays on git, with the 2026-12-01 facts and decisions.
 - [Agent workflow rollout](shared/agent-workflow-rollout.md): the order projects get the new setup, and why (2026-11-29).
