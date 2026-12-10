@@ -14,6 +14,7 @@ The owner accepted opening this record on 2026-12-10. No change has been offered
 - wording (2026-12-10): the issue's line broke the 4096-byte budget of `tests/test_global_rules.py`; the owner chose a 97-byte line, "On Windows, `!` runs Git Bash: hand the user POSIX syntax or `pwsh -NoProfile -Command '...'`", and the deletion of the redundant `pre-merge-review` line under `## Matt Pocock's skills` ([decisions comment](https://github.com/Doofess/claude-setup/issues/259#issuecomment-7589298528)).
 - predicted: the next command a lead hands the user for `!` is POSIX, or wrapped in `pwsh`, and runs as written.
 - accepted: by the user, 2026-12-10.
+- landed: 2026-12-10, `Doofess/claude-setup@8dd9ede` (PR #260, one review round, no findings); `install.ps1` ran from main the same day.
 - provenance: marshell #400 session 7, lead (Opus 5.5).
 - observed: due at the first `!` command a lead suggests after claude-setup#259 merges and `install.ps1` runs.
 - status: current.
