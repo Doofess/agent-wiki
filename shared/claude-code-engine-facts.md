@@ -130,6 +130,12 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **Worktree removed:** the resume is refused ("its worktree no longer exists, and the fallback directory is not covered by the session's isolation fences"). The agent never runs in the main checkout.
 - **Read from the binary, not probed:** a worktree the engine cleaned up itself (an agent that changed nothing) resumes with no worktree. A lead that itself sits in a worktree falls back to its fences with a log line.
 
+### Superseded in part (2.1.341, probed 2026-12-10 by engine-scout, source: [notes](notes/claude-code/2026-12-10-agent-worktree-removal-and-resume.md))
+
+- **Resume after removal:** the 2.1.332 "refused" claim above no longer holds for a worktree the engine removed itself. SendMessage succeeds, and the resumed agent runs in the lead's own checkout (its `pwd` and toplevel the main repo root, branch `main` there). Seen live the same day: #259's first skill-writer, resumed, reported the lead's checkout and stopped at its resume check.
+- **What counts as unchanged:** removed after doing nothing, or after `reset --hard` back to an ancestor of the start commit. Kept after a reset to a commit outside the start's history, a new merge commit, an untracked file, or an uncommitted edit. Exact git commands not readable (stripped binary).
+- **Consequence:** before resuming a stopped builder, check `git worktree list`; a missing worktree takes a fresh builder (Doofess/claude-setup#276).
+
 ## dontAsk and Agent (2.1.332, 2026-11-30; observed by engine-scout probe, flag read from the binary by skill-writer)
 
 - **dontAsk does not refuse Agent:** in a `claude -p --permission-mode dontAsk --allowedTools ...` session, an unlisted Agent call ran. Read, Grep, Glob and Edit were refused.
