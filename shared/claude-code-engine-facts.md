@@ -165,6 +165,14 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - **A stopped background agent can't be resumed:** SendMessage to it returns "was stopped and was not resumed"; its committed work stays in its worktree, and a fresh agent can continue from its branch.
 - **Refined, 2026-12-01 (omnichannel-platform #269 live proof):** subagents get the lead's instructions as loaded when the session started, not the file on disk: after `CLAUDE.md` changed on the checked-out branch mid-session, a new `database` agent still saw the old roster text, while the hooks (read from disk) enforced the new areas. A session restart refreshes the instructions agents see.
 
+## LSP entries: fields, winner, didSave, one root (2.1.345, probed 2026-12-11 by engine-scout, source: [notes](notes/claude-code/2026-12-11-lsp-config-fields-and-behaviour.md))
+- **One server per entry per session, with one root** (the session cwd or `workspaceFolder`). Files in other worktrees are opened by absolute URI, and `didChangeWorkspaceFolders` is never sent. This refines the 2026-12-01 section above.
+- **Passing through:** `initializationOptions` reaches `initialize` unchanged, `env` reaches the server process, and `settings` goes out through `didChangeConfiguration`.
+- **Same extension:** the first plugin loaded wins, and the loser never starts (WARN). An invalid `.lsp.json` logs an ERROR, and one bad entry drops the whole file.
+- **After an Edit:** the client sends `didChange` and then `didSave`.
+- **Restarts:** there is no idle shutdown. A crashed server respawns on the next request, and `maxRestarts: 2` did not cap five respawns.
+- What this means for memory caps: [language server memory knobs](language-server-memory-knobs.md).
+
 ## Artifacts become an MCP server (2.1.335, observed 2026-12-03 by marshell's lead session)
 - **Claude Code 2.1.335 serves artifacts through an MCP server, `claude-artifacts`, in place of the built-in `Artifact` tool.** The binary was installed at 15:45 (+02:00) on 2026-12-03, and both running `claude` processes restarted on it at 15:46. The marshell lead session started on 2.1.333 on 2026-12-01 and had the built-in `Artifact` tool and no `mcp__` tools. After the restart it listed 7 `mcp__claude-artifacts__*` tools plus 34 deferred ones, and the harness said `Artifact` had been "replaced in this session by the tools of the MCP server 'claude-artifacts'".
 - **The server comes from Claude Code itself:** `claude mcp get claude-artifacts`, run under 2.1.335 on 2026-12-03, answered "No MCP server named claude-artifacts", so no user, project or local config adds it.

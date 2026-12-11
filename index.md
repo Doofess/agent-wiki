@@ -70,6 +70,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [SIM design history](shared/sim-design-history.md): the paper (arXiv 2611.18856) against our implementation, and the user's 2026-12-01 decisions: one flat `sim/`, read all, accepted attempts only, observed at the predicted event.
 - [Syncing the setup through OneDrive](shared/onedrive-sync.md): what syncs between the PCs through OneDrive\Claude (this setup's shared auto-memory, keybindings) and what stays on git, with the 2026-12-01 facts and decisions.
 - [Agent workflow rollout](shared/agent-workflow-rollout.md): the order projects get the new setup, and why (2026-11-29).
+- [Language server memory knobs](shared/language-server-memory-knobs.md): claude-setup#232's outside comment checked on 2026-12-11; which LSP caps work (GOMEMLIMIT, rust-analyzer checkOnSave/cachePriming/files.exclude) and which don't (maxTsServerMemory on native tsc, lru.capacity, maxRestarts).
 - [Claude Code engine facts](shared/claude-code-engine-facts.md): engine behaviour proven by probes, with version and date (subagents, skills, project config, mod surfaces, the auto-compact window).
 - [agy image generation on Google AI Plus](shared/agy-image-generation.md): whether the Antigravity CLI can make images for the designer, with research and a one-image probe that failed with HTTP 500 on 2026-12-04.
 - [Desktop health baseline](shared/desktop-health-2026-10.md): the desktop PC's 2026-10-09 health pass, its open items and what was changed.
