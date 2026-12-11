@@ -12,3 +12,12 @@ opened: 2026-12-04
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@da52e96a.
 - observed: 2026-12-07, held (found by the 2026-12-08 sweep). PR Doofess/marshell#367 (spec #353) merged as 9cb10a36. The lead ran `cargo clean --profile dev --manifest-path C:/dev/Airport/Cargo.toml`, which printed "Removed 2186 files, 3.0GiB total" (transcript `C--dev-Airport--claude-worktrees-harnesses-353/303955e4-….jsonl`). On 2026-12-08, `C:\dev\Airport\target` holds 7.0 GB. Since efa0fab1, `marshell-ship` offers the clean for the owner's OK instead of running it unasked.
 - status: current
+
+## Attempt 2 (2026-12-11, marshell)
+- what: the `merger` agent file (`.claude/agents/merger.md`) gains a step. After a ticket's branch merges and the integration branch is pushed, it runs `cargo clean --manifest-path <that builder's worktree>/Cargo.toml` and quotes cargo's "Removed ... total" line. The worktree itself stays until the PR merges, as `CLAUDE.md` (Flow) says. Built by `setup-writer` on a `fix-` branch from `main`. Matched to this record: the root cause is the same, build output that nothing cleans, but in a place attempt 1 doesn't reach.
+- why: on 2026-12-11, during #400 session 8, drive C filled to 0 bytes and stopped two builders mid-run. Each agent worktree kept its own `target` (a shared target breaks tests), at 30–85 GB each, across 33 worktrees. The lead's `cargo clean` in 31 idle worktrees and the main checkout freed about 950 GB. Attempt 1 cleans only the main checkout, and only after a spec merges, while a long spec makes dozens of worktrees first.
+- predicted: during the next spec, `C:` never falls below 200 GB free, and each merger report quotes a "Removed ... total" line for the merged branch's worktree.
+- accepted: yes, by the user, 2026-12-11 ("recommended on all").
+- provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@02cc0990.
+- observed: due at the next spec's first three merges.
+- status: current
