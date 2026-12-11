@@ -27,3 +27,28 @@ Continues [session 7](2026-12-10-current-directory-implement-spec-7.md). Session
 ## Lessons
 - A session that ends without a handoff leaves its merges unpushed and its frontier only in git. Post the state on the spec issue after each merge, not only at the end.
 - The owner asked for the rename on 2026-12-05, but #333 sat at needs-triage, so the request was lost. An owner's naming request is a glossary decision: record it as a ruling when it is made, not only as an issue.
+
+## Progress, 2026-12-12 (session 8, continued)
+
+- Merged into `current-directory-400`:
+  - #502 (`64c78193`)
+  - #437 (`258a5249`), and its follow-up deadline round (`c481a105`)
+  - #504 (`3daa0ef2`)
+  - #507 (`7895c70e`)
+  - #464 (`9e9119e7`)
+  - #442 (`3bd1cb44`)
+- Filed:
+  - #503 and #504: hook-cwd readers that follow `.git` and references through links.
+  - #505, widened: the file guard reads `..` and trailing dots and spaces as Windows does.
+  - #506: references refusal copy.
+  - #507: `run_wsl` leaves `wsl.exe` running.
+  - #508: every route that types into a tab refuses recognised harnesses.
+  - #509: Grok's and Cursor's `agent.exe` are named by install path.
+- Lesson: #505's guard opened a new hole in each of three rounds: `..` after a link, a trailing space in a middle name, then the last name's trim seen by callers. Each came from re-implementing Windows' path rules by hand. The owner ruled (2026-12-12) to refuse names that end in a dot or a space, and `\\.\` paths, outright.
+- Lesson: a lead brief that left out the owner's ticket comments (#464) cost a builder round. Briefs point at `gh issue view <n> --comments`.
+- Owner rulings 2026-12-12, all as recommended:
+  - #505: refuse ambiguous names; same-share WSL `..` allowed. Issuecomment-7638847108.
+  - #450: bash minimum 5.1, both `bind -X` formats; refuse Resume after typed input. Issuecomment-7638847676.
+  - #503: unusual local links are a known limit; WSL exception for `gitdir:`. Issuecomment-7638848055.
+  - #464: an agent-run `send` doesn't copy. Issuecomment-7638848679.
+  - #437: target `..` after a name is a known limit.
