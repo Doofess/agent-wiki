@@ -18,6 +18,12 @@ Continues [session 7](2026-12-10-current-directory-implement-spec-7.md). Session
 3. The rest of #333 becomes its own spec after #400.
 4. Rust and TypeScript rounds alternate.
 
+## Later rulings (2026-12-11, all as recommended)
+- #478: four open questions from the review (no auto-open and no alias note for a background or second session; ruling 6 overrides #423; cmd `start /b` is a known limit). Fix round 4 ran with a fresh core-builder.
+- #437: an unreadable folder is retried once and then refused with a third sentence. A WSL distro's Linux link (dotfiles `~/.claude`) is resolved by asking the distro (`wsl.exe -d <distro> -- readlink -f`) only from Resume, Restart and Open in system terminal, and background work never starts a distro. This split out #490 (the file guard's outcomes, side pane). Scout note `research-wsl-unc-symlinks` `10adcf28`: an LX symlink is tagged `0xa000001d`, and Windows can neither read nor follow it.
+- #491: the Sidebar Shell gets zero interaction with the side pane until it is moved to the list. Nine decisions; its own spec after #400.
+- `powershell_refuses_a_line_prefilled_from_history` fails 3 of 3 runs at `6d61279f`. It goes to #450 stage 2's first round.
+
 ## Lessons
 - A session that ends without a handoff leaves its merges unpushed and its frontier only in git. Post the state on the spec issue after each merge, not only at the end.
 - The owner asked for the rename on 2026-12-05, but #333 sat at needs-triage, so the request was lost. An owner's naming request is a glossary decision: record it as a ruling when it is made, not only as an issue.
