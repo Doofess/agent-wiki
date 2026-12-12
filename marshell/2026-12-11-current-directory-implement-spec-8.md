@@ -76,3 +76,7 @@ Continues [session 7](2026-12-10-current-directory-implement-spec-7.md). Session
   - 12: SIM 0058.
   - 13: WSL Resume stays refused (#515).
   - 14: keys a harness read itself don't count (#516).
+
+## Handoff to session 9 (2026-12-12)
+
+See #400 issuecomment (handoff 8→9). #503 `a1104bae` and #410 `d99cfc62` were built; their reviews were stopped. Questions 15–17 are still open. The owner asked to switch sessions about 30 min before the lead did, because the lead kept waiting for agents to finish. Lesson: when the owner asks for a new session, hand off at once. Running agents are restarted from their branches.
