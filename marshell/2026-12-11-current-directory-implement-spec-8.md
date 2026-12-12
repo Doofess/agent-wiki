@@ -52,3 +52,27 @@ Continues [session 7](2026-12-10-current-directory-implement-spec-7.md). Session
   - #503: unusual local links are a known limit; WSL exception for `gitdir:`. Issuecomment-7638848055.
   - #464: an agent-run `send` doesn't copy. Issuecomment-7638848679.
   - #437: target `..` after a name is a known limit.
+
+## Progress, 2026-12-12 (later)
+
+- Merged:
+  - #508 (`ead4707d`)
+  - #509 (`d69e1200`): any `agent` that isn't placed refuses typing
+  - #450 stage 2 (`421b2e8e`)
+  - #464's CLI piece (`984639d3`)
+  - #512 (`1a7ed22e`)
+  - #513 (`dfee854b`)
+- Filed:
+  - #510 and #511 (from #508's review)
+  - #512
+  - #513
+  - #514, the file-guard spec (after #400)
+  - #515, WSL Resume (after #400)
+  - #516
+- #505 stopped after round 3, as the owner had ruled: three Criticals, all from one cause. The guard checks text, and its callers open another spelling. Lesson: a guard that answers yes or no about a string can't protect callers that open their own spellings. Return the checked thing itself.
+- Owner's rulings, 2026-12-12, all as recommended:
+  - 10: a checked-path type, its own spec (#514).
+  - 11: #400 ships without #505, and the release notes list the guard's known holes.
+  - 12: SIM 0058.
+  - 13: WSL Resume stays refused (#515).
+  - 14: keys a harness read itself don't count (#516).
