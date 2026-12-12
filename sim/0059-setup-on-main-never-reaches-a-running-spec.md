@@ -17,3 +17,5 @@ opened: 2026-12-12
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@f2c82a88.
 - observed: due at the next setup PR that merges to `main` while a spec runs.
 - status: current
+
+- 2026-12-12: the setup-writer's attempt 1 is built on `fix-setup-reaches-specs` at `9c3a7e92` (`pnpm test:claude` 3140 pass, 0 fail). Ruling 28 rested on a wrong fact: Claude Code's docs (checked by the writer with context7) say hooks in settings reload without a restart, and agent files are read at the next delegation, while `CLAUDE.md` stays in memory until `/clear`, `/compact` or a restart. Owner's ruling 49 (2026-12-12, as recommended) replaces 28: the note's new-session line fires when `CLAUDE.md`, `AGENTS.md` or `SCOPE.md` changed, saying to `/compact` or start a new session; not for hooks or `settings.json`.
