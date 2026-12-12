@@ -19,5 +19,5 @@ opened: 2026-12-04
 - predicted: during the next spec, `C:` never falls below 200 GB free, and each merger report quotes a "Removed ... total" line for the merged branch's worktree.
 - accepted: yes, by the user, 2026-12-11 ("recommended on all").
 - provenance: marshell, lead, claude-opus-5-5, Doofess/marshell@02cc0990.
-- observed: due at the next spec's first three merges.
+- observed: 2026-12-12, missed, never took effect. PR Doofess/marshell#493 merged it to `main` as `a964308f` on 2026-12-11, but spec #400's integration branch `current-directory-400` (tip `dfee854b`) never merged `main`. The lead session runs in that worktree, so every merger loaded the old `merger.md`, which has no clean step. On 2026-12-12 (#400 session 9) drive C fell to 32 GB free, and two builders' test runs were stopped for low memory. The lead deleted the `target` folders of 29 idle worktrees by literal path, which left 850 GB free. The prediction was neither confirmed nor refuted, because the step never ran. The lead then had `main` merged into `current-directory-400`.
 - status: current
