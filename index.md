@@ -65,6 +65,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0057 a silent check leaves no result line](sim/0057-a-silent-check-leaves-no-result-line.md): check:generated printed nothing for the merger to quote, 2026-12-10; attempt 1, marshell#485.
 - [0058 a reviewer has no sanctioned Windows probe](sim/0058-a-reviewer-has-no-sanctioned-windows-probe.md): #505 round 3 ran a refused probe inline, 2026-12-12; brief line from that day; marshell-reviewer.md ticket.
 - [0059 setup on main never reaches a running spec](sim/0059-setup-on-main-never-reaches-a-running-spec.md): #493 missed #400's integration branch for a day, 2026-12-12; SessionStart note compares HEAD with origin/main on setup paths (rulings 24–29).
+- [0060 a roster pin pulls a ticket into another area](sim/0060-a-roster-pin-pulls-a-ticket-into-another-area.md): #238's mod-dev stopped on the test-module seam pin, 2026-12-13; builders list their own new module (Q28).
 
 ## Shared
 
