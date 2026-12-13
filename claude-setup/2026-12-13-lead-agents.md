@@ -18,3 +18,9 @@ On 2026-12-12 the user reported the designer's five skills listed in a Marshell 
 ## Next
 
 Case pass, then `/mattpocock-skills:to-spec` (typed by the user), the manifest-only pull request, `to-tickets`.
+
+## Facts after the case pass (2026-12-13)
+
+- `Doofess/marshell` and `Doofess/omnichannel-platform` protect `main` with an active ruleset (`gh api repos/<r>/rulesets`, 2026-12-13); claude-setup's protection is branch protection.
+- The designer as a plugin agent (2.1.346, [note](../shared/notes/claude-code/2026-12-13-designer-as-plugin-engine-facts-2.1.346.md)): `tools:` must name `Agent(designer:design-critic)`; the plugin's Recraft server is `plugin:designer:recraft`, its tools `mcp__plugin_designer_recraft__*`, and it needs its own `/mcp` sign-in once per PC; `/designer:loop` as the positional prompt runs as the interactive first turn.
+- The case pass (a fresh Plan agent, 2026-12-13) returned 41 open cases; the lead put them to the user as C1 to C37.
