@@ -53,7 +53,7 @@ opened: 2026-11-30
 - provenance: claude-setup lead session, claude-opus-5-5; PRs #149, #153, #154.
 - outcome (2026-12-04): built as Doofess/claude-setup#159, merged as Doofess/claude-setup@91e41aa (squash, reviewed head 7fa4898); `install.ps1` from 91e41aa exited 0. The final wording, after round 1: full rounds cap at 2; from round 3 only a defect the PR introduces (a fix round included) is fixed, other findings go to one follow-up issue and the PR merges without asking; the user is asked if round 4 or later still finds a defect, or there is no tracker. "Regression" became "defect the PR introduces", since a round-2 fix that adds a broken guard is not a regression of pre-PR behaviour. PR #159 ran under its own rule: rounds 1-2 full fixes, round 3 fixed 3 defects (one from round 2) and sent 1 gap to claude-setup#160, round 4 found none and merged without asking. Reported by the claude-setup lead session.
 - observed (2026-12-04, read from the PRs' record comments by the claude-setup lead): partly. Doofess/claude-setup#161, the first after 91e41aa, closed in two full rounds, so the cap never came into play. #163 held: rounds 3 and 4 fixed only a defect the PR brought in, the rest went to one issue (#166), and it merged without a question; it took two rounds past the cap, not one, since the round after a defect fix is the one that finds none. #162 and #164 did not hold: each round 4 still found defects the PR brought in (from round 2 and 3 fixes), so the skill asked the user, who chose to merge and file them (#165, #167). omnichannel #279's PR not checked here.
-- status: current
+- status: revised (attempt 7, 2026-12-13)
 
 ## Attempt 5 (2026-12-09, claude-setup)
 - what: a case pass before building a rule change. Before the lead briefs a builder on new or reworked rule, skill or agent text, a fresh read-only agent lists the edge cases the design leaves open; the lead grills the owner on all of them in one round, and the brief points at the answers. In `skills/chief-of-staff` (Doofess/claude-setup#255, skill-writer).
@@ -72,4 +72,13 @@ opened: 2026-11-30
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#275.
 - landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
 - observed: due at the next one-line new rule after #275 lands.
+- status: current
+
+## Attempt 7 (2026-12-13, claude-setup)
+- what: `pre-merge-review` fixes only round 1's findings; every later round files its real findings in one follow-up issue and the PR merges without asking; after round 1 the head moves only for a merge conflict, failing CI or a stale manifest entry, and that head's review files everything. In `plugins/lead/skills/pre-merge-review/SKILL.md` steps 4 and 5 (Doofess/claude-setup#306, skill-writer). Revises attempt 4.
+- why: on 2026-12-13 PR #300 (spec #285) ran six rounds under attempt 4: rounds 3 to 6 each found a defect the PR introduced, most from the previous round's fix (launcher quoting, `-Project` disable rules, a gate-less `lead`). The owner: "its really slowing me down". The owner had earlier passed over "one full round for prose PRs" (declined 2026-12-09); this is the owner's own request, and it covers code too.
+- predicted: the next PR reviewed under the installed rule merges after at most two reviews (three when the head must move for a conflict, CI or the manifest), with every later finding in one follow-up issue and no question to the owner.
+- accepted: by the owner, 2026-12-13 ("yes to all" to the lead's ten decisions after a case pass of 34 cases; decisions on #306).
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-13; PR #300's record comments; Doofess/claude-setup#306.
+- observed: due at the first PR reviewed after #306 lands and installs.
 - status: current
