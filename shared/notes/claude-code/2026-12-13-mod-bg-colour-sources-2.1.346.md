@@ -1,0 +1,30 @@
+# How a mod can learn the terminal background at start: env, fs, watch, Link, theme row (engine 2.1.346, 2026-12-13)
+
+Engine 2.1.346 (`engine.ps1`; d.ts `%TEMP%\claude\bundled-skills\2.1.346\c4851b548031a41b799bb1381c6f6fef\plugin-authoring\types\claude-code.d.ts`). OSC 11 and raw escapes ruled out (see 2026-12-13-mod-statusbar-port-refresh-2.1.346.md). Marks: **observed** = a probe ran; **read** = d.ts text only. Probe files: `...\scratchpad\envprobe\` (plug/, plug2/, log.txt, shot2.png); probes ran with COLORFGBG=15;0 set in the launching env and `--settings` with `env.PROBE_FROM_SETTINGS`.
+
+## 1. `$.env.get` — observed
+- Returns any process env var, not an allow-list. `claude -p` probe (dontAsk, scratch folder): COLORFGBG `"15;0"` (I set it), USERPROFILE, COLORTERM `truecolor`, a settings-`env` var `PROBE_FROM_SETTINGS` -> `"from-settings-env"` (so settings `env` reaches it, in an untrusted scratch folder too, via `--settings`). Unset vars (WT_PROFILE_ID, WT_SESSION, TERM_PROGRAM, NO_COLOR, CLAUDE_SETUP_BG) -> `undefined`.
+- In a real Windows Terminal window demo (`capture.ps1`, plug2 read at `session.start`): `WT_PROFILE_ID` = `{3ad42e7b-e073-5f3e-ac57-1c259ffa86a8}`, `WT_SESSION` = a GUID, `TERM` `xterm-256color`; `TERM_PROGRAM` and `COLORFGBG` undefined there (Windows Terminal sets neither). So WT_PROFILE_ID is a usable key into WT's settings.json (profile -> colorScheme -> scheme background).
+- Live, not a load snapshot: `$.env.set("CLAUDE_SETUP_BG","set-by-mod")` in `session.start` was seen by `get` at once and again in `turn.complete`. The d.ts says the name must be a string literal (`claude plugin validate` lists names; a name not spelled in the module is refused). **Read.** A name made at run time is not allowed.
+- Not tested: an env var changed outside the process (impossible from inside), and the "untrusted background session leaves out most settings env" clause (d.ts, read): `-p` in the untrusted scratch folder still delivered the `--settings` env var.
+
+## 2. `$.fs` outside the project — observed
+- `$.fs.read` of absolute paths worked: `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` (4072 bytes, JSON text), `%APPDATA%\Code\User\settings.json` (928 bytes), `~/.claude.json` (267024 bytes), `C:\Windows\win.ini`. Forward-slash absolute paths work. `{offset,length}` range read works. `$.fs.stat` (`{kind,size,mtimeMs,isLink,version}`), `exists`, `list` (dir entries with kind/size/mtime) all worked on those paths.
+- Limits (**read**, d.ts): a read answer or write over 4 MiB rejects (read by ranges); a network location rejects; "where one may go is an `fs.*` hook's to say" (a plugin may veto; none did here); in a not-yet-trusted background session, only `stat` follows a link out of the folder. No permission prompt appeared in dontAsk.
+- Watching: `classic.SessionStart` returning `{ watchPaths: [abs path] }` plus `on('classic.FileChanged')` **observed**: a file outside cwd (scratch `watched.txt`, written 6 s later by the mod's own `$.fs.write`) raised `FileChanged {file_path, event:"change"}`. Not run on WT's or VS Code's settings.json (I may not edit them); the same mechanism should fire, unverified. Not a StatusLine-level API; `watchPaths` is a SessionStart result field. Alternative that needs no watch: `$.fs.stat(...).mtimeMs` under `$.clock.every`.
+
+## 3. Links in a StatusLine tree — observed
+- `Text` takes no `href`: `ui.render hook skipped: returned the wrong shape (a tree StatusLine refuses: Text prop "href" is not allowed)`.
+- A `{ type:'Link', props:{ href, label } }` node works in the tree, standalone (drew underlined `LINKLABEL`) and as a child of a `Text` (`children:[{type:'Link',props:{href},children:['NESTED']}]`, drew `NESTED`) (screenshot `shot2.png`; whether a click opens the URL not tried). d.ts LinkProps: "an OSC 8 span on the terminal". The `text` mode (command output) also keeps OSC 8 (d.ts, read, from the 337 note).
+
+## 4. `$.config.list()` theme row — observed
+- Row: `{key:"theme", kind:"choice", value:<setting string>, options:["auto","dark","light","light-daltonized","dark-daltonized","light-ansi","dark-ansi"], provider:{plugin:"engine"}, isLocked:false}`.
+- User setting `custom:clear` -> value `"custom:clear"`. `--settings` with `theme:"auto"` -> `"auto"` (the setting, not the resolved light/dark). Fresh `CLAUDE_CONFIG_DIR` (theme unset) -> `"dark"` (the default). So with `auto` the mod gets the word `auto`, no resolved scheme. (-p, no terminal; the interactive case with `auto` was not driven.)
+- Change signal: d.ts says `config.set` fires "from the menu or a plugin's `$.config.set`" (**read**); `/theme` is a separate local-jsx picker. **Not observed** whether it raises `config.set` or `state.set` (plug2 logged both in a window demo; only `session-cards` state.set lines came, no `/theme` was driven). EngineState (previous note) has no theme key. The user-level settings file's mtime or `FileChanged` on `~/.claude/settings.json` is the likely fallback (`/theme` writes `theme` there: seen in the prior note's `$.config.set` probe), unverified for `/theme`.
+
+## Verdict for the port
+At session start a mod can read `WT_PROFILE_ID` (env), then `$.fs.read` WT's `settings.json` (strip comments, JSONC), resolve the profile's `colorScheme` (or `defaults`) to the scheme's `background`, and re-read when the file's mtime changes. The row `theme` tells the Claude Code theme only (`auto` stays `auto`). VS Code's terminal is the other branch: no WT_* vars there (not tested); `TERM_PROGRAM` was undefined in WT, so VS Code detection by `TERM_PROGRAM=vscode` is unverified.
+
+## Not found / unknown
+- Whether `/theme` raises any event a mod hears; whether a click on a `Link` in the bar opens the URL; `FileChanged` on WT's own settings.json; WT env in a tmux/VS Code terminal; JSONC parsing of WT settings is the mod's job (file has `//` comments? not checked).
+- Cleanup: `cfg/` (a copied credentials file) was deleted from the scratchpad; both demos stopped via `stop-demo.ps1`.
