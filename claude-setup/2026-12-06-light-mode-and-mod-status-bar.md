@@ -44,3 +44,12 @@ Sources: the scouts' notes [theme facts](../shared/notes/claude-code/2026-12-06-
 - 2026-12-06, a live-checker demo cannot run tools (dontAsk, a no-tool system prompt), so an agent or SendMessage check needs the user's own window.
 - 2026-12-06, T1 merged: PR #233, squash `Doofess/claude-setup@a94a81e`, after six review rounds (round 6 at `64dae5e`, its findings filed in #235 as the user decided). #231 closed. T1's worktrees were removed. The installed mod loads from the main checkout, so no install was run for this mod-only change.
 - 2026-12-06 late, after T1 merged, the user flagged in light mode (Marshell) that some text is still too light or too dark. Their screenshot shows the dark unfilled parts of the context and 7D bars, the grey row text and the `│` separators (all `statusbar.py`, for T2 and the colour module), and the mod's turn-end line ("Cooked for … · done 11:25 PM"). Each is an input for the colour-module spec. The user paused the setup-fix builders (#236-#238) the same evening because the PC lagged with two projects' agents running.
+
+## Facts refreshed on 2.1.346 (2026-12-13)
+
+engine-scout ([note](../shared/notes/claude-code/2026-12-13-mod-statusbar-port-refresh-2.1.346.md)), before the grilling for T2 to T6:
+- A live permission-mode reader exists (`$.state.get({plugin:'engine',key:'mode'})`, and a `state.set` hook), redrawing a StatusLine hook within 4 ms (observed); it was already in the 2.1.337 d.ts. Effort still has no live reader.
+- One plugin may have only one hooks module (observed): decision 1's "second module beside the cards" becomes one hooks module that imports shared files.
+- `$.config.set` of a `custom:` theme is refused (observed), so decision 6's fallback holds: the installer maps plain light/dark to the plugin themes once per install.
+- A hook's tree replaces a set statusLine command's whole output; a tree refuses a text child holding escape codes (only `text` carries SGR); `usage().startedAt` gives the session start; mods run without a JIT, about 3x slower (observed).
+- Still holds: the StatusLine surface (up to 5 rows), no light/dark or terminal-background read, plugin `themes/` loads. Unknown: the row formula and OSC code (the binary is bytecode), whether `/theme` raises `config.set`.
