@@ -95,3 +95,12 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: claude-setup, lead, claude-opus-5-5, Doofess/claude-setup@4562c8c.
 - observed: 2026-12-05, held. #226's skill-writer changed `.claude/skills/live-check/` (capture.ps1, empty_scratch.py, SKILL.md) and reported no friction. #229's builder, which changed demo_guard's message, reported "the guard refused none of my commands". Both had the line in their brief as well as their file, so this shows the brief or the file working, not the file alone.
 - status: current
+
+## Attempt 11 (2026-12-13, claude-setup)
+- what: remove `demo_guard.py` from every roster agent, with its tests, its CLAUDE.md row, the `k[i]ll` and `stop-demo[.]ps1` workarounds in agent bodies, and its manifest entry; the stop rule stays as an instruction (live-check's SKILL.md and the user's memory): a demo stops only through `stop-demo.ps1` with its token, never `claude.exe` or `WindowsTerminal.exe` by hand. One skill-writer ticket (issue filed 2026-12-13), built before spec #285. Matches this record: the guard refused ordinary commands again (a `cd` before the stop script, two engine-scout probes on 2026-12-12 and 2026-12-13), after attempts 5 and 10 on the same guard.
+- why: the user decided on 2026-12-13 they no longer need the guard (D1, D2 in the lead's session); the guard's refusals keep costing agents steps.
+- predicted: from the merge on, no agent reports a demo_guard refusal or a stop-word workaround, and over the next five live checks every demo is stopped by its stop script and token, with no claude.exe or Windows Terminal of the user's stopped.
+- accepted: by the user, 2026-12-13.
+- provenance: claude-setup, lead session of 2026-12-12/13 (Opus 5.5), at `Doofess/claude-setup@f9320bc`.
+- observed: due at the fifth live check after the removal merges.
+- status: current
