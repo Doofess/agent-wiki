@@ -48,5 +48,5 @@ opened: 2026-12-04
 - accepted: by the owner, 2026-12-10 ("yes on all").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#270.
 - landed: 2026-12-10, `Doofess/claude-setup@d61dabe` (PR #271, three review rounds: rounds 1 and 2 narrowed the line to "hand-written text", so generated files and `git rm`/`git mv` stay as each agent file says); `install.ps1` ran from main the same day.
-- observed: due after the third builder session whose brief carries the line, once #270 lands.
+- observed: due after the third builder session whose brief carries the line, once #270 lands. 2026-12-13 (spec #285, claude-setup): every builder brief carried the line; on 2026-12-13 alone at least eight builder sessions ran with it. One, installer-dev's review fix for `lead.cmd` (PR #300, branch head `689385e`), reported on its own a `sed -i` on `tests/test_install.py`; ruff and the suite covered the result. The others reported none (transcripts not checked). The line cuts scripted edits but does not stop them; a builder still reaches for `sed -i` on a large test file.
 - status: current
