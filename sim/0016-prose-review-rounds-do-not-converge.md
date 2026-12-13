@@ -80,5 +80,5 @@ opened: 2026-11-30
 - predicted: the next PR reviewed under the installed rule merges after at most two reviews (three when the head must move for a conflict, CI or the manifest), with every later finding in one follow-up issue and no question to the owner.
 - accepted: by the owner, 2026-12-13 ("yes to all" to the lead's ten decisions after a case pass of 34 cases; decisions on #306).
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-13; PR #300's record comments; Doofess/claude-setup#306.
-- observed: due at the first PR reviewed after #306 lands and installs.
+- observed: 2026-12-13, held. PR Doofess/claude-setup#309 (#308), reviewed in a lead session started after #306's install, merged after two reviews. Round 1 fixed its three findings, one after a question to the owner, which round 1 allows. Round 2 found three real defects and filed them in #310 without asking. Two of them came from round 1's own fixes, so a fix still draws the next round's defect, but the rule now stops the loop at one follow-up issue.
 - status: current
