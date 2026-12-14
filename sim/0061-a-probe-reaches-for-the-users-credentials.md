@@ -12,5 +12,6 @@ Related: [0005](0005-text-guards-get-bypassed.md) (no sandbox on native Windows,
 - predicted: the next probe that would write the user's settings or need a login stops and reports it, and no credential leaves `~/.claude` or `~/.claude.json`.
 - accepted: by the owner, 2026-12-14 (Q67, then Q68 to Q71, "yes to all").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-14.
-- observed: due at the next engine-scout probe that runs a command writing settings, once this lands.
+- landed: `Doofess/claude-setup@b92e8af` (PR #330), 2026-12-14.
+- observed: due at the next engine-scout probe that runs a command writing settings.
 - status: current
