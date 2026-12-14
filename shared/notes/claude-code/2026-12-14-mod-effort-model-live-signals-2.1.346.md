@@ -43,3 +43,5 @@ Catch it. One handler on `session.append` that, for a message text containing `<
 - `ConfigChange` classic hook: no firing seen (settings.json change produced `FileChanged` only).
 - No probe on a real model request; per-request effort stays as in the older notes.
 - Cleanup: demos stopped via `stop-demo.ps1`; `cfg\` (scratch CLAUDE_CONFIG_DIR with the credential copy) deleted.
+
+- Added 2026-12-15 by the lead, from the same probe's raw log (`log-e2.C.txt` in the lead's scratchpad, read by the round-1 fix builder for PR #328): the `/effort` result row reaches `session.append` with door `command`, origin kind `unclassified` and no `agentId` (2.1.346). Not yet known: whether `$.fs.read` strips a leading UTF-8 BOM (the d.ts does not say).
