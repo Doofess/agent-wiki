@@ -107,6 +107,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [2026-11-28 road map, herdr research and phase 10](marshell/2026-11-28-road-map-research-and-phase-10.md): the user's road to the switch (superseded 2026-11-30), the research studies and pick 1, the phase 10 accounts redesign.
 - [2026-11-28 Claude Code setup rebuild (PR #232)](marshell/2026-11-28-claude-code-setup-pr-232.md): what was built, the user's token-cost stance, open items, and the per-session Workflow-tool rule.
 - [Live-check, worktree and build lessons](marshell/live-check-and-worktree-lessons.md): findings about real CLI homes, WSL checks, cargo and worktrees, the worktree guard, and review tooling, each dated.
+- [Lead agent handoff from claude-setup](marshell/2026-12-14-lead-agent-handoff.md): 2026-12-14, what a lead agent is, where Marshell stood (no lead, user-level pre-merge-review still in use) and a suggested order for setting one up.
 
 ## omnichannel-platform
 
