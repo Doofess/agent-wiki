@@ -25,3 +25,12 @@ With four or five agents running claude-setup's suites at once (the retro batch,
 - landed: 2026-12-10, `Doofess/claude-setup@f9320bc` (PR #283, two review rounds: round 1 took the lock before discovery, repeated the waiting line every 60 s with no give-up, and kept forked workers from sharing it); `install.ps1` ran from main the same day.
 - observed: 2026-12-16, spec #334's first batch (three installer-devs and a skill-writer at once): partly. No Python whole-suite run in a report failed (#342's builder: 1559 OK; #337's reported green). But the merger's `claude plugin test mods/session-cards`, which the lock does not cover, failed three runs in a row (3, 5 and 3 of 248, 5 s timeouts in `bar.test.tsx` and `overflow.test.tsx`) on a merge with no diff under `mods/`; not yet shown passing alone. The merger's friction: `claude plugin test` takes a folder only, no single file. See [the slice page](../claude-setup/2026-12-06-light-mode-and-mod-status-bar.md).
 - status: current
+
+## Attempt 3 (2026-12-16, claude-setup)
+- what: the mod suite's whole run (`claude plugin test mods/session-cards` as a builder's whole-suite step and the merger's green step) takes `tests/run.py`'s machine-wide lock, so it never overlaps a whole Python run; mod-dev's per-cycle harness run stays unlocked. Doofess/claude-setup#345, skill-writer, on spec #334's integration branch. Widens attempt 2 to the mod suite.
+- why: attempt 2's observation of 2026-12-16 above: the merger's mod suite timed out in three runs while builders' Python suites ran, on a merge with no mod diff.
+- predicted: in the next claude-setup batch with three or more builders after #345 lands, no locked mod-suite run fails a test that passes alone. Cost to watch: merger and builder reports show waits before the mod suite.
+- accepted: by the owner, 2026-12-16 (Q148, "yes").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-16; the #342 merger's report.
+- observed: due at the next claude-setup batch with three or more builders, once #345 lands.
+- status: current
