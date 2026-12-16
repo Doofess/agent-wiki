@@ -26,3 +26,27 @@ The owner asked (2026-12-16) for two lead sessions to run a spec each, "in touch
 - Q218: one spec per lead session at a time (grilling and filing alongside are fine; implement-spec waits).
 - Q219: ADR 0005, written on branch `multi-lead`.
 - Q220: the spec's end-to-end check is two real lead sessions with a dummy spec each; parts tested at their seams (launcher, empty_scratch, roster) first.
+
+## Case pass and round 3 (the owner: "yes to all")
+A read-only case pass (2026-12-16) found 27 open cases; the answers:
+- Q221 (revises Q215 and ADR 0005): a merge to main, an install.ps1 run and a Terminal settings edit each run under a machine-wide OS lock held by the running process (as tests/run.py's); install.ps1 takes it itself; messages are notices only, nobody waits on a reply.
+- Q222 (revises Q212): names `<project>-lead-<name>`; spec notices to same-project leads, install notices to every lead on the PC.
+- Q223: `lead @353` names the session (the `@` argument dropped before claude); else 4 random hex; a typed `--name`/`-n` refused (as C29).
+- Q224: lead rules bind lead sessions; a project with no lead agent keeps one main session; every session in a lead project keeps the main checkout clean; every wiki writer follows the wiki rules.
+- Q225: a demo keeps capture.ps1's own session name, never a lead name.
+- Q226: live-checker briefs name their lead; scratch `C:\dev\livecheck-scratch\<lead name>\<project>`, outside.txt in the lead's folder; empty_scratch accepts only `C:/dev/livecheck-scratch/<[a-z0-9-]+>`.
+- Q227: a lead files the notes its own scouts' reports name; notes unfiled after a day go to whoever runs the next retro or lint.
+- Q228: a lead asks every other `<project>-lead-*` at its first wiki read for spec, areas and large work.
+- Q229: the advisor is switched only with no other large work running or after asking every other lead; advisor.py only from the main checkout.
+- Q230: each lead works in its own wiki worktree `C:\dev\agent-wiki-<lead name>`; after every pull --rebase a duplicated new SIM number is renumbered before the push.
+- Q231: a main-checkout git write failing on index.lock retries after 2 s, up to 3 times.
+- Q232: "merged, install pending" on the spec's wiki page, so a relaunched lead finishes.
+- Q233: relaunch: `lead @<n>`, `implement-spec #<n>` again, resume by the Flow's rules; vanished names are forgotten.
+- Q234: a dead lead's worktree and scratch go at relaunch or spec end; a leftover livecheck- Terminal profile is removed by the reporting lead after asking the other leads and the owner.
+- Q235: a dropped spec without a PR: worktree and branch removed at once, announced as a spec end.
+- Q236: a check failing after install: `spec-<n>-fix` under the same lead.
+- Q237: a duplicate name is reported to the owner at the second lead's first ListAgents.
+- Q238: the merger's brief names its integration worktree; it runs git there (`git -C`); one merger per spec at a time.
+- Q239: setup-review reports a fast-forward of main during its run as information.
+- Q240 (revises Q203): no `crossSessionInbound` setting; two bypass leads deliver by the engine's rule (read); the end-to-end check proves it, and only on failure does the launcher write a temporary settings copy with the key (two `--settings` flags do not merge, proven).
+ADR 0005 revised on `multi-lead` for Q221.
