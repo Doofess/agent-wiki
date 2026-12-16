@@ -89,3 +89,15 @@ Cleanup: the two `~/.claude/projects/...xs-probe-a|b` folders and the scratchpad
 - Whether a lead (`--agent claude-setup`, bypass) and its roster agents count as one session for the inbound class is not tested.
 - Sweep of another session's worktree: docs only.
 - Whether `from-name` is the `--name` for a session with a title set by `/rename` (the user's `Issue #334`): not probed.
+
+## Addendum (2026-12-16, 2.1.348): can a launcher pass two `--settings`?
+
+**No: the last `--settings` replaces the earlier one whole; they do not merge. PROVEN (observed).**
+- Probe (scratch folder, `CLAUDECODE`/`CLAUDE_PID`/`CLAUDE_CODE_*` unset, `-p --model haiku --permission-mode dontAsk --allowedTools Bash --disallowedTools Agent`; file `a.json` = `{"env":{"PA":"file","PSHARED":"file"}}`, JSON string = `{"env":{"PB":"json","PSHARED":"json"}}`; the prompt ran `echo A=$PA B=$PB S=$PSHARED`).
+- File first, JSON second: `A= B=json S=json` (file's keys gone).
+- JSON first, file second: `A=file B= S=file` (JSON's keys gone).
+- So the last flag wins, and a non-overlapping key of the first is lost too. (Matches the roster's earlier 2.1.346 note.)
+- The launcher must therefore put `crossSessionInbound` inside the one settings file (`.claude/<name>-settings.json`, or a temp copy it writes), or pass one merged JSON string.
+
+**Env var for `crossSessionInbound`: not found (read).** `grep -a -o -E '[A-Z_]*(INBOUND|CROSS_SESSION)[A-Z_]*'` over `claude.exe` 2.1.348 printed nothing. The binary's error text names only the sources "Your user settings, this project's settings, or --settings" (plus managed settings); a repo may only tighten (`hold`), so `accept` must come from user settings or `--settings`. Other env var matching `CLAUDE_CODE_*SETTINGS*` was not checked line by line (blob output too large).
+- Cleanup: probe folder `scratchpad/two-settings` left in the scratchpad (debug logs d.log, d2.log, d3.log).
