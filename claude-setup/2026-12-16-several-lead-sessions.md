@@ -50,3 +50,6 @@ A read-only case pass (2026-12-16) found 27 open cases; the answers:
 - Q239: setup-review reports a fast-forward of main during its run as information.
 - Q240 (revises Q203): no `crossSessionInbound` setting; two bypass leads deliver by the engine's rule (read); the end-to-end check proves it, and only on failure does the launcher write a temporary settings copy with the key (two `--settings` flags do not merge, proven).
 ADR 0005 revised on `multi-lead` for Q221.
+
+## Spec (2026-12-16)
+The owner said yes to Q241 (seams: the launcher tests, a new lock command line tested like the suite lock, empty_scratch's tests, test_advisor, test_workflows, roster and global-rules tests) and Q242 (the end-to-end check run with the owner at the PC: two bypass leads in Terminal tabs, the live checker watching). Spec filed as Doofess/claude-setup#361 (ready-for-agent). Manifest-only PR #362 (lead-machine-lock, lead-session-notices being built; #361 on twelve entries) in its review round.
