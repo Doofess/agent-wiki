@@ -13,5 +13,5 @@ On 2026-12-10 #259's first skill-writer stopped with a question before editing. 
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#276.
 - landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
-- observed: due at the next builder that stops before its first commit, once #276 lands.
+- observed: 2026-12-16, held. #348's first mod-dev builder stopped before any commit with a question (Q158); `git worktree list` before the resume showed its worktree gone and no branch left, so the lead posted the answer on #334 and #348 and briefed a fresh mod-dev builder against it, with no failed resume check (spec #334's run, [slice page](../claude-setup/2026-12-06-light-mode-and-mod-status-bar.md)).
 - status: current
