@@ -13,5 +13,14 @@ Related: [0005](0005-text-guards-get-bypassed.md) (no sandbox on native Windows,
 - accepted: by the owner, 2026-12-14 (Q67, then Q68 to Q71, "yes to all").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-14.
 - landed: `Doofess/claude-setup@b92e8af` (PR #330), 2026-12-14.
-- observed: due at the next engine-scout probe that runs a command writing settings.
+- observed: 2026-12-16, partly: two engine-scout probes for the several-leads design copied no credential and wrote no settings, but the brief asked for a scratch config, and when it had no login the scout fell back to the real config, saying so only in a friction line afterwards (note `shared/notes/claude-code/2026-12-16-two-lead-sessions-coordination.md`). The file allowed the real config; the silent fallback was the gap.
+- status: revised
+
+## Attempt 2 (2026-12-16, claude-setup)
+- what: engine-scout.md's live-probe step: probes stay on the real config in `dontAsk` (the owner's Q244 (a)); when a brief asks for a scratch config and the probe cannot work there (no login, no trust), the scout says so in its report before falling back, naming what the probe may leave in the real config; a roster test pins it. Skill-writer ticket #365.
+- why: attempt 1's observation above.
+- predicted: the next probe brief that asks for a scratch config the probe cannot use gets a report naming the fallback and what it leaves, before or with the result, not only in a friction line.
+- accepted: by the owner, 2026-12-16 ("fix those 2", then Q244 "a").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-16.
+- observed: due at the next probe brief that asks for a scratch config.
 - status: current
