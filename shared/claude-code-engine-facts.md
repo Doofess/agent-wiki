@@ -219,3 +219,8 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - The home folder's trust is per session and never saved (high).
 - In an interactive session, neither `--agent` nor the permission mode skips the dialog; `-p` does (medium-high). `CLAUDE_CODE_IGNORE_PERSISTED_TRUST` or `--ignore-persisted-trust` ignores saved trust (high).
 - Unverified (docs only): a subfolder's own `.claude/settings.json` allow rules may not apply on the parent's trust alone.
+
+## Two sessions on one PC (2.1.348, 2026-12-16)
+- Session-to-session messaging (ListAgents, SendMessage to another local session) needs no setting; names come from `--name` or `/rename`, else automatic; a message arrives labelled as another session (not the user), read between tool calls or starting a turn on an idle session. With `crossSessionInbound` unset, a bypass-mode receiver holds a message unless the sender also bypasses; `"accept"` delivers. Proven: ListAgents in a probe; the rest read from the binary. Two live bypass leads messaging each other is not yet proven. Note: `notes/claude-code/2026-12-16-two-lead-sessions-coordination.md`.
+- A session started in a linked worktree with `worktree.baseRef: "head"` cuts its subagents' worktrees from that worktree's HEAD, created under the main checkout's `.claude/worktrees/`, locked (proven by probe). No session removes another's worktree at agent finish; a sweep removes clean ones older than `cleanupPeriodDays` (read).
+- No per-project lock; auto-memory and `settings.local.json` are shared by every session of the project (read).
