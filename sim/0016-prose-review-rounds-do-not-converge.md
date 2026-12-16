@@ -81,4 +81,13 @@ opened: 2026-11-30
 - accepted: by the owner, 2026-12-13 ("yes to all" to the lead's ten decisions after a case pass of 34 cases; decisions on #306).
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-13; PR #300's record comments; Doofess/claude-setup#306.
 - observed: 2026-12-13, held. PR Doofess/claude-setup#309 (#308), reviewed in a lead session started after #306's install, merged after two reviews. Round 1 fixed its three findings, one after a question to the owner, which round 1 allows. Round 2 found three real defects and filed them in #310 without asking. Two of them came from round 1's own fixes, so a fix still draws the next round's defect, but the rule now stops the loop at one follow-up issue.
+- status: revised (attempt 8, 2026-12-16)
+
+## Attempt 8 (2026-12-16, claude-setup)
+- what: `pre-merge-review` runs one round only: Claude Code's built-in `/code-review high` and Matt's `/mattpocock-skills:code-review` both review the PR's head, in parallel, in that one round; the lead checks every finding, fixes the real ones (prose: remove or point first; code: a test that fails without it) and merges without a second review, the fix commits recorded by `gate.py record --fixes-of <reviewed sha>` with a comment saying they were not re-reviewed; round counting (`gate.py round`, `-r<k>` files, `--pending`) goes; one follow-up issue keeps what the round does not fix. In `plugins/lead/skills/pre-merge-review/` (SKILL.md, gate.py) and `tests/test_pre_merge.py`, a skill-writer ticket under spec #334. Revises attempt 7.
+- why: the owner's request of 2026-12-16 ("simply one round"; Matt's review beside the built-in, so the built-in's correctness hunt stays: Q141). Case pass of 31 cases, answered Q124-Q145 on 2026-12-16 ("yes to all" but Q141, changed to both reviews in one round); decisions on #334.
+- predicted: each of the next five PRs reviewed under the installed rule merges after one round of the two reviews, its fixes recorded as fixes of the reviewed commit, with no question to the owner beyond workflow or policy findings. Counts against it: a defect a fix commit brought in that turns up after the merge.
+- accepted: by the owner, 2026-12-16 (Q145, "yes to all").
+- provenance: claude-setup, lead session (Opus 5.5), 2026-12-16; spec #334.
+- observed: due at the fifth PR reviewed after the ticket lands and `install.ps1` runs from main.
 - status: current

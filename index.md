@@ -21,7 +21,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0013 outside text reads as the owner's](sim/0013-outside-text-reads-as-the-owners.md): issues, comments, web pages, global rules, the tracker doc.
 - [0014 a saved workflow guesses at args it cannot read](sim/0014-a-workflow-guesses-at-its-args.md): setup-review, the args parser, slash-command text.
 - [0015 the plan chain does not route work to the roster](sim/0015-plan-chain-does-not-route-to-the-roster.md): to-tickets, implement-spec, builder areas, review fixes, ticket routing.
-- [0016 review fix rounds on prose rules do not converge](sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds.
+- [0016 review fix rounds on prose rules do not converge](sim/0016-prose-review-rounds-do-not-converge.md): pre-merge-review, code-review rounds, prose rules, fix rounds; attempt 8 (2026-12-16): one round of two reviews, built-in and Matt's.
 - [0017 review fix rounds respawn builders from scratch](sim/0017-fix-rounds-respawn-builders-from-scratch.md): builders, fix rounds, SendMessage, worktree tidy, tokens.
 - [0018 a contract test pins a setting's text, not its effect](sim/0018-a-contract-test-pins-text-not-effect.md): contract tests, disabledMcpjsonServers, bypass mode, the gate's exit status.
 - [0019 a fresh clone lacks per-clone state the setup assumes](sim/0019-a-fresh-clone-lacks-per-clone-state.md): commit identity, project-scope plugin install, new PC, install.ps1 -Project.
