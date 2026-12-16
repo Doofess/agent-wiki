@@ -67,6 +67,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0059 setup on main never reaches a running spec](sim/0059-setup-on-main-never-reaches-a-running-spec.md): #493 missed #400's integration branch for a day, 2026-12-12; SessionStart note compares HEAD with origin/main on setup paths (rulings 24–29).
 - [0060 a roster pin pulls a ticket into another area](sim/0060-a-roster-pin-pulls-a-ticket-into-another-area.md): #238's mod-dev stopped on the test-module seam pin, 2026-12-13; builders list their own new module (Q28).
 - [0061 a probe reaches for the user's credentials](sim/0061-a-probe-reaches-for-the-users-credentials.md) — 2026-12-14: an engine-scout probe copied the OAuth block to keep /effort off the user's settings; attempt 1: engine-scout's probe step bans it, 329
+- [0062 a live check cannot give the demo a condition the check needs](sim/0062-a-live-check-cannot-set-what-a-check-needs.md): capture.ps1 stripped NO_COLOR with no option; attempt 1, -NoColor (#364).
 
 ## Shared
 
