@@ -68,6 +68,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0060 a roster pin pulls a ticket into another area](sim/0060-a-roster-pin-pulls-a-ticket-into-another-area.md): #238's mod-dev stopped on the test-module seam pin, 2026-12-13; builders list their own new module (Q28).
 - [0061 a probe reaches for the user's credentials](sim/0061-a-probe-reaches-for-the-users-credentials.md) — 2026-12-14: an engine-scout probe copied the OAuth block to keep /effort off the user's settings; attempt 1: engine-scout's probe step bans it, 329
 - [0062 a live check cannot give the demo a condition the check needs](sim/0062-a-live-check-cannot-set-what-a-check-needs.md): capture.ps1 stripped NO_COLOR with no option; attempt 1, -NoColor (#364).
+- [0063 a replacement builder cannot reach its predecessor's worktree](sim/0063-a-replacement-builder-cannot-reach-its-predecessors-worktree.md): worktree isolation refused #386's fresh builders' git in the old worktrees, 2026-12-17; attempt 1: the lead hands a patch.
 
 ## Shared
 
