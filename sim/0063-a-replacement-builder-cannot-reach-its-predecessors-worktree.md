@@ -12,5 +12,6 @@ On 2026-12-17 (PR #386's review fixes, after a session refresh), three builders 
 - predicted: the next replacement builder for a stopped builder with uncommitted work gets a patch in its brief, applies it in its own worktree, reports no isolation refusal or friction about it, and loses no edit.
 - accepted: by the owner, 2026-12-17.
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-17, PR #386's review fixes.
+- landed: 2026-12-17, `Doofess/claude-setup@89e8b4d` (PR #391, one review round: the removal rule now waits for the replacement's report instead of `git apply -R --check`, the patch goes to a full path, and a worktree mid-merge goes to the owner).
 - observed: due at the next replacement builder for a stopped builder with uncommitted work.
 - status: current
