@@ -59,3 +59,4 @@ The owner ran to-tickets and took every recommendation ("recommended on all"): t
 
 ## Implementation (2026-12-17)
 The owner started `implement-spec #361`. Integration branch `spec-361` in `.claude/worktrees/spec-361`, cut from multi-lead's 121a908 with `origin/main` (1d7bc53) merged in (dda6969); multi-lead removed (never pushed). Frontier: #372 (skill-writer), #373 (installer-dev), #380 (skill-writer) building in parallel, beside #385 (mod-dev, outside the spec). Advisor on (Opus).
+- 2026-12-17: #380 merged (5ee29b4), draft PR #386 opened; #372 merged (eb1318c: `plugins/lead/scripts/machine_lock.py <command> ...`, re-entrant for a command already under it, exit code passed through); #373 merged (fe7a1ee). Q245 (the owner, "yes to all"): a lead session's `<project>` is the lead agent's name (`claude-setup` here). #374, #375, #376, #377 building.
