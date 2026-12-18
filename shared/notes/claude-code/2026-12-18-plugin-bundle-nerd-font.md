@@ -1,0 +1,36 @@
+# Can better-tui bundle a Nerd Font and apply it? (engine 2.1.352, 2026-12-18)
+
+Sources: claude-code.d.ts 2.1.352 (read), plugin-authoring reference.md (read), docs code.claude.com plugins-reference / plugins/loading / hooks (read; docs trail the binary), one validate probe (observed).
+
+## 1. Install/update-time step
+- Only a dependency install. Docs "Plugin loading reference": on install and update Claude Code copies the plugin to `cache/<marketplace>/<plugin>/<version>/` and, if root has `package.json` + npm/bun lockfile, installs registry packages with `--ignore-scripts`, 60 s timeout, "no code from the plugin or its packages executes during it". Cannot be turned off. (read)
+- No postinstall, no install hook, no setup command in `claude plugin install` or marketplace update. Hook events in d.ts 2.1.352: PreToolUse ... SessionStart, SessionEnd, Setup, Stop, WorktreeCreate etc. (read, `grep "hook_event_name:"`). Not found: any install/update event.
+- `Setup` is not it: d.ts `SetupHookInput.trigger: 'init' | 'maintenance'`; docs: fires "when you start Claude Code with --init-only, or with --init or --maintenance in -p mode. For one-time preparation in CI or scripts". Binary help text agrees ("Run Setup hooks with init trigger" / "maintenance trigger"). So never on plugin install, and not in a normal interactive session. (read)
+- So: session hooks only (SessionStart etc., plugin hooks.json), plus the mod's own hooks once a session loads it. An update mid-session is picked up on `/reload-plugins` or next start. Nothing runs at the install moment. (read)
+
+## 2. Mod reach
+- `$.fs` (d.ts ~4660): "The file system as the engine's own process reaches it... An absolute path is used as given; where one may go is an `fs.*` hook's to say." read/write/remove/rename/copy/exists/list/stat; write takes `{ base64 }` bytes; single read/write answer capped at 4 MiB (rename/copy take one regular file of any size, reference.md line 309). So absolute writes outside the config folder (Fonts folder, WT settings or Fragments folder) are not blocked by the API itself; only another plugin's `fs.*` hook, a managed deny rule (`ceiling`), or the OS can refuse. (read, not probed with a write)
+- Evidence the mod already reads outside config: better-tui `background.ts`/`font.ts` read Windows Terminal settings and fragment folders; `theme.ts:65` writes `themes/*.json` via `$.fs.write`. (read in repo)
+- `$.process.run(argv, {cwd, env, stdin, timeoutMs})` and `$.process.spawn`: starts a host command by argv (no shell), 30 s default, 10 min max; "Local execution... what a command of its own reaches is its own, as for the Bash tool and a settings `command` hook". So `["powershell","-NoProfile","-File",...]` is startable; `sandbox: true` is optional and rejects on Windows. `$.process.hookEnv()` supplies `CLAUDE_PLUGIN_ROOT`, `CLAUDE_PLUGIN_DATA` etc. (read, not probed)
+- Plugin `hooks/hooks.json` command hook: a shell command (default `bash` = Git Bash, or PowerShell when Git Bash is missing; `shell: "powershell"` selectable), runs in Claude Code's environment with the user's own rights, env has `CLAUDE_PLUGIN_ROOT`, `CLAUDE_PLUGIN_DATA`, `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_OPTION_<KEY>`. Docs: "treat them as code running on your machine". Runs on its event (e.g. SessionStart), never at install. (read; permission-system prompts do not gate hook commands per docs wording, not probed)
+- Caveat: a mod's hooks load only through the hooks module; managed-settings orgs can block plugins (`strictKnownMarketplaces`, `strictPluginOnlyCustomization`).
+
+## 3. Size / file-type limits, validate
+- Found no size or type limit on a marketplace plugin copy. Binary strings with "too large" / "too many files" belong to `command`-source plugins ("plugin command source directory too large", "too many files") and to inline plugin zips; better-tui's source is a relative path `./mods/better-tui` (marketplace.json), copied whole. (read; searched binary for plugin size strings)
+- Observed: a scratch plugin with an 8 MB random `fonts/Big.ttf` and one command passed `claude plugin validate --strict .` (exit 0, "Validation passed"); no word about binary files. Only directory-profile notes (README, LICENSE missing; those are listed as not changing the result). Scratch removed.
+- Cost: every version is a full copy in the user's cache (one directory per version; old ones removed 14 days after update), and the git marketplace clone too.
+
+## 4. Slash command / skill running a plugin script
+- Yes. Plugin `commands/*.md` or `skills/<name>/SKILL.md` are namespaced `/<plugin>:<name>`; better-tui could ship `/better-tui:font`. Variable: `${CLAUDE_PLUGIN_ROOT}` (absolute path of the installed version dir), substituted inline in skill/command/agent Markdown body; `${CLAUDE_PLUGIN_DATA}` (`~/.claude/plugins/data/<id>/`, survives updates). They are NOT in the env of Bash tool commands, so the command text must carry the substituted path (docs, "Where each variable resolves"). The model then runs the script through its normal Bash/PowerShell tool, under the user's permission mode/prompts. (read)
+- Alternative: a mod `$.command.register` command can run `$.process.run` directly with `$.plugin.root` (d.ts: "A file the plugin ships is under `$.plugin.root`"). Not probed.
+- A plugin `bin/` folder is put on the Bash tool PATH while enabled. (docs)
+
+## 5. Does Claude Code choose the terminal font?
+- Not found. Searched the binary for font-family / fontFamily / font.face / setFont / "terminal font": hits are only CSS/SVG tables and a `theme.set` fontFamily string for a desktop theme, no code touching Windows Terminal, VS Code or terminal font settings. (read, rg-style grep)
+- better-tui today (repo, read): `mods/better-tui/hooks/font.ts` + manifest `session-cards-nerd-font-detection`: icons only when the font setting names a Nerd Font ("Nerd Font", NF, NFM, NFP) in Windows Terminal profile/defaults/fragments `font.face` or VS Code `terminal.integrated.fontFamily`/`editor.fontFamily`; `BETTER_TUI_NERD_FONT=1|0` overrides; unreadable or other terminals draw words. Read once at session start. `session-cards-no-nerd-font`: words instead of glyphs (ctx, 5H, 7D, Time :, dot for bolt, no icons). install.ps1 sets the PC's font via `terminal/profile.json`, not the mod.
+
+## Answer in short
+A plugin install cannot apply a font: no install-time hook exists. A bundled .ttf (several MB) installs and validates fine. Applying it would need something the user triggers or a session hook: (a) a user-run `/better-tui:font` command/skill calling a script under `${CLAUDE_PLUGIN_ROOT}` (explicit, with consent), or (b) a SessionStart hook/mod hook writing outside the config folder, which the API allows but would change the user's terminal/fonts silently on first session. Windows side (per-user font registration in HKCU Fonts + `%LOCALAPPDATA%\Microsoft\Windows\Fonts`, WT fragment `updates` for font face, restart of WT) is a platform-scout question, not checked here.
+
+## Unknown
+- Not probed live: a mod `$.fs.write`/`$.process.run` to an absolute path outside the config folder on Windows (API text says allowed); whether a hook command's first run in a new session raises any permission prompt; behaviour with managed settings.
