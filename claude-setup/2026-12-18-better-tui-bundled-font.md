@@ -14,3 +14,8 @@ The owner chose automatic over the lead's opt-in recommendation: better-tui inst
 - Q6: the builder first proves live that the mod can run PowerShell and write outside the config folder, and whether Terminal picks up the font without a restart.
 - Q7: it goes through a spec (better-tui plus installer tickets): the owner types `/mattpocock-skills:grill-with-docs` next.
 Beside it, the same day: black agent names on the agent-row chips (revising Q158), filed as #395 for better-tui 1.1.5 after #393.
+
+## Beside it: the light-terminal greys (2026-12-18)
+- #393's builder measured the cause of the owner's faint greys: the session was in the built-in `dark` theme (`~/.claude/settings.json` theme "dark") on a light terminal, where `inactive` #a8a8a8 reads at 2.18:1. better-tui-light already draws it at 8.13:1, and no faint attribute was involved. #393 was closed, and its change was dropped (its shimmer gap would fall below #385's 0.07).
+- The owner: "make it as seamless as possible for the best UX we can achieve". So #396: each session takes `custom:better-tui-<kind>` from its own terminal background when the user's theme is `dark`, `light`, `auto` or a better-tui one, never writing the settings file. This revises "better-tui never changes the setting". mod-dev is building it on `light-greys` beside #395, both for 1.1.5. The probe of the settings route comes first.
+- On the same day the owner asked about the official marketplace. From Anthropic's pre-submission checklist: better-tui lacks a plugin-level LICENSE or a `license` field (blocks), and a silent font install would meet the security scan's "undisclosed behaviour" rule. Put to the owner.
