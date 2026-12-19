@@ -95,3 +95,43 @@ State, to resume:
 - The owner, 2026-12-19, Q29: "I'm talking about the bettr-tui mod only". So `install.ps1` does nothing for better-tui: no plugin install, no theme move, no Nerd Font and no Windows Terminal font, and `-Check` drops its better-tui and font rows. The owner installs better-tui with `claude plugin install`, as any user does. `install.ps1`'s other jobs stay. The grilling's frontier is empty, and `/mattpocock-skills:to-spec` is next ("better-tui with no setup").
 - 2026-12-19: the spec "better-tui with no setup" is #409 (lead `claude-setup-lead-f202`). Its manifest-only PR #410 merged as `Doofess/claude-setup@85f73fd` after one review round. The round's fixes: the cards' no-Nerd-Font fallback stays shipped, and the owner's Q32 keeps the installer's cleanups of what older installs left (clone plugin dirs, `SESSION_CARDS_NO_NERD_FONT` and `clear.json`, the VS Code Campbell take-back) as their own shipped entries. Q31 (the same day): on a subagent row too wide at narrow widths, the token count drops last and the name takes back the freed cells (#408).
 - 2026-12-19: `implement-spec` started for #409 (lead `claude-setup-lead-f202`), integration branch `spec-409` in `.claude/worktrees/spec-409`, cut from `Doofess/claude-setup@c8f7c87` (better-tui 1.1.7). Tickets #413 (docs-writer), #414–#417 and #419 (mod-dev) and #418 (installer-dev); #419 is blocked by the other six. No other lead session was running.
+
+## Handoff to a fresh lead session (2026-12-19)
+
+The owner asked for a fresh session after this one was compacted several times. The state as of `Doofess/claude-setup@6252766` (main):
+
+**Shipped on main today:**
+- better-tui 1.1.7 (#412: Fable red #407, `Subagent →` #408), installed;
+- better-tui 1.1.8 (#423: the pill in corrected cyan #420), installed;
+- the live-check TaskStop recipe (#422, #411);
+- the spec's manifest PR (#410).
+
+The owner still has a hand check of 1.1.8: an idle background-shell pill should be cyan with no white fill (Q35).
+
+**Spec #409 (`implement-spec` running, advisor on Opus):**
+- **Integration branch:** `spec-409` in `.claude/worktrees/spec-409`, local tip `5630d3c`, 30 commits ahead of `origin/spec-409` (pushed at 0f96c96).
+- **Draft PR:** #421, closing #409, #413–#419 and #425.
+- **Merged, each live-checked where a window shows it:** #413 ADR 0006 and glossary; #414 Symbol icons, `Branch →` and the width fix (Q40), 1.2.0; #415 the theme hint as a status-bar row (two toast attempts failed on contrast); #416 the diff redraw with no fold; #417 the welcome redraw, `--agent` too (Q43; the spinner stays Claude Code's, as its props lack time, tokens and effort); #418 the installer leaves better-tui alone; #425 setup-check's repair passes no flags.
+- **Open:** #419, the last ticket. Builder worktree `.claude/worktrees/agent-ab5a860b6c1405028`, running when this session ended. It covers the recolours, the glossary edits Q37/Q41/Q42 from #419's comments, ADR 0006's spinner line, the spinner manifest entry's name, and the slice's manifest end.
+- **Builder worktrees kept until #421 merges** (per CLAUDE.md `## Flow`): agent-a14f47dca48a9c3fc (#416), agent-a583d729d3b454bad (#414), agent-a899e66cb0c266af2 (#415), agent-a8b892a054d35db6c (#417), agent-aa67b5417261046ec (#425), agent-ad7a77ead4eef0fb6 (#418). #413's was removed early by mistake; a fix there goes to a fresh docs-writer from `spec-409`.
+- **Next steps:**
+  1. #419: report, live check on its worktree, merge.
+  2. Merge `main` into `spec-409`, as main moved to 1.1.8 and #422 after the cut (the version stays 1.2.0).
+  3. Push, then run the review round on the integration tip through `lead:pre-merge-review`, recording `--pending` before any fix is pushed.
+  4. Mark #421 ready and merge it.
+  5. Install, then the end-to-end live check (#419's criteria) and a `machine-checker` `-Check` for #418.
+  6. Retake the docs pictures (the old branch icon, `Ran Agent :`).
+
+**#424** (a TaskStop-ended subagent shows `(stopped)`, the owner's Q38, better-tui 1.1.9):
+- integration branch `taskstop-stopped`, cut from 6252766;
+- builder worktree `.claude/worktrees/agent-a490f31b1a743c8f7`, running when this session ended;
+- needs a live check with the TaskStop recipe at 60 columns.
+
+**Open with the owner:**
+- Twice a live-check demo's prompt showed keystrokes no agent sent (`DD`, then `d`; 2026-12-19). Ask whether they were the owner's. If not, a demo window may be taking keyboard focus, and that's a scout question.
+- #426: a flaky runner test, needs-triage.
+
+**SIM and friction offers not yet made:**
+- live-checker shells writing stray files into the main checkout (twice);
+- the merger pushing fixes before the record;
+- `capture.ps1` gaps: no #d0d0d0 scheme, `-Theme` refuses plugin themes, no background shell for a pill check, and a window capped at about 68 rows.
