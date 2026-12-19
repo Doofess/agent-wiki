@@ -56,3 +56,12 @@ State, to resume:
   - Q3: Nerd Font icons stay where a Nerd Font is recognised, the Unicode set everywhere else, and plain words only where the Unicode set can't draw.
   - Q4: when no route keeps all of the custom theme's results, the order is readability (4.5:1) everywhere, then the agent chips matching, then Anthropic's orange, then exact per-background correction. The custom themes stay as an option.
   - Q5: #405 is folded into 1.1.6 (PR #406): on every light background, the word fill is the darker of its pair, at least 0.07 from its line, and the text reads at 4.5:1 on all four diff fills.
+- The owner, 2026-12-19, on the Fable agent's any-font set (`notes`: the Fable report of 2026-12-19, pictures in the lead's scratchpad):
+  - approved the model ✻, effort ↯, context ≡, 5h ◷, 7d ▦ and time ◴; rejected ├ for the branch, which gets a word label instead;
+  - Q8: one space after each icon;
+  - Q9: the `BETTER_TUI_ICONS=words` override and the Mac, Linux and VS Code checks come later;
+  - Q10: the repo's icon is the branch graph from git's logo (as in the Git Bash icon: a line with a side branch and nodes, no diamond, no colours), in the text colour; the Fable agent is finding a one-cell glyph;
+  - Q11: labels change from ` : ` to an arrow everywhere, for example `Branch -> main`;
+  - Q12: the glossary takes **Symbol icons** (any font), **Nerd Font icons** and **word labels**.
+- The Claude Code scout, 2026-12-19, on 2.1.353 (notes `shared/notes/claude-code/2026-12-19-colours-without-custom-theme.md`): there is no route to the generated themes' colours without a custom theme. A theme's `base:"auto"` reads as dark and per-mode overrides are ignored; plugin settings drop `theme`; no hook reaches colours beyond `ui.render`. Plugin-shipped themes (`custom:<plugin>:<slug>`) work once selected. The dark #666666 rows are the terminal foreground drawn faint (SGR 2), which no theme can move. The 2.1.353 dark table is unchanged. On dark, built-in `auto` loses nothing; on light it stays readable for text but changes the look. Q13–Q16 (auto as the default, chips from the theme's chip keys, a mismatch hint, closing #396) went to the owner.
+- better-tui 1.1.6 (PR #406, `Doofess/claude-setup@a12ceb8`) was merged and installed on 2026-12-19, closing #403, #404 and #405.
