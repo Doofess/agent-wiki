@@ -74,3 +74,4 @@ State, to resume:
   - Q18: arrows only in the status bar's word labels (`Time →`, `Branch →`, `Repo →`), so the subagent rows keep ` : `;
   - Q19: ⚷ (U+26B7) is the repo's Symbol icon.
 - #407 built (4d5a092): the Fable red is #ff0b00 on #0C0C0C, #e20800 on #f6f5f3. It needs the owner's OK to aim Fable's light word at 4.5:1 instead of Q74's 7:1, since at 7:1 no red stays 0.07 from `error`. On mid-greys (#636363–#808080) it stands only 0.012–0.023 from `error`, which no colour at 4.5:1 can beat.
+- The owner, 2026-12-19 (with a screenshot of a `Running Agent :` row): the Subagent wording and the arrow apply to the subagent rows too. Q18's "status bar only" is revised: `Running Subagent →`, `Ran Subagent →`, `Subagent →`, added to #408.
