@@ -14,3 +14,12 @@ Related: [0061](0061-a-probe-reaches-for-the-users-credentials.md).
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-16.
 - observed: due at the next live check that needs NO_COLOR.
 - status: current
+
+## Attempt 2 (2026-12-19, claude-setup)
+- what: `capture.ps1` and the live-check skill gain what four checks lacked: a `-Tools` demo may run a narrow shell (printing commands, one failing with stderr, in Bash and PowerShell), Glob in its project folder and WebFetch of one fixed page; a Terminal scheme on #d0d0d0; `-Theme` takes a plugin theme (`custom:<plugin>:<slug>`); a background shell so the background-tasks pill shows; windows taller than about 68 rows. One skill-writer ticket on the `capture-tools` integration branch, after a case pass.
+- why: 2026-12-18 and 2026-12-19 ([page](../claude-setup/2026-12-18-better-tui-bundled-font.md)): #419's live check could not show shell results (a `-Tools` demo denies Bash and PowerShell), and engine-scout could not picture how Claude Code draws Bash, Glob, WebFetch and errors for the same reason; the 1.1.8 pill check had no background shell; a #d0d0d0 check had no scheme; `-Theme` refused plugin themes; a check needing more rows was cut at about 68.
+- predicted: the next live check or probe that needs one of these runs `capture.ps1` from the repo with the new option, and its report has no "cannot show" line and no patched copy of the script. The first event: #419's tool-result captures.
+- accepted: by the owner, 2026-12-19 ("yes to all", Q1 option A and Q5b).
+- provenance: claude-setup, lead session `claude-setup-lead-f522` (Opus 5.5), 2026-12-19.
+- observed: due at #419's tool-result captures.
+- status: current
