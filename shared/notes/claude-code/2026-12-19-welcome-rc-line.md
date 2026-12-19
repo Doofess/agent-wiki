@@ -1,0 +1,14 @@
+# The Welcome redraw's `/rc` line: who draws it, can a mod reach it
+
+Engine 2.1.353, 2026-12-19. Scout notes (engine-scout).
+
+## Answers
+1. **Not raised to `ui.render`. observed.** Probe mod `rcprobe` (scratchpad `rcprobe/mod`) hooked `ui.render` for InfoNotice, Welcome, StatusLine, PromptHint, SessionMode, AbovePrompt, BesidePrompt, CommandOutput, Placed, Pane, Underlay, Backdrop, UserMessage, answering Welcome with its own tree. A `capture.ps1 -PluginDir -NoStatusLine` demo still drew `/rc` alone at the left edge, green, dotted underline (`rcprobe/shot.png`), and the log (`rcprobe/log.txt`) held 0 `InfoNotice` rows and no other component carrying `/rc`. So the line is no `InfoNotice` (that is the model-source/enrollment line "with a trailing /command", d.ts 15723-15748; props `text`, `command`, `onScreen`) and none of the logged components.
+   - `Welcome` props (d.ts 15771-15798, logged): `version, model, plan, cwd, agent, isLive` only. No Remote Control prop.
+2. **No in-place recolour or move. read + observed.** d.ts 15754-15760: where the answer does not hold the logo "the engine still draws one dim line after it ... the Remote Control status where no footer shows it", "the logo draws the engine's own whatever a rewrite carries". It is engine-drawn outside the hook, so a mod cannot restyle it, and cannot place it on its folder line. A mod could only draw its own `/rc` text if it knew the state (3).
+3. **No API found. read.** d.ts 2.1.353 searched for remote control / bridge / rc: hits are only the `bridge` origin of inbound prompts (14025, 18194: `prompt.submit` origin kind `bridge`, a phone message, not connection state), `isPersistedOffBox` on a command context (17294, "stored off this machine, as it is while Remote Control is connected"; `true` where unknown, only for commands printing memory paths), session ids (18327). `EngineState` (`$.state.get({plugin:'engine', key})`, d.ts 7373+) has mode, rules, servers (MCP), plugins, focus, cellPixels, tool, command, config, prompt, skill, attribution, vcs, agent, session, telemetry, turn, ui: no RC key. Setting `remoteControlAtStartup` exists in the binary (offset ~109138748, ~105474516) and could be read from settings via `$.fs`, but it is the at-startup preference, not the live state (`/rc active|reconnecting|failed`).
+- Binary: the strings `/rc`, `/rc active` sit at 109241329 right after `site:welcome:copy`; `/rc reconnecting`, `/rc failed` at ~110686769 beside "Disconnect Remote Control" and `[bridge:repl]` log strings. The JS between them is not readable text (string pool), so props and call site are not shown by the binary; the answer rests on the probe.
+
+## Unknown
+- What state produces plain `/rc` (green) versus `active`: the demo had RC off at startup. Not probed with RC connected (needs the user's login/bridge).
+- Whether the line appears only because the logo is redrawn (the base picture puts `/rc` on the folder line instead).
