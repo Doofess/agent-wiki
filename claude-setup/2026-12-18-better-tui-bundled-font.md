@@ -84,3 +84,11 @@ State, to resume:
   - Readable under any theme that matches the terminal's kind; a mismatched theme leaves the unreachable parts unreadable, which only the Q15 hint can address.
 - The comparison pictures for Q13 (`compare-dark.png`, `compare-light.png`, 2026-12-19, installed 1.1.6): on dark, `auto` and better-tui-dark differ only in diff shading; on light, `auto`'s diff shading is pale, its greys are #5f5f5f against #4a4a4a, and its logo orange reads 2.89:1. The status bar orange and the chip match.
 - #407 passed its live check (8 burst frames #ff0b00 at 4.94:1 with no flicker; light #e20800 at 4.52:1, 0.133 from high's letters) and is merging into `fable-red`.
+- The owner, 2026-12-19:
+  - Q13: "Auto theme looks good. almost no difference", so built-in `auto` is the recommended theme.
+  - "yes to all" for Q21–Q26: redraw the diff first, then the Spinner and Welcome in the orange, then other tool results and notices; markdown not now; the generated themes stay optional until a later comparison; one spec, "better-tui with no setup".
+  - Q27: "i would like to use the plugin like anyone else. no install.ps1 for me", so `install.ps1` does not set his theme.
+  - Q28: yes, ADR 0006 "Colour correction through redraws, not the theme", and the glossary terms of Q12.
+  - The goal statement: "i want this to be offical plugin so i can't change settings sliently but i can encourge users to change them. but in the end i want this to be really good out of the box, no settings changed."
+  - Q29: "we don't need install.ps1 at all" (scope being confirmed).
+  - Q30: at narrow widths, after the activity, the gap before the time goes to one space, then the agent's name is cut with `…` (#408).
