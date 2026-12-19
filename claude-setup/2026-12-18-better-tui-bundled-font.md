@@ -76,3 +76,11 @@ State, to resume:
 - #407 built (4d5a092): the Fable red is #ff0b00 on #0C0C0C, #e20800 on #f6f5f3. It needs the owner's OK to aim Fable's light word at 4.5:1 instead of Q74's 7:1, since at 7:1 no red stays 0.07 from `error`. On mid-greys (#636363–#808080) it stands only 0.012–0.023 from `error`, which no colour at 4.5:1 can beat.
 - The owner, 2026-12-19 (with a screenshot of a `Running Agent :` row): the Subagent wording and the arrow apply to the subagent rows too. Q18's "status bar only" is revised: `Running Subagent →`, `Ran Subagent →`, `Subagent →`, added to #408.
 - The owner, 2026-12-19, Q20: yes. Fable's light word aims at 4.5:1, not Q74's 7:1, and the mid-grey shortfall is accepted (#407).
+- The Fable agent, 2026-12-19, on colour correction with no theme (2.1.353; probe mod in the lead's scratchpad `fable\redrawprobe`, picture `fable\redraw-02.png`):
+  - Why only drawing works: the engine asks the mod whether to draw 30 components, while every other colour is a theme-table lookup with no hook.
+  - Proven by redrawing in the mod's own colours: the Edit/Write diff (`ToolResult` carries `structuredPatch`), the Spinner, Welcome, and assistant markdown (`AssistantMessage.text` is the source). Once the mod draws the assistant block, `CodeBlock` is not raised and fences show raw.
+  - Unreachable: the input box, dialogs, thinking, system and error rows, toasts and engine syntax colours.
+  - Proposed order: the diff, then the Spinner and Welcome orange, then other tool results and notices; markdown not now. The chips need nothing new, since the mod draws them.
+  - Readable under any theme that matches the terminal's kind; a mismatched theme leaves the unreachable parts unreadable, which only the Q15 hint can address.
+- The comparison pictures for Q13 (`compare-dark.png`, `compare-light.png`, 2026-12-19, installed 1.1.6): on dark, `auto` and better-tui-dark differ only in diff shading; on light, `auto`'s diff shading is pale, its greys are #5f5f5f against #4a4a4a, and its logo orange reads 2.89:1. The status bar orange and the chip match.
+- #407 passed its live check (8 burst frames #ff0b00 at 4.94:1 with no flicker; light #e20800 at 4.52:1, 0.133 from high's letters) and is merging into `fable-red`.
