@@ -135,3 +135,7 @@ The owner still has a hand check of 1.1.8: an idle background-shell pill should 
 - live-checker shells writing stray files into the main checkout (twice);
 - the merger pushing fixes before the record;
 - `capture.ps1` gaps: no #d0d0d0 scheme, `-Theme` refuses plugin themes, no background shell for a pill check, and a window capped at about 68 rows.
+- Handoff update, 2026-12-19: #424's builder reported. It is done at `c3d199c` on `worktree-agent-a490f31b1a743c8f7`: 1699 Python OK (one flaky capture test passed on rerun), 377 mod pass, validate OK, version 1.1.9. Next comes its live check on that worktree with the TaskStop recipe at 60 columns, dark and light. The transcript row should read `Ran Subagent → chipp… · Haiku ⚡ medium (stopped) 1m 0s` with the tokens dropped; the task list is the same with the tokens kept. Then merge into `taskstop-stopped`, open the PR and run the review round. Builder notes:
+  - an aborted run now also reads stopped (a trigger the ticket didn't name), so an interrupted foreground agent reads stopped in the task list too;
+  - TaskStop's `task_id` equalling the agent's id is unconfirmed (an engine-scout question);
+  - the live-check skill's `SKILL.md:59` still says the row draws as finished, so a skill-writer line goes with the PR.
