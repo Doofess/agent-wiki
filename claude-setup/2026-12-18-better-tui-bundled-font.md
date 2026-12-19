@@ -65,3 +65,12 @@ State, to resume:
   - Q12: the glossary takes **Symbol icons** (any font), **Nerd Font icons** and **word labels**.
 - The Claude Code scout, 2026-12-19, on 2.1.353 (notes `shared/notes/claude-code/2026-12-19-colours-without-custom-theme.md`): there is no route to the generated themes' colours without a custom theme. A theme's `base:"auto"` reads as dark and per-mode overrides are ignored; plugin settings drop `theme`; no hook reaches colours beyond `ui.render`. Plugin-shipped themes (`custom:<plugin>:<slug>`) work once selected. The dark #666666 rows are the terminal foreground drawn faint (SGR 2), which no theme can move. The 2.1.353 dark table is unchanged. On dark, built-in `auto` loses nothing; on light it stays readable for text but changes the look. Q13–Q16 (auto as the default, chips from the theme's chip keys, a mismatch hint, closing #396) went to the owner.
 - better-tui 1.1.6 (PR #406, `Doofess/claude-setup@a12ceb8`) was merged and installed on 2026-12-19, closing #403, #404 and #405.
+- The owner, 2026-12-19:
+  - Q13: "first show me how it looks in dark and light", so a live checker is taking `auto` vs better-tui theme comparisons;
+  - Q14: "why am i able to let the mod draw something without needing to change a setting but colors require the theme ... we can somehow build the color correction part without needing this", so the Fable agent is designing colour correction through `ui.render` alone;
+  - Q15: yes, a one-line hint when the theme's kind doesn't match the terminal;
+  - Q16: "i want to achieve my goals without needing to mess with the set theme", so #396 and #401 are closed not planned and #396's branch is removed;
+  - Q17: the single arrow `→`;
+  - Q18: arrows only in the status bar's word labels (`Time →`, `Branch →`, `Repo →`), so the subagent rows keep ` : `;
+  - Q19: ⚷ (U+26B7) is the repo's Symbol icon.
+- #407 built (4d5a092): the Fable red is #ff0b00 on #0C0C0C, #e20800 on #f6f5f3. It needs the owner's OK to aim Fable's light word at 4.5:1 instead of Q74's 7:1, since at 7:1 no red stays 0.07 from `error`. On mid-greys (#636363–#808080) it stands only 0.012–0.023 from `error`, which no colour at 4.5:1 can beat.
