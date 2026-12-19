@@ -92,3 +92,4 @@ State, to resume:
   - The goal statement: "i want this to be offical plugin so i can't change settings sliently but i can encourge users to change them. but in the end i want this to be really good out of the box, no settings changed."
   - Q29: "we don't need install.ps1 at all" (scope being confirmed).
   - Q30: at narrow widths, after the activity, the gap before the time goes to one space, then the agent's name is cut with `…` (#408).
+- The owner, 2026-12-19, Q29: "I'm talking about the bettr-tui mod only". So `install.ps1` does nothing for better-tui: no plugin install, no theme move, no Nerd Font and no Windows Terminal font, and `-Check` drops its better-tui and font rows. The owner installs better-tui with `claude plugin install`, as any user does. `install.ps1`'s other jobs stay. The grilling's frontier is empty, and `/mattpocock-skills:to-spec` is next ("better-tui with no setup").
