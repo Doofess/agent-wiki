@@ -14,3 +14,4 @@ Related: [0034](0034-a-demo-cannot-start-the-session-a-check-needs.md), [0035](0
 - provenance: claude-setup, lead session `claude-setup-lead-f522` (Opus 5.5), 2026-12-19.
 - observed: due at the first live checks after the ticket lands.
 - status: current
+- 2026-12-19: #438's builder (ade4dc7, `worktree-agent-a97f6a21a234d7d95`) built the `CreateProcess` launch with `SW_SHOWNOACTIVATE` on every path (WindowsTerminal.exe received show command 4), but its two cold-start probes still took the foreground from the owner's fullscreen Counter-Strike 2 (about 21 s and 0.9 s). The attempt does not hold as built; a platform-scout is finding why, and whether a second desktop or a windowless render (ConPTY into xterm.js in headless Edge) avoids it. The branch is held out of `capture-tools`.
