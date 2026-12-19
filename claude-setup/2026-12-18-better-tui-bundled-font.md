@@ -139,3 +139,10 @@ The owner still has a hand check of 1.1.8: an idle background-shell pill should 
   - an aborted run now also reads stopped (a trigger the ticket didn't name), so an interrupted foreground agent reads stopped in the task list too;
   - TaskStop's `task_id` equalling the agent's id is unconfirmed (an engine-scout question);
   - the live-check skill's `SKILL.md:59` still says the row draws as finished, so a skill-writer line goes with the PR.
+- Handoff update, 2026-12-19: #419's builder reported. It is done at `e95b9f9` on `worktree-agent-ab5a860b6c1405028`, having merged `origin/main` (the version kept at 1.2.0) and the `spec-409` tip `5630d3c`: 1643 Python OK, 455 mod pass, validate OK.
+  - **Built:** short Bash and PowerShell results, the `Read N files` line and notices, redrawn in `hooks/results.tsx`. The README, manual, ADR 0006 and glossary edits (Q37, Q42) are in, and the manifest's slice end is done.
+  - **Next:**
+    1. A live check on that worktree: the recolours on dark and light, the `⎿` indent, the 3-line limit, and the notice's ` · ` and command colour.
+    2. A merger takes it into `spec-409`. It already holds main, so step 2 of the next steps above is done.
+    3. Push, then the review round.
+  - **Review note:** `mods/better-tui/README.md:85` and `:92` repeat the generated-themes paragraph.
