@@ -1,0 +1,49 @@
+# -Tools demo with a narrow shell: engine facts (Claude Code 2.1.353, 2026-12-19)
+
+Binary: `C:\Users\Home Office\.local\bin\claude.exe`, 2.1.353. Probes: `claude -p --model haiku --effort low --permission-mode dontAsk --settings <file> ...`, CLAUDE_CODE_*, CLAUDECODE, CLAUDE_PID stripped, cwd a scratchpad folder (untrusted), run on the real config (a fallback: no login-free route gives a model turn). Probe files in `...\scratchpad\p1`, `p2`; theme probe in a scratch config dir (no login), removed.
+Real-config leftovers: transcripts under `~/.claude/projects/`, a few `~/.claude/shell-snapshots/snapshot-bash-*.sh` (36 -> 37), debug/session state. `enabledPlugins` and `known_marketplaces.json` unchanged before/after. Note: the user's real-config Marshell PreToolUse hook also ran in every probe.
+
+## 1. Permission rules for Bash / PowerShell in dontAsk (observed)
+
+Allow rules used: `Bash(python --version)` / `PowerShell(python --version)` (exact), then `...:*` (prefix). (`echo` is a poor test command: it is read-only and auto-allowed, so `Bash(echo hi)` proves nothing; `echo $HOME` was refused, `echo hi > x.txt` refused.)
+
+Exact rule, Bash (haiku reports, x.txt/err.txt never created):
+- `python --version` ran; `> x.txt` refused; `2>err.txt` refused; `$HOME` as argument refused; `$(echo a)` refused; `python -V` refused; `python --version --foo` refused.
+- Chains: `python --version; python --version` and `&&` ran (each subcommand matches the rule). `python --version; python -V` and `&& python -V` refused. `python --version; echo hi` ran (echo is read-only). `python --version && python --version --x` refused.
+- `| cat` ran (cat read-only); `2>&1` ran (stderr-to-stdout is not a file redirect).
+PowerShell exact: `> x.txt` refused, `$HOME` and `$env:USERNAME` args refused, `; python -V` refused, `--foo` refused; `; Get-Date`, `2>&1`, `| Out-String` ran (read-only/safe). One run reported `python --version; python -V` as "ran" under the prefix rule with a single output line; a repeat of the same chain under the prefix rule (`; python -V`, `; python -c ...`, `&& python -c ...`, `; Set-Content`) was refused 4 of 4. Treat the first as a model misreport.
+
+Prefix rule `Bash(python --version:*)`: redirect `> x.txt` refused, `2>err.txt` refused, `$HOME` refused, `$(echo a)` refused, chains whose other part does not match the prefix (`; python -V`, `&& python -V`) refused. Allowed: extra args (`--foo`, exit 2 reported), a chain whose parts both match (`&& python --version --x`), read-only `; echo hi`. So a prefix rule does NOT let redirects or variables through; it lets any argument tail through (so `Bash(echo:*)` would let `echo anything` run, only no redirect/expansion). PowerShell prefix: same refusals for `>`, `$HOME`, `$env:`, and non-matching chains.
+
+PreToolUse hook on `Bash|PowerShell` (matcher `Bash|PowerShell`, python script exit 2 unless the command is on an exact list) (observed):
+- Loaded from `--settings` in an untrusted scratchpad folder: yes, it ran (debug log `Hooks: PreToolUse:Bash [python ...] finished with status 2`, then `Hook result has permissionBehavior=deny`). The hook beat the allow rule: `python -V` was on the allow list (`--allowedTools "Bash(python -V)"`) and still refused. Tool output text: `refused by probe hook: not on the exact list` reached the model.
+- Subagents: yes. A general-purpose subagent's Bash call fired the hook (stdin has `agent_id`, `agent_type`) and `python -V` was refused there too.
+- Permission modes: held in dontAsk, bypassPermissions, acceptEdits, plan, default: each debug log has 2 status-2 hook runs and 2 `permissionBehavior=deny` for Bash and PowerShell, while the listed command ran in bypass. Hook stdin carries `permission_mode`.
+- A hook that crashes or cannot start (an unquoted path with a space, python exit 2 "can't open file") also blocks: exit 2 is a deny. Quote the script path in the hook command.
+- Hook input fields seen: `tool_name`, `tool_input.command`, `permission_mode`, `agent_id`, `agent_type`.
+
+## 2. PowerShell tool, profile, files (observed unless noted)
+
+- The PowerShell tool is present in a session started with every CLAUDE_CODE_* stripped (and with Git Bash installed): the probe listed both tools and ran PowerShell calls. Binary text (read): `Set CLAUDE_CODE_USE_POWERSHELL_TOOL=1 to turn on the PowerShell tool (preview)` is a hint shown elsewhere; here it was on without the variable.
+- PowerShell profile: not loaded. The tool's pwsh command line (read via `Get-CimInstance Win32_Process` inside the tool): `pwsh.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$__claudeCodeScript = $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT; ... Invoke-Expression ..."`. PowerShell 7.7.1.
+- Bash: `bash -c` (`$-` = `hBc`, `login_shell off`, non-interactive), so no rc by itself, but each command first runs `source ~/.claude/shell-snapshots/snapshot-bash-<id>.sh`, a snapshot of the shell setup (aliases, functions, options) taken at Claude Code start. Binary text (read): "Each Bash command first runs a snapshot, kept there, of the shell setup (aliases, functions, options)... Claude Code takes a new snapshot each time it starts, so a person can change their shell startup file, such as ~/.bashrc or ~/.zshrc, and restart Claude Code." The snapshot is built from the user's startup file; this PC has no ~/.bashrc/.bash_profile/.profile, so its snapshot (62 lines) holds only an `rg` function and the like (first lines read).
+- Written by running a shell tool: `~/.claude/shell-snapshots/snapshot-bash-<12 chars>.sh` (one per session start; the folder holds 37 now); background task output `%TEMP%\claude\<16-hex>\<session uuid>\tasks\<id>.output` (path printed by the engine for a background command); `%TEMP%\claude\<16-hex>\<session uuid>\started`; `~/.claude/session-env/<session>/` (folder exists per session); the transcript under `~/.claude/projects/`. Env of a shell child: `CLAUDE_CODE_*` (SESSION_ID, ENTRYPOINT, EXECPATH, MESSAGING_*, CHILD_*), `CLAUDECODE`, `CLAUDE_PID`, `TMPDIR=/tmp`/`TMP` set by the engine.
+- Process tree (observed): claude.exe -> `bash.exe -c "source <snapshot> ..."` (twice nested, msys) -> `sleep.exe`; PowerShell: claude.exe -> `cmd.exe /d /s /c "chcp 65001 >nul & pwsh.exe ..."` -> `pwsh.exe`, plus conhost.
+
+## 3. Force-stopping claude.exe (observed)
+
+Probe session (`-p`, settings file `s5q3.json`, pid 43844): a background `sleep 301` (Bash, run_in_background), a background `Start-Sleep 302` (PowerShell), a foreground `sleep 150`. After `Stop-Process -Id 43844 -Force`: the claude process was gone; after 5 s and again 25 s, still alive: `sleep.exe` 301 (22372), `sleep.exe` 150 (34432, the foreground one), the PowerShell tool's `pwsh.exe` (29328), and the four `bash.exe` wrappers. Only `cmd.exe` (the pwsh launcher) had exited. So children survive: they are not killed with the session. I stopped each by its own PID afterwards (sleeps and pwsh by `Stop-Process -Id`; the bash wrappers then ended by themselves); none remained.
+Implication: a `Start-Sleep 300` or `sleep 300` started by a demo outlives `stop-demo.ps1`'s claude stop for up to its own length; give such a command a short fixed length, or have the stop script also look for them (not tested: Job-object or window-close effects with a real Windows Terminal demo; this was `-p` with no console).
+
+## 4. Read rule and Glob/Grep (observed)
+
+Settings `permissions.allow: ["Read(//c/Users/.../p2/in/**)"]`, cwd elsewhere, dontAsk, no `--allowedTools` for Glob/Grep: Glob and Grep with `path` in `p2/in` ran; the same on `p2/other` refused. With no rule at all both refused. A rule `Glob(<path>/**)` is not accepted: the engine printed `Permission allow rule (..\r2.json): Glob(//c/.../p2/in/**) is not matched by file permission checks - only Read(path) rules are. Use Read(//c/.../p2/in/**) instead (Read rules cover all file-reading tools).` and all three calls were refused. So: `Read(<folder>/**)` covers Glob and Grep inside that folder; a Glob rule cannot be path-scoped (a bare `Glob` allow would be tool-wide). Caveat: `--allowedTools Read` (bare) made every Read run in an earlier probe: that is the tool-wide form, not the rule.
+
+## 5. Plugin themes
+
+- `--plugin-dir` vs installed copy (observed, scratch config, installed `themeprobe@probemkt` from a local marketplace + a `--plugin-dir` copy of the same name): debug line `Plugin "themeprobe" from --plugin-dir overrides installed version`. So the session loads the `--plugin-dir` folder's copy of the plugin (including its `themes/`), not the installed one. (That the `themes/` of that copy are the ones listed was not observed: no way to see the theme list without an interactive session.)
+- Id form: docs and earlier notes give `custom:<plugin>:<slug>` where `<slug>` is the file name without `.json` (this wiki: `2026-12-13-mod-statusbar-port-refresh-2.1.346.md` observed `custom:sbprobe:probe-t` for a `--plugin-dir` plugin on 2.1.346; `2026-12-15-marketplace-distribution-of-mods.md` expected the manifest `name` for a marketplace install, untested). I found no marketplace name in the id: the docs page `code.claude.com/docs/en/plugins/components#themes-and-output-styles` shows only `themes/<slug>.json` and says output styles appear as `<plugin>:<name>`; the string `custom:` could not be located in the 2.1.353 binary (searched ASCII and UTF-16). NOT verified for a marketplace install on 2.1.353: needs an interactive session (`/theme` list, or a `capture.ps1` demo with the plugin installed). The scratch-config probe cannot show it (no login, no render).
+
+## Not found / unknown
+- Whether `custom:<plugin>:<slug>` carries the marketplace name for a marketplace install (2.1.353): no evidence either way beyond the expectation above.
+- Behaviour of children after a force stop in a real Windows Terminal demo (probe was headless `-p`).
