@@ -50,3 +50,9 @@ State, to resume:
 - The owner, 2026-12-19: "if no icon for git then the fallback is 'Repo :'". Where no fitting Unicode glyph exists for the repo piece, the any-font set draws the label `Repo :`.
 - Open with the owner: Q1 (drop Font setup if icons work on any font), Q2 (the Unicode look rules), Q3 (Nerd Font icons kept where present), Q4 (priority order when no route keeps everything without a custom theme), and Q5 (fold #405 into 1.1.6: the built-in review found that 1.1.6 regresses greyer light backgrounds against 1.1.5).
 - The owner, 2026-12-19: a Fable agent's row in one constant red, more saturated than high effort's, with no neon pulse. Filed as #407, for better-tui 1.1.7.
+- The owner, 2026-12-19, "yes to all" to the lead's Q1–Q5:
+  - Q1: if icons work on any font, Font setup is dropped entirely and ADR 0004's rule stands. This supersedes Q1–Q7 of 2026-12-18 above, unless the research finds no way.
+  - Q2: the any-font icons are one-colour Unicode in the bar's colours, one cell each, never colour emoji. The three repo logos become one plain repo symbol, or `Repo :`.
+  - Q3: Nerd Font icons stay where a Nerd Font is recognised, the Unicode set everywhere else, and plain words only where the Unicode set can't draw.
+  - Q4: when no route keeps all of the custom theme's results, the order is readability (4.5:1) everywhere, then the agent chips matching, then Anthropic's orange, then exact per-background correction. The custom themes stay as an option.
+  - Q5: #405 is folded into 1.1.6 (PR #406): on every light background, the word fill is the darker of its pair, at least 0.07 from its line, and the text reads at 4.5:1 on all four diff fills.
