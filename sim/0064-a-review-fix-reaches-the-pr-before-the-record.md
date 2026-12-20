@@ -10,5 +10,5 @@ opened: 2026-12-19
 - predicted: on the next PR whose review round has fixes, the merger pushes them only after the lead's `--pending` record, and the gate takes the `--fixes-of` record in that one round.
 - accepted: by the owner, 2026-12-19 ("yes to all", Q5a).
 - provenance: claude-setup, lead session `claude-setup-lead-f522` (Opus 5.5), 2026-12-19.
-- observed: due at the next PR whose review round has fixes, once the line lands.
+- observed: 2026-12-20, as predicted, on two PRs (lead `claude-setup-lead-c22a`): PR #445's and PR #446's mergers each merged the round's fixes unpushed, said they would push only on the reviewed-head phrase, and pushed once told; the gate took each `--fixes-of` record (5160441 of ff2f9ad, ee9dad2 of 2e8e68f) in one round ([page](../claude-setup/2026-12-18-better-tui-bundled-font.md), "Resumed, 2026-12-20").
 - status: current
