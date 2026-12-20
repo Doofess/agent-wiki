@@ -84,6 +84,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [Claude Code engine facts](shared/claude-code-engine-facts.md): engine behaviour proven by probes, with version and date (subagents, skills, project config, mod surfaces, the auto-compact window).
 - [agy image generation on Google AI Plus](shared/agy-image-generation.md): whether the Antigravity CLI can make images for the designer, with research and a one-image probe that failed with HTTP 500 on 2026-12-04.
 - [Desktop health baseline](shared/desktop-health-2026-10.md): the desktop PC's 2026-10-09 health pass, its open items and what was changed.
+- [Desktop health pass 2026-12](shared/desktop-health-2026-12.md): the 2026-12-20 pass: the Claude Desktop G-Sync stall, Defender and `%TEMP%` test leftovers as the slowdown, Defender changes with their undo, open items.
 
 ## marshell
 
