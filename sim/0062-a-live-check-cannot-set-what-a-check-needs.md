@@ -21,5 +21,5 @@ Related: [0061](0061-a-probe-reaches-for-the-users-credentials.md).
 - predicted: the next live check or probe that needs one of these runs `capture.ps1` from the repo with the new option, and its report has no "cannot show" line and no patched copy of the script. The first event: #419's tool-result captures.
 - accepted: by the owner, 2026-12-19 ("yes to all", Q1 option A and Q5b).
 - provenance: claude-setup, lead session `claude-setup-lead-f522` (Opus 5.5), 2026-12-19.
-- observed: due at #419's tool-result captures.
+- observed: 2026-12-20, partly as predicted (lead `claude-setup-lead-c22a`, [page](../claude-setup/2026-12-18-better-tui-bundled-font.md)): #419's tool-result captures and spec #409's end-to-end check ran `capture.ps1` from the repo with `-Tools` (shell, Edit, Read, Grep, WebFetch), `-Keys` and `-Flags`, with no patched copy; but the plugin-theme capture of #419's review fixes was skipped as "`-Theme` refuses plugin themes", as that part of this attempt (#434) merged only later that day (PR #459, `Doofess/claude-setup@8fbc913`); its live check then drew a scratch plugin's theme and refused two bad ones before a window. Taller windows (#435) are still open.
 - status: current
