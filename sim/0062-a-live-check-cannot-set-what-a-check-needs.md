@@ -30,5 +30,6 @@ Related: [0061](0061-a-probe-reaches-for-the-users-credentials.md).
 - predicted: the next live check of agent rows after the ticket lands captures a finished foreground `Ran Subagent` row, with no "not reached" line for it.
 - accepted: by the owner, 2026-12-20 (retro of #419, "I'll go with you").
 - provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
-- observed: due at the next live check of agent rows once the ticket lands.
+- landed: 2026-12-20, `Doofess/claude-setup@9499c7b` (PR #464, #463: `capture.ps1 -ForegroundAgents` puts `CLAUDE_CODE_FORK_SUBAGENT` `"0"` in the demo's settings `env`; why: [note](../shared/notes/claude-code/2026-12-20-agent-call-background-fork-mode.md)).
+- observed: 2026-12-20, as predicted (lead `claude-setup-lead-c22a`): the live check after the merge captured `Ran Subagent → researcher · Opus high done 1s · 4k` with its answer in the same turn and no `Backgrounded agent` line, on dark and light; without the switch the row still read `Backgrounded agent`.
 - status: current
