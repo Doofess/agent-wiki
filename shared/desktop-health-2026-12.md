@@ -79,3 +79,11 @@ Undo, elevated: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority
 ## Temp cleanup on 2026-12-20
 
 Everything in `%TEMP%` older than 48 hours was deleted: 70.55 GB in 3,924,133 files and 2,865,268 folders; C: free space went from 745.64 GB to 822.90 GB. Kept: entries written in the last 48 hours (about 2.15 GB, live session scratchpads among them), 185 unreadable entries, 71 loose agent notes and scripts in the `%TEMP%` root (`handoff-*.md`, `issue-*.md`, `pr*.md` and the like), and `marshell-scout` (0.2 GB). The Marshell test suite's leftover `.tmp*` folders were the bulk; its temp cleanup was not fixed that day.
+
+## Later on 2026-12-20
+
+- **Claude Desktop profile applied.** The user chose the per-app NVIDIA profile. The application `claude_pzs8sxrjxfjjc` was added to NVIDIA's predefined "Claude Desktop" profile beside `claude.exe`, with NVIDIA Profile Inspector 3.0.2.1; that profile already carried `GSYNC - Application State` (`0x10A879CF`) = 1 "Force Off", so no setting was written, and the Base Profile export was hash-identical before and after. Undo: remove that application from the profile in the tool. Whether it cures the stall was untested when this was written: it needs a full restart of Claude Desktop. The next candidate is the `disable-direct-composition` flag above.
+- **Memory integrity left on.** Riot's "Vanguard Security Requirements" page (dated 2026-05-31) lists Memory Integrity (HVCI/VBS) among features Vanguard may require, and `VAN: RESTRICTION: 5` is the error for it; FACEIT requires VBS for all players and HVCI where its anti-cheat asks (FACEIT's pages returned 403, wording from search excerpts).
+- **Airport build output deleted.** Seven cargo `target` directories under `C:\dev\Airport\.claude\worktrees` (232.4 GB by file size); no worktree, branch or source file was touched. C: had 977.7 GB free afterwards.
+- **Core parking** left at the plan's default, on the lead's recommendation.
+- **Test temp folders.** The user agreed to hand the fix to the claude-setup lead; the request went to session `claude-setup-lead-e0c0` that evening, with no reply when this was written.
