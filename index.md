@@ -72,6 +72,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0064 a review fix reaches the pull request before the lead records the reviewed head](sim/0064-a-review-fix-reaches-the-pr-before-the-record.md): #399's merger pushed fixes before the record, a second round, 2026-12-18; attempt 1, a merger.md line, 2026-12-19.
 - [0065 a live-check demo window takes the foreground](sim/0065-a-demo-window-takes-the-foreground.md): the owner's keystrokes landed in demos, 2026-12-19; the no-activate launch did not hold; closed 2026-12-20, work pauses while the owner plays.
 - [0066 a live-check demo registers with Remote Control](sim/0066-a-demo-registers-with-remote-control.md): 406 offline demo peers in ListAgents, 2026-12-20; attempt 1, the demo's settings file turns its start-up off.
+- [0067 live-check demos that edit Windows Terminal's settings interfere](sim/0067-parallel-demos-share-terminal-settings.md): three `-Font` runs lost to "window not found" and a parallel batch discarded, 2026-12-20; attempt 1, #440.
 
 ## Shared
 

@@ -23,3 +23,12 @@ Related: [0061](0061-a-probe-reaches-for-the-users-credentials.md).
 - provenance: claude-setup, lead session `claude-setup-lead-f522` (Opus 5.5), 2026-12-19.
 - observed: 2026-12-20, partly as predicted (lead `claude-setup-lead-c22a`, [page](../claude-setup/2026-12-18-better-tui-bundled-font.md)): #419's tool-result captures and spec #409's end-to-end check ran `capture.ps1` from the repo with `-Tools` (shell, Edit, Read, Grep, WebFetch), `-Keys` and `-Flags`, with no patched copy; but the plugin-theme capture of #419's review fixes was skipped as "`-Theme` refuses plugin themes", as that part of this attempt (#434) merged only later that day (PR #459, `Doofess/claude-setup@8fbc913`); its live check then drew a scratch plugin's theme and refused two bad ones before a window. Taller windows (#435) are still open.
 - status: current
+
+## Attempt 3 (2026-12-20, claude-setup)
+- what: a live-check demo can run a subagent in the foreground. First an engine-scout finds what makes a demo's Agent calls run in the background (a setting, an environment variable, the tool's schema in that session, or the model); then a skill-writer ticket on `capture.ps1` and the live-check skill, built to what it finds.
+- why: on 2026-12-20 every demo's Agent call ran in the background, even when the prompt asked for the foreground (the demo's model said "the Agent tool has no run_in_background setting"), so spec #409's end-to-end check and #456's docs picture could not show a finished foreground `Ran Subagent` row ([page](../claude-setup/2026-12-18-better-tui-bundled-font.md)). Same root cause as attempts 1 and 2: the capture cannot set up what a check needs. From the owner's retro of #419, 2026-12-20.
+- predicted: the next live check of agent rows after the ticket lands captures a finished foreground `Ran Subagent` row, with no "not reached" line for it.
+- accepted: by the owner, 2026-12-20 (retro of #419, "I'll go with you").
+- provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
+- observed: due at the next live check of agent rows once the ticket lands.
+- status: current
