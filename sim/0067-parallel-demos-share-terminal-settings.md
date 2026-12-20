@@ -11,5 +11,6 @@ opened: 2026-12-20
 - correction, 2026-12-20 (#440's builder, measured): the theme hint shows from about 2 s to 15 s of a session, so `-Wait 15` (in what and why above) lands after it; PR #465 lets `-Wait` start at 5 and holds the demo to 15 s before its stop.
 - accepted: by the owner, 2026-12-20 (retro of #419, "I'll go with you").
 - provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
-- observed: due at the next live check with two or more such demos once #440 lands.
+- landed: 2026-12-20, `Doofess/claude-setup@b3065af` (PR #465, #440: the temporary profile holds the scheme, the title suppression and the `LIVECHK` title, which a Terminal reload puts back from the profile ([note](../shared/notes/windows/2026-12-20-wt-reload-open-tab.md)); every `-Background` capture but beside `-Profile` or `-Keep` gets one; #431's case 2 refusal dropped by the owner; `-Wait` from 5 with a hold to 15 s).
+- observed: 2026-12-20, as predicted (lead `claude-setup-lead-c22a`): the live check after the merge started three `-Font` demos together, then a `-Background f6f5f3`, a `-Background d0d0d0` and a `-FontSize 9` demo together: every capture exited 0 and closed its own window, no "window not found", none discarded; the theme hint captured on dark and light by the new recipe.
 - status: current
