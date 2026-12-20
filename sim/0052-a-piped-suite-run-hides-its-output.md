@@ -34,5 +34,6 @@ Found the same day, before the landing: `tests/run.py` prints its whole report o
 - predicted: the next report of a red whole-suite run, piped or not, names the failing test.
 - accepted: by the owner, 2026-12-20 ("yes please").
 - provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
+- landed: 2026-12-20, `Doofess/claude-setup@c7dd258` (PR #462, one review round: it also names an unexpected success, counts tests not run, and falls back to unittest's own text where a private class is missing); the six agent files' suite note says so; `install.ps1` ran from main the same day.
 - observed: due at the next red whole-suite run once #461 lands.
 - status: current
