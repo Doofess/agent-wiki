@@ -1,0 +1,14 @@
+---
+id: 0066
+name: a live-check demo inherits the owner's Remote Control start-up and registers as a peer
+opened: 2026-12-20
+---
+
+## Attempt 1 (2026-12-20, claude-setup)
+- what: `capture.ps1`'s scratch `--settings` file for each demo sets `"remoteControlAtStartup": false`, with its reason beside it, and a test at the live-check scripts' seam pins it. Skill-writer ticket.
+- why: on 2026-12-20 the lead's ListAgents listed 406 offline Remote Control peers, nearly all named after live-check demo prompts (`Example.com page title`, `Plain greeting`), as each demo is an interactive session under the owner's `remoteControlAtStartup: true` (user settings and the template `settings.json`). Engine-scout, [note](../shared/notes/claude-code/2026-12-20-remote-control-autostart-optout.md): a `--settings` value outranks user settings; no flag or env var does it; not probed.
+- predicted: after the ticket merges and `install.ps1` runs, the next lead session's ListAgents shows no new peer named after a demo prompt from that day's live checks.
+- accepted: by the owner, 2026-12-20 ("yes to the rest").
+- provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
+- observed: due at the first lead session after the ticket merges and `install.ps1` runs from main.
+- status: current
