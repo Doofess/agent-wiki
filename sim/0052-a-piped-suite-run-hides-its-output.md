@@ -13,7 +13,7 @@ On 2026-12-10 #268's mod-dev ran `python tests/run.py` through `tail`; the run m
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#278.
 - landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
-- observed: due after the next three builder sessions that run the whole suite, once #278 lands.
+- observed: 2026-12-20, not as predicted (lead `claude-setup-lead-c22a`): #435's builder and the merger of `tall-435` each piped a whole-suite run through `tail -15`, which cut the failing test's name from a one-off failure (1625 tests, `failures=1`), green on rerun; the test is still unknown. The instruction alone did not stop the pipe; attempt 3 makes the runner's output survive it.
 - status: current
 
 Found the same day, before the landing: `tests/run.py` prints its whole report only at the end (`Doofess/claude-setup@ca2c1a6`, `tests/run.py` around line 172), so an unpiped run's output file also stays empty while it runs (#278's builder saw it). The pipe was not the cause; a runner progress line is offered to the owner as the next attempt.
@@ -26,4 +26,13 @@ Found the same day, before the landing: `tests/run.py` prints its whole report o
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10; Doofess/claude-setup#281.
 - landed: 2026-12-10, `Doofess/claude-setup@f9320bc` (PR #283, two review rounds: round 1 made the line throttle-proof under load in tests); `install.ps1` ran from main the same day.
 - observed: due at the next whole-suite run that moves to the background, once #281 lands.
+- status: current
+
+## Attempt 3 (2026-12-20, claude-setup)
+- what: `tests/run.py` ends its output with the id of each failing or erroring test, after unittest's counts line, so a run cut to its last lines by `tail` still names them. Skill-writer ticket, Doofess/claude-setup#461.
+- why: attempt 1's observation above: on 2026-12-20 two agents piped through `tail -15` despite the unpiped instruction, and a one-off failure's name was lost twice; unittest prints each failure's name before the counts.
+- predicted: the next report of a red whole-suite run, piped or not, names the failing test.
+- accepted: by the owner, 2026-12-20 ("yes please").
+- provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
+- observed: due at the next red whole-suite run once #461 lands.
 - status: current
