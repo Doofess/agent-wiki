@@ -121,6 +121,14 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [2026-12-01 agent workflow rollout](omnichannel-platform/2026-12-01-agent-workflow-rollout.md): step 3 of the rollout. The starting state at 85977d78, the surveys, Matt's plugin (PR #239) and per-repo setup (95edb1d8, PR #240), the five grilling rounds of 2026-12-01 (clients + server builders, superpowers out, tracking docs frozen, road map, glossary), the findings (hook tests, the short-path migration gap, no Android SDK) and GLOSSARY.md (ac85e675). Then #240's three review rounds and merge (63c75f94, 2026-12-03), the expired Kotlin pin (#275, 5772729d) and its warning (#278, 8b6388a6), and the next-session list of 2026-12-04.
 - [2026-12-04 setup-review round 1](omnichannel-platform/2026-12-04-setup-review-round-1.md): round 1 at 8b6388a6 (48 confirmed, 9 important), the user's decisions on WhatsApp tools, shell writes, the reading list, base checks, delete and gh guards, and what the fix spec takes in.
 
+## better-tui
+Doofess/better-tui, the status bar and session-cards mod, in its own repository since 2026-12-21 (spec Doofess/claude-setup#480). Pages copied from claude-setup/ on 2026-12-22:
+- [session-cards mod](better-tui/session-cards-mod.md): the mod's history from session-cards to better-tui.
+- [2026-12-06 light mode, and the status bar as a mod](better-tui/2026-12-06-light-mode-and-mod-status-bar.md)
+- [better-tui with a bundled font](better-tui/2026-12-18-better-tui-bundled-font.md): spec Doofess/claude-setup#409 and the font question, the new repository's first spec to grill.
+- [better-tui-next](better-tui/2026-12-20-better-tui-next.md): the 1.2.2 batch, the move's grilling, case pass and progress.
+- [demo window captures](better-tui/demo-window-captures.md): the live check's capture history.
+
 ## claude-setup
 
 - [2026-11-29 agent workflow overhaul](claude-setup/2026-11-29-agent-workflow-overhaul.md): the clean slate, then the grilling decisions behind spec #75 and its four tickets.
