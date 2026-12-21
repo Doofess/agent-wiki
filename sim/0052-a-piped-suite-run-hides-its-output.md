@@ -35,5 +35,5 @@ Found the same day, before the landing: `tests/run.py` prints its whole report o
 - accepted: by the owner, 2026-12-20 ("yes please").
 - provenance: claude-setup, lead session `claude-setup-lead-c22a` (Opus 5.5), 2026-12-20.
 - landed: 2026-12-20, `Doofess/claude-setup@c7dd258` (PR #462, one review round: it also names an unexpected success, counts tests not run, and falls back to unittest's own text where a private class is missing); the six agent files' suite note says so; `install.ps1` ran from main the same day.
-- observed: due at the next red whole-suite run once #461 lands.
+- observed: 2026-12-21, held: each red whole-suite run reported that day named its failing test (#470's installer-dev: two `CaptureScriptTest` cases; #490's docs-writer: `test_a_wait_file_with_a_path_or_capitals_is_one_in_both_languages`; #487's skill-writer: `CaptureScriptTest.test_a_burst_saves_its_frames_in_order_the_interval_apart_then_stops_the_demo`), each a load flake that passed alone.
 - status: current
