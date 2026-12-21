@@ -87,3 +87,4 @@ Everything in `%TEMP%` older than 48 hours was deleted: 70.55 GB in 3,924,133 fi
 - **Airport build output deleted.** Seven cargo `target` directories under `C:\dev\Airport\.claude\worktrees` (232.4 GB by file size); no worktree, branch or source file was touched. C: had 977.7 GB free afterwards.
 - **Core parking** left at the plan's default, on the lead's recommendation.
 - **Test temp folders.** The user agreed to hand the fix to the claude-setup lead; the request went to session `claude-setup-lead-e0c0` that evening, with no reply when this was written.
+- **Idle temperatures.** On 2026-12-21 the user reported idle CPU temperatures were fine after the cleanup. The 80-91 °C readings above were taken at 162-203 W under Defender and agent load, not at idle, so they describe load temperatures only.
