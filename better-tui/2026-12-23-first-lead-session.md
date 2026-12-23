@@ -499,3 +499,15 @@ His words: "recommended on all open questions". What that settled:
 - **Q84** (spec #28): `☰` and `☷` stay in the VS Code variant, written with one space after them and counted as two cells; recorded on Doofess/better-tui#28 and #36. See [spec #28](2026-12-23-spec-28-symbol-icons.md).
 
 Sent out on these answers: a `mod-dev` prototype of the animation, and an engine-scout on what a mod's status line can know of a turn running, a prompt waiting and the reduced-motion setting.
+
+## The cache meter's design round (2026-12-24)
+
+Asked as Q85 to Q92 once the engine fact was in; the owner answered "yes to all". The decisions are in a comment on Doofess/better-tui#30 (2026-12-24): the share of the lifetime left as a percent with the time until expiry (`62%  → 37m`); colours the reverse of the other meters, dim once expired; right after the context meter; in a narrow window its time drops with the reset times and the meter first of the meters; absent while Claude Code gives no reading; the main conversation's cache only.
+
+Open: its symbol (Q91: a sheet of candidates in Windows Terminal, dark and light, for him to pick from), then his confirmation of the whole.
+
+**The order after the icons release** (Q92): the VS Code live check (Doofess/better-tui#17 with #23), the font suggestion, the cache meter, the animation; each its own release.
+
+The feature has no manifest entry yet: it rides as planned in the next spec's manifest-only pull request.
+
+**Also on 2026-12-24:** GitHub's About line for the repo was found to hold the one-line summary too, a fourth place beside the README, the plugin's description and the marketplace entry. The lead told the owner it changes it when 1.2.5 is published.
