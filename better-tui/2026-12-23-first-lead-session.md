@@ -389,3 +389,19 @@ The owner's words: "For web search use a looking glass icon if there is one in t
 Left unchanged, each checked: the ADR restating each reader's part (#24's acceptance criteria 1 and 4 ask for it) and the patch part as the default when a brief names no step (criterion 3).
 
 **The builder's own question**, whether a `Version: patch` line on one issue may cancel an older minor call on another issue of the same pull request: the lead answered yes, as the call is about the release and Q68 says the newest line wins across the issues.
+
+## The scout's answer on animation, and #24's fixes (2026-12-23, night)
+
+**Animation.** The engine-scout reported on 2.1.357: all three sites can be animated (the status bar, an Agent row in the transcript, an agent row in the task list). The facts are in `shared/claude-code-engine-facts.md`, "What a mod can animate, and where", from the note `shared/notes/claude-code/2026-12-23-animating-fable-xhigh-max.md`. What bears on a decision:
+- The status bar can move only by a full redraw on a timer, and it cannot tell whether the window is focused or motion is reduced. Measured on an idle session: 0.6% of one core still, 2.6% at four frames a second, 4.7% at eight.
+- The agent rows can pause when the window loses focus; their cost was not measured.
+- The engine animates xhigh and max in its `/effort` picker at about 112 ms a step, and no model's name anywhere, so a moving gold for Fable would be this plugin's own design.
+- Doofess/claude-setup#322 on 2026-12-14: the owner's Q82 asked for live effects "if the mod can draw them", light; his Q83, 13 minutes later, replaced it with still frames. No reason is recorded.
+
+The probes ran in this repository's folder on the real config, so they left transcripts in `~/.claude/projects/C--dev-better-tui/`; `settings.json`, the known marketplaces and the theme files were unchanged (same sha256 before and after). The harness is in the lead's scratchpad, `anim-probe`.
+
+**Side finding, filed as Doofess/better-tui#27** (`needs-triage`): the unmodified plugin at `f153ee1`, started with `--model opus --effort xhigh` and idle, showed no effort piece on the status bar. Seen once.
+
+**Friction.** `engine.mjs --types` crashed with EPIPE when its output was piped to `head` (the scout's report).
+
+**#24's fixes.** The builder fixed the seven findings in `33c566e` (`npm test: OK` on its first run); the merger merged them into `i24-version-rule` as `b48f4dd`, same tree. The reviewed head `7fa9081` was recorded on Doofess/better-tui#26 with the fixes pending, and the pull request's description gained `Refs #25`.
