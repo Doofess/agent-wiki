@@ -14,3 +14,13 @@ Round 1, the owner, 2026-12-23:
 - Q2: ADR 0006's rule stands: nothing is installed or edited until the user says so.
 - Q3: the cards get Symbol icons where there is no Nerd Font, as a ticket of its own, the symbols approved from pictures first.
 - The owner's goal, in his words: "have that font installed with the mod, telling the users that the mod does this before and after the install when it will ask users to restart their terminal".
+
+## Handover of #12, the README (2026-12-23)
+The owner opened a second lead session for this repository and gave it the README. This lead stopped its `mod-dev` on #12 before it had committed or run the suite. From here #12 is that lead's, its branch, pull request, review and merge included.
+- The ticket's last comment holds the owner's decisions: the description, patch release 1.2.3, "left" corrected to "used".
+- Integration branch `i12-readme`, worktree `C:\dev\better-tui\.claude\worktrees\i12-readme`, at a34c2b5, nothing merged into it.
+- The stopped builder's work, unfinished and untested, is in its worktree `.claude\worktrees\agent-a86fe8151684cfe13` (branch `worktree-agent-a86fe8151684cfe13`, no commits), and as a patch against a34c2b5: `C:\Users\Home Office\AppData\Local\Temp\claude\s\705111688944\scratchpad\lead\i12-builder.patch`. Beside it, `i12-README.md` is the Project's text, extracted unchanged from the ticket.
+- In it: README.md is the returned text with one word changed ("left" to "used", the plan meters); `CONTRIBUTING.md`; the description and 1.2.3; the same fact corrected in the manual and in GLOSSARY.md (a glossary change, so the owner's to approve). Not seen done: the check of every other claim, the links, what the old README says that is now said nowhere, `npm test`, the validates.
+- To weigh: "Every text has 4.5:1 contrast or more" is broader than the mod, as #4 has a row in Claude Code's own grey.
+- Once a new builder has the patch committed, or it is not wanted, that worktree and branch can go; the new lead removes them.
+- This lead keeps #4, #6, #8, #9, #10, the font grilling and #13. #8 and #9 (branch `setup-8-9-10`) also edit CLAUDE.md and `devops-manifest.toml`, so whichever pull request merges second brings `main` in first. #13 rewrites the whole manifest and waits for #12. The font spec will need its own lines in the README, through the writing Project.
