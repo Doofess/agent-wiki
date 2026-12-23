@@ -517,3 +517,7 @@ The feature has no manifest entry yet: it rides as planned in the next spec's ma
 A `mod-dev` built a throwaway prototype on branch `worktree-agent-a64092423ad1f44b8`, head `790a709`, from `Doofess/better-tui@4ea8336`, never to merge. The owner starts it himself: `claude --plugin-dir` with that worktree's `plugin` folder; a `claude -p` probe logged that a `--plugin-dir` copy of better-tui overrides the installed one. In it a digit in the empty prompt switches: `0` still, `2`, `4`, `9` frames a second; `1` a sheen through the gold, `3` one letter walking; `5` xhigh, `6` max; `/proto 9 walk max` does the same. One timer writes one value per frame, only the moving letters are rebuilt, and the still mode has no timer. Not as the real one would be: it always shows Fable 5.2, moves while idle, ignores reduced motion, and leaves the pieces on the hint line still.
 
 What the builder met: each frame moves the light by one letter, so the frame rate also sets the pace (a sheen pass takes 8, 4 or 1.8 seconds); the `/effort` picker's max uses seven colours where the bar's still frame uses four, and the prototype uses seven; the owner's installed better-tui was 1.2.2 while `main` held 1.2.4. It was not seen in a live window when handed to the owner.
+
+## The session ends (2026-12-24)
+
+The owner asked for a fresh session. The state of everything in flight, the spec's build and what lies outside it, is in the handoff section of [spec #28](2026-12-23-spec-28-symbol-icons.md).
