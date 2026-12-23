@@ -128,3 +128,14 @@ What Claude Code itself drew in them:
 The machine-wide lock: the first capture saved its picture but exited 1, as its removal of the temporary Terminal profile waited 120 s behind other leads' test runs and one of their merges to main; the next capture took that profile out. The checker then set `LIVECHECK_LOCK_WAIT` to 420 for the other three, which each added and removed their profile. A profile an earlier scout's capture had left (`livecheck-334208a6…`) went out with the first capture. None was left after the four.
 
 The owner picked from the two Cascadia Mono pictures, before the Consolas ones were done. A second sheet followed: the picks alone, with one and two cells after the symbol, both shields, and heavier candidates for Write beside `↧`.
+
+## The mix sheet's live check (2026-12-23)
+The second sheet (the same prototype branch at 3e5595f): the owner's picks at one and at two cells after the symbol, both shields, and five Write symbols. Pictured as the first was, on 2.1.357.
+- No box, blank or colour emoji, and every row aligned, in all four pictures.
+- At one cell, which is what the cards draw at `Doofess/better-tui@f153ee1`, no symbol reaches its letter: of a 10 px cell the pencil leaves 5 px clear, the star 5 to 6 and `⏚` 7. The checker's opinion: one cell reads better, as the icon stays with its verb.
+- Write on the light background, both fonts: `↧` 3.77:1; `↨`, `↓`, `◙` and `⭳` 4.50:1. The builder's read from the font files: the icon colour on `#f6f5f3` is itself 4.50:1, so a symbol with no fully covered pixel falls under it. `↨ ↓ ◙` are drawn by Cascadia Mono and Consolas themselves and are in DejaVu Sans Mono; `↧` and `⭳` come from Segoe UI Symbol, and `⭳` is in neither DejaVu font the builder checked. The checker's opinion: `⭳` is the closest to "written", `↨` reads as up-and-down, `↓` as down, `◙` as a blob.
+- Shields: `⛊` reads as a shield and leaves 6 px before the `(`; `⬟` reads as a pentagon or a dot.
+- The status bar's `⑂` measured 4.05:1 on light again, in both fonts, with no flake in its row: filed as Doofess/better-tui#22.
+- With the flakes left out, nothing else was under 4.5:1 on either background.
+
+The snow: the engine-scout sent for it found no clean way to start a demo without it; its flag ends on 2026-12-30 ([engine facts](../shared/claude-code-engine-facts.md), "The seasonal snow").
