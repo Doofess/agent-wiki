@@ -113,3 +113,18 @@ From pictures of a prototype (`Doofess/better-tui` branch `worktree-agent-aa583b
 - the subagent rows: set B's (`⬢`, U+2B22). Whether the shield is B's `⬟` too was asked back.
 
 Known when they picked (the prototype builder's font read on this PC, not yet seen on another system): `✎`, `★` and `⛊` have ink 1.25 cells wide and `⏚` 1.12; `⏚` and `⛊` are in neither DejaVu Sans Mono nor DejaVu Sans; macOS was unchecked. The builder also noted that NotebookEdit's row says "Edited" under Write's icon at `Doofess/better-tui@143bdd2`.
+
+## The specimen's live check (2026-12-23)
+A live-checker pictured the prototype (`Doofess/better-tui` branch `worktree-agent-aa583b70a283b5470` at 9e55249) four times on Claude Code 2.1.357: Cascadia Mono and Consolas, each on a dark (`#0C0C0C`) and a light (`f6f5f3`) background, 120 columns, 45 rows.
+- In all four: no symbol drawn as a box or a blank, none as a colour emoji, every row's text aligned, no symbol cut off or touching a letter. Set A's `✎ ★ ⏚ ⛊` spill into the space after them.
+- `contrast.mjs` on the light background, flakes of snow left out: 3.77:1 on the Wrote row in both fonts (the checker took it for set A's `↧`), 4.10:1 on the Read row in Cascadia Mono alone (`⌸` or `□`, not told apart), and 4.05:1 for the status bar's branch symbol in both fonts, which is the Symbol icon `⑂` that ships at `Doofess/better-tui@f153ee1`. On the dark background the lowest row was 6.21:1.
+- Consolas against Cascadia Mono: set B draws unevenly (`▷ ◧ ◆ ◈ △` larger, `◍` much larger and grey, `□ ○` smaller); `☼` is smaller and `?` thinner.
+- The checker's reading order: A, then C, then B.
+
+What Claude Code itself drew in them:
+- Falling snow with `/snow to turn off` in three of the four, which `contrast.mjs` read as failing rows (1.62:1 on light, 3.10:1 on dark). The one without it had started in the classic renderer, under the notice that the fullscreen renderer "didn't finish starting last time on this machine". An engine-scout was sent the same day to find how a demo can start without snow.
+- A "You've got mail" line under the sheet.
+
+The machine-wide lock: the first capture saved its picture but exited 1, as its removal of the temporary Terminal profile waited 120 s behind other leads' test runs and one of their merges to main; the next capture took that profile out. The checker then set `LIVECHECK_LOCK_WAIT` to 420 for the other three, which each added and removed their profile. A profile an earlier scout's capture had left (`livecheck-334208a6…`) went out with the first capture. None was left after the four.
+
+The owner picked from the two Cascadia Mono pictures, before the Consolas ones were done. A second sheet followed: the picks alone, with one and two cells after the symbol, both shields, and heavier candidates for Write beside `↧`.
