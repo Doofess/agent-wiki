@@ -65,3 +65,9 @@ Lead `better-tui-lead-2ad4`, from the handover above. On main as `Doofess/better
 
 ## #13 landed (2026-12-23)
 [PR 18](https://github.com/Doofess/better-tui/pull/18), no release: the manifest has one sentence per feature and no `needs` ([format page](../shared/devops-manifest-format.md)). Its Spec reviewer was asked to check each new sentence against the text it replaced and the code; it found four that claimed more than the mod does, which the built-in review had passed over. With it, everything in the first plan was done but #11 (blocked by Doofess/claude-setup#497) and #6 (waiting on the owner).
+
+## VS Code's background, and GitHub releases (2026-12-23)
+Lead `better-tui-lead-2ad4`.
+- Doofess/better-tui#17, engine-scout on 2.1.357 and VS Code 1.151.1 ([note](../shared/notes/claude-code/2026-12-23-vscode-terminal-background-sources-2.1.357.md)): VS Code's undocumented `storage.json` holds its current theme's colours, and a mod can read it. Under `auto` Claude Code resolved light through VS Code's default ConPTY (headless probe) while better-tui fell back to dark. VS Code's default minimum contrast of 4.5 probably keeps the text legible; at 1 it is not. Four options went to the owner.
+- `Doofess/better-tui@143bdd2` was published as the repository's first GitHub release, tag `better-tui--v1.2.4`, its text made of the README's own lines. The owner wants one for each version (Doofess/better-tui#20); the case pass found three open cases.
+- Friction: the live check's `engine.mjs --types | head` crashed with EPIPE.
