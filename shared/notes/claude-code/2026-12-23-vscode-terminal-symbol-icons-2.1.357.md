@@ -106,3 +106,25 @@ Same harness, VS Code and protections; no Claude Code, no plugin; one run, defau
 - "Squeezed" is again inferred from canvas natural width against drawn ink.
 
 Shared files: all unchanged but jump list `1ced32d74a95c7bc` (new time, same size). No `Code.exe` before or after. VS Code pid 40204 closed by `Browser.close`, `node` 51380 stopped, `vsc-sym3\inst` removed.
+
+## Fifth round: hourglasses, the status bar, the picked card set (engine-scout, 2026-12-23)
+Same harness, VS Code and protections; no Claude Code, no plugin; one run, defaults, dark (**observed**). Two spaces after each symbol. `STAGE=five node run2.mjs five 9343`, then `node ink5.mjs`. Pictures: `out\terminal-five.png`, `out\block4x-five.png`.
+
+| Symbol | Cells | Colour | Squeezed | Ink x (width px) |
+|---|---|---|---|---|
+| ◷ U+25F7 | 1 | no | yes | 0..5 (6) |
+| ⧖ U+29D6 | 1 | no | no | 0..6 (7) |
+| ⧗ U+29D7 | 1 | no | no | 0..6 (7) |
+| ⌛ U+231B | 2 | yes (emoji) | no | 4..14 (11) |
+| ⌛ U+231B U+FE0E | 2 | no | no | 0..7 (8) |
+| ⏳ U+23F3 | 2 | yes (emoji) | no | 4..14 (11) |
+| ⏳ U+23F3 U+FE0E | 2 | no | no | 0..7 (8) |
+| ⧓ U+29D3 | 1 | no | yes | 0..5 (6), tiny |
+| ⧑ U+29D1 | 1 | no | yes | 0..5 (6), tiny |
+| ☉ U+2609 | 1 | no | no (exempt) | 1..10 (10) |
+
+- "Cells": the word starts at x 21 (one cell) or x 28 (two).
+- FE0E does change the drawing: monochrome, narrower, left-aligned in the cell. It does not change the width: still two cells, so the gap before the word is about 20 px (ink ends x 7), against about 13 px after the emoji form. In a status bar line it pushes the rest one cell right.
+- Status bar (four lines) and card set (15 rows): nothing squeezed, coloured, boxed or touching the next word. ⌕ on the web search row draws 0..7.
+
+Shared files: all unchanged but jump list `1ced32d74a95c7bc` (new time, same size). No `Code.exe` before or after. VS Code pid 47524 closed by `Browser.close`, `node` 60624 stopped, `vsc-sym3\inst` removed.

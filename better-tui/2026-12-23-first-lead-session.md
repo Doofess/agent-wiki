@@ -341,3 +341,20 @@ Put to the owner the same evening, not yet answered when this was written: Q59 (
 ## #24's builder stopped before committing (2026-12-23, evening)
 
 The `mod-dev` builder of Doofess/better-tui#24 ended with its five edited files uncommitted and no final report; its output file was empty. Its worktree was still there (`git worktree list`), so the lead resumed it to run the suite, commit and report.
+
+## The owner's answers to Q59 to Q69 (2026-12-23, late evening)
+
+The owner's words: "For web search use a looking glass icon if there is one in the set, whenever the globe icon isn't. For the 5h window we could also use an hourglass icon if there's one available in the set. I didn't call any change 'big' yet. Let's clear things up about the version bump. New features will bump it after the first point. Just like a big tech company would do, e.g. Claude Code own versioning pattern. And recommend for the rest of them." Then, to Q69: "Lets do it like it is in Claude Code".
+
+- **Q59 yes.** The stand-ins apply only in VS Code, Cursor and Devin Desktop on Windows; every other terminal keeps the picks. The spec notes VS Code on Linux as unchecked.
+- **Q60 yes.** Two spaces after every symbol in those terminals on Windows, as on Linux.
+- **Q61 yes.** The status bar's three squeezed symbols are fixed in the same release.
+- **Q62 to Q65.** Command cards and "You ran": `❖` (U+2756) for `⌘`. Read: `☰` (U+2630) for `⌸`. Web fetch: `Φ` (U+03A6) for `⊕`. Web search: the magnifier `⌕` (U+2315), the owner's own pick, which file searches already use; both rows say "Searched", so there the two differ only by what was searched, and the lead told him so. Subagent rows: `♦` (U+2666) for `⬢`.
+- **Q66.** 7-day meter `☷` (U+2637), session time `✇` (U+2707). 5-hour meter: an hourglass if one draws well, else `☉` (U+2609); a fifth sheet was being taken when this was written. The bar's Symbol icons carry no character with the Emoji property (`plugin/hooks/bar.ts` at `Doofess/better-tui@f153ee1`, the comment above `SYMBOLS`), which rules out U+231B and U+23F3.
+- **Q67 and Q68 yes**, and **Q69 (b)**: the version rule of Doofess/better-tui#24 stands. The lead had read "New features will bump it after the first point" as a change and asked. Fact put to him: Claude Code's changelog on 2026-12-23 held 469 releases, 291 of them in 2.1 (up to 2.1.357), and its minor part had changed three times; 273 of the 469 release notes add something new. He chose that pattern: nearly every release raises the patch part, and the minor part moves only on his call.
+
+## #24 after its build (2026-12-23, late evening)
+
+- The builder reported `worktree-agent-a6b84924a48e9bdea` at `8f7f34d` green (518 plugin tests, 149 Node with 1 skipped, 137 guard tests with 1 skipped, Biome clean, three validates). It had stopped earlier only because `npm test` queued about 30 minutes for the machine-wide lock and its turn ended first.
+- It brought back five open cases. The lead settled three from the owner's earlier answers and the owner answered two (Q67, Q68); all five are a dated comment on the issue. The builder was resumed to write them in.
+- Friction: the builder saw at least six of claude-setup's runs take the machine-wide lock ahead of its own, so the lock is not first come, first served. Not yet offered as a SIM attempt.
