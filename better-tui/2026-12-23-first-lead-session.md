@@ -414,3 +414,17 @@ Doofess/better-tui#26 merged as `Doofess/better-tui@ee69c42`, closing #24. From 
 - The merge command waited 9 minutes for the machine-wide lock. While it waited, the lock passed from one claude-setup test run (pid 38224, since 20:06) to another (pid 24188, since 20:11): a second sighting that the lock is not first come, first served.
 - After the merge the integration worktree `.claude/worktrees/i24-version-rule` and its branch were already gone when the lead went to remove them; what removed them was not looked into. The builder's worktree and branch were removed by the lead.
 - Asked on the same evening and unanswered when this was written: Q71 and Q72 (the icons spec), Q73 and Q74 (whether to animate Fable, xhigh and max, and whether only while a turn runs).
+
+## The owner's answers to Q71 to Q74, and the icons spec published (2026-12-23, night)
+
+The owner answered "yes to all" to the four open questions:
+- **Q71**: the test plan for the icons release stands: the plugin's own suite at its standing seam, the Symbol icons' rule test widened to every icon, the live check in Windows Terminal dark and light, one look in VS Code's terminal. No new seam.
+- **Q72**: the agent row's stand-in in VS Code, Cursor and Devin Desktop on Windows is `☗` (U+2617), not `♦`; the no-emoji rule stays.
+- **Q73**: the animation of Fable's gradient, xhigh's shimmer and max's rainbow is to be built, as a release of its own after the icons release.
+- **Q74**: they move only while a turn runs, and stay still while the session waits.
+
+He also asked "does the effort picker also takes resources like that ?". The scout was resumed to measure the `/effort` picker open on xhigh and on max, by the method of its cost table.
+
+**The icons spec** is Doofess/better-tui#28, "better-tui: Symbol icons on the session cards" (`ready-for-agent`), published from the draft with `☗` in. Its manifest-only pull request is Doofess/better-tui#29, cut from `Doofess/better-tui@ee69c42`: `better-tui-symbol-icons`, `session-cards-hint-shield` and `session-cards-tool-rows` take the pointer `#28` at their status, `session-cards-no-nerd-font` becomes being removed, and two features decided without a slice go in as planned, `better-tui-nerd-font-suggestion` and `better-tui-animated-effects`. The clash check before it found no pointer on `main` and no open manifest-only pull request.
+
+**For the animation's own grilling, still to come:** speed, how Fable's gold moves (the engine animates no model's name), reduced motion, and whether agent rows move too. One fact for it: on 2026-12-19 the owner had the earlier pulse on Fable agent rows removed (Doofess/claude-setup#407: "instead of the flashing purple on fable agents change it to be constant red"), so a flash is what he turned down then; the manifest keeps it as `session-cards-fable-neon`, removed.
