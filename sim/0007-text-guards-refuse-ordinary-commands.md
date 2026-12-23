@@ -104,3 +104,12 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - provenance: claude-setup, lead session of 2026-12-12/13 (Opus 5.5), at `Doofess/claude-setup@f9320bc`.
 - observed: due at the fifth live check after the removal merges.
 - status: current
+
+## Attempt 12 (2026-12-23, claude-setup)
+- what: the `setup:setup-check` skill's Global layer step stops telling the checker to read the git name and email with `git config`; it reads the installer check's two commit-identity rows, which hold the same facts. The guard is not widened. Part of Doofess/claude-setup#538 (spec #512). Matches this record: `git_guard.py scout` refused an ordinary read the checker's own skill asks for; this time the fix is on the caller's side.
+- why: the machine-checker reported the refusal as friction after the install of Doofess/claude-setup@30fb3c5 on 2026-12-23; the identity was confirmed only by the rows.
+- predicted: the first machine check after spec #512's install reports no guard refusal in the setup check's steps.
+- accepted: by the owner, 2026-12-23 ("For S1, I go with your recommendation").
+- provenance: claude-setup, lead session `claude-setup-lead-d83a`, at `Doofess/claude-setup@30fb3c5`.
+- observed: due at the first machine check after spec #512's install.
+- status: current
