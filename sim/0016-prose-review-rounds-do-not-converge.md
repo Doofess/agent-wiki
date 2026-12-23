@@ -61,7 +61,7 @@ opened: 2026-11-30
 - predicted: the next PR that adds or reworks a rule after the case pass merges within two review rounds.
 - accepted: by the owner, 2026-12-09 (A1 alone, "1"; the one-round cap for prose PRs, A2, was passed over).
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-09; Doofess/claude-setup#255.
-- observed: due at the next rule PR built after a case pass.
+- observed: 2026-12-23, held in its letter, in better-tui: Doofess/better-tui#20, one new `## Flow` step built after a case pass of three cases, merged after the one review round attempt 8 allows (pull request 21, `Doofess/better-tui@f153ee1`). That round still raised seven findings on the one line, four of them cases the pass had not listed (a version merged but not yet published, two leads publishing at once, no check for a missing release, a template that pointed at a live release); all were fixed unreviewed.
 - status: current
 
 ## Attempt 6 (2026-12-10, claude-setup)
@@ -71,7 +71,7 @@ opened: 2026-11-30
 - accepted: by the owner, 2026-12-10 (retro, "the recommended on all these points").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-10 retro of the #259/#250 session; Doofess/claude-setup#275.
 - landed: 2026-12-10, `Doofess/claude-setup@ca2c1a6` (PR #280, four review rounds; rounds 1 to 3 fixed two stale manifest entries, an unguarded branch delete and a resume that could reach the base reset); `install.ps1` ran from main the same day.
-- observed: due at the next one-line new rule after #275 lands.
+- observed: 2026-12-23, held, in better-tui: Doofess/better-tui#20's one-line rule got the clash question before its brief, and pull request 21's three reviews found no clash with another rule; one finding was a clash with a glossary term ("released").
 - status: current
 
 ## Attempt 7 (2026-12-13, claude-setup)
