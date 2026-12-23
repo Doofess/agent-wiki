@@ -68,5 +68,6 @@ opened: 2026-11-30
 - observed: due at the next probe that starts an interactive session in another app's window, once Doofess/better-tui#23 lands.
 - status: current
 - 2026-12-23, later: not built. The case pass found that every interactive session stops at the trust dialog in an untrusted folder, so "a scratch folder" cannot hold; the reshaped rule the lead offered is on the [design page](../better-tui/2026-12-23-vscode-live-check-design.md), part B, unanswered when the owner closed the session.
+- 2026-12-23, last: the owner accepted the reshaped rule ("yes"): an interactive Claude Code session is started only through the live check's script, which runs it in `dontAsk` with the Agent tool dropped. Not built.
 
 ---

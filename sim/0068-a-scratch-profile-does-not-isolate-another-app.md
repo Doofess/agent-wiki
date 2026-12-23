@@ -15,3 +15,4 @@ Related: [0061](0061-a-probe-reaches-for-the-users-credentials.md) (what a probe
 - observed: due at the next probe that starts another app in a scratch profile, once Doofess/better-tui#23 lands.
 - status: current
 - 2026-12-23, later: the case pass on Doofess/better-tui#23 left 30 open cases ([page](../better-tui/2026-12-23-scout-rule-case-pass.md)). The lead offered the owner another shape, an agent starts another app only through the live check's script ([design](../better-tui/2026-12-23-vscode-live-check-design.md), part B); he did not answer it and closed the session, saying "I don't mind what you do with Cursor or VS Code because I don't really use them myself." Not built.
+- 2026-12-23, last: the owner accepted the reshaped rule ("yes", asked whether agents open other apps only through the live check's script). It is to be built inside Doofess/better-tui#17's spec; this attempt's `what` reads in that form from then on. Not built.
