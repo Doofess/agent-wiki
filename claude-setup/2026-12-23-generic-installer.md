@@ -25,8 +25,48 @@ Asked by lead `claude-setup-lead-e0c0` in two rounds. Each line is the question 
 
 Order: this spec after spec #500 (done 2026-12-22), then Doofess/claude-setup#497 (the lead and roster as a project plugin).
 
+## The owner's decisions, 2026-12-23
+
+Asked by lead `claude-setup-lead-d83a` after the case pass (31 cases), in one round. The owner: "I'm with you lets go", so every line stands as recommended. Where a line below narrows a decision of 2026-12-22, this one holds.
+
+- **N1, PATH (narrows I2).** On Ubuntu and Debian `~/.local/bin` is picked up at the next login. On macOS, when the folder is not on PATH, the installer asks, then adds one marked line to the shell profile. Windows keeps the PowerShell profile block `install.ps1` writes.
+- **N2, sudo (narrows I3).** The installer never runs `sudo`. It prints the exact commands, vendor repositories included, for the person to run, and does everything else; the check fails until those tools are there.
+- **N3, VS Code (narrows G4, I4).** One setting only: PowerShell 7 as VS Code's default terminal on Windows. macOS and Linux keep their own shell. (`install.ps1` at `Doofess/claude-setup@a80fa6e` set none; it only took back retired colours.)
+- **N4, the designer (narrows G2, G5).** Its work off Windows is a spec of its own, after Doofess/claude-setup#497. Until then `--designer` works on Windows and says "not supported here yet" elsewhere.
+- **N5, this repo on Ubuntu.** Its lead, agents and guards run there too, except the live check and the live-checker, Windows-only for now.
+- **N6, permission settings.** The setup agent explains three template settings (bypass permissions, the skipped danger prompt, Remote Control at startup) and asks. A "no" is saved in the config, and later runs respect it.
+- **N7, an existing setup.** The first run stops and lists the files it would replace that it did not write; it goes on only with an explicit flag, and still makes a backup.
+- **N8, no terminal.** With a value missing and nobody to ask, the run writes nothing, names the missing options and exits.
+- **N9, an option off, or uninstalling.** Turning an option off removes only what the installer wrote for it, never tools, notes, clones or synced files. `SETUP.md` says how to undo the rest by hand.
+- **N10, two installers on one PC.** The new one is in charge once it has run there, and `install.ps1` then refuses to install. The new one's first run carries over the PC's choices: the designer, the OneDrive folder, the projects.
+- **N11, removing `install.ps1` (narrows I6).** A separate ticket, after both Windows PCs have run the new one. The spec can end before it, so #497 is not held up.
+- **N12, clean-ups of old installs.** None carried over; a PC that missed them can run the last `install.ps1` from git history.
+- **N13, `-Project`.** Kept as `--project <path>`; the config remembers each project.
+- **N14, syncing between systems.** Memory and the designer's taste notes sync everywhere; keybindings only between PCs on the same system.
+- **N15, CI and merging.** CI becomes required only once all three systems are green on `main`. A lead waits for CI before it takes the merge lock. Only the owner decides to lift the requirement.
+- **N16, the test seam.** Tests run the real installer command in a scratch home with fake package managers. One CI job per system also does a full real install on its throwaway machine.
+- **N17, an early Linux test.** A new, separate WSL Ubuntu on the owner's PC, deleted afterwards; the existing one is not touched.
+
+Defaults the lead stated in the same round, with no objection:
+
+1. Hooks and guards use `python`, or `python3` where that is all there is; `lead` refuses to start without 3.11 or later. The four skill instructions that say `python` need their own edits.
+2. Skills and guards read the wiki's path from the config; with no wiki, those steps are skipped.
+3. A wiki outside GitHub uses the person's own git sign-in, and the lead creates its index.
+4. `SETUP.md`'s agent sees to git, Python, Homebrew and Claude Code before the installer runs, and asks for the person's git name and email.
+5. A failed step is reported and the run goes on; running it again repairs it.
+6. A required tool the package manager lacks (`ruff` on Ubuntu) comes from its vendor's release, in the user's own folder.
+7. A `lead` or `designer` command that is not ours is never overwritten. The old launcher files go; their folder stays, as `vtracer` lives there.
+8. better-tui is installed once if chosen, never updated by this installer.
+9. The lock is one per user on macOS and Linux.
+10. CI installs the commit being tested, not `main`.
+11. `setup-check` and the shell comparison work on all three systems.
+12. The user-level `pre-merge-review` stays until the owner confirms #299.
+13. Marshell, omnichannel-platform and better-tui get tickets for what still names `install.ps1` and for hooks that call `python`.
+14. The spec takes in #147, #189, #216, #249, #303, #304 and #305; #207 and #284 close as no longer needed.
+
 ## History
 
 - 2026-12-23: the case pass started, beside an inventory of what is Windows-only in the installed parts and a scout on the package managers.
 - 2026-12-23, facts for the grilling. platform-scout ([note](../shared/notes/windows/2026-12-23-cross-platform-installer-facts.md), macOS and Linux from docs only): no bare `python` or `python3` is safe on all three systems; on macOS `~/.local/bin` reaches PATH only through sudo or a profile edit, on Ubuntu and Debian at the next login once the folder exists; apt needs vendor repositories for VS Code, PowerShell 7 and Claude Code and has no ruff; Homebrew has no vtracer or rembg; Ubuntu 22.04 has Python 3.10. engine-scout ([note](../shared/notes/claude-code/2026-12-23-cross-platform-hooks-and-ci-plugins-2.1.357.md), 2.1.357, probed on Windows): without `python` the merge gate passes every merge silently and the guards refuse every call they match; `"$(command -v python || command -v python3)"` in the hook's command needs no shim; plugin marketplace add, install and list work with no sign-in.
 - 2026-12-23, the inventory of the installed parts at `Doofess/claude-setup@a80fa6e` (read, not run elsewhere): 50 spots, of which 13 break off Windows: five are only the `python` command name (the merge gate's hook among them), one is the fixed wiki path in `skills/chief-of-staff/SKILL.md`, seven are the designer's (its PowerShell-only tool list, fonts, Inkscape, Playwright, `py -3.13`, Photoshop over COM). `gate.py` and `machine_lock.py` already had branches for other systems. The case pass returned 31 cases; its questions go to the owner in one round.
+- 2026-12-23: the grilling and the case pass are answered (N1-N17 and the defaults above). Next: the owner types `to-spec`; then the manifest-only pull request with the spec's number, before its integration branch is cut.
