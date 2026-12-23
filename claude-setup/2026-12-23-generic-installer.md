@@ -181,3 +181,54 @@ Defaults the lead stated in the same round, with no objection:
 - 2026-12-24: CI run 51450468440 on af21789 ended green on all six jobs (`test`: Windows 2120 OK in 1032 s, Ubuntu and macOS 1257 OK; the three real installs "Tried by the setup, and failed: none").
 - 2026-12-24: #543's second part is done (its result is on #543 as a comment; evidence in the lead's scratchpad, `e2e-543\part2.md`): signed in, the guide's steps at af21789 end with 22 of 22 rows ok, the check and the matrix exit 0, one more run changes nothing, `lead` starts a session with the lead agent and both plugins (print mode), the merge gate refuses a merge held as text, a builder guard refuses a dry-run push, and a session's folder on Linux is `/tmp/claude-1000/<project>/<session id>/` with `TMPDIR` unset, where the scout guard passes a `git init`. The print-mode sessions did not register as Remote Control peers (the lead's ListAgents showed none of their names). Two small findings went back: #528 (the shared repair names the sign-in where someone is signed in) and #540 (the check takes `--any-checkout` too; gh's git question was seen in a run). Still unshown: an interactive `lead` there. `claude-setup-e2e` stays, stopped, until the owner has seen the result.
 - 2026-12-24: the owner tried an interactive `lead` in `claude-setup-e2e` himself and wrote "the handcheck passes" (noted on #525; no detail given beyond that). The lead then deleted the distribution by its literal name (`wsl --unregister claude-setup-e2e`, exit 0, it was stopped). Its registry entry, disk folder, Windows Terminal profile and Start-menu shortcut went with it; WSL 2.x left an empty `Start Menu\Programs\claude-setup-e2e` folder, removed without recursion (the owner's own `Ubuntu` has the same empty folder since 2026-10-16, with its shortcut one level up, in `Start Menu\Ubuntu.lnk`). The owner's `Ubuntu` and `docker-desktop` stayed registered and `Ubuntu` the default. #540's guide fix is built (7171294, not merged); #528's repair fix was still building.
+
+## Handoff, 2026-12-24
+
+Written by `claude-setup-lead-d83a` on 2026-12-24, when the owner chose to go on in a fresh session ("let me go into a fresh session"). Everything here is the state at that time. A relaunch as `lead @d83a` gets the same session name, so the same wiki worktree and live-check scratch folder; `/mattpocock-skills:implement-spec #512` is then his to type.
+
+### State
+
+- Draft PR #546 on `spec-512`, integration worktree `.claude/worktrees/spec-512`. Pushed head af217896a07b3faee04ad2eeeaa3b2dfea7263fe; CI run 51450468440 was green on it on all six jobs. No review round has run and the gate holds no record for #546.
+- 26 of 29 tickets are in the branch. Open: #542 (the manual's text only; the README and the glossary are in), #543 (both parts ran and passed; its last three criteria wait for the final commit and the merge), #544 (this PC's move to `install.py`, with the owner, after the merge and the install).
+- Built and not merged: #540's guide fix, 7171294 on `worktree-agent-a4321a851334500cf` (two lines of `SETUP.md`, `test_setup_guide` 7 OK). #528's repair fix was still being built on `worktree-agent-a88a952d6a5d38796`, with uncommitted edits in `installer/identity.py`, `installer/parts/wiki.py`, `tests/test_installer_wiki.py`, `tests/test_real_install.py` and `devops-manifest.toml` (see the line under this section for how it ended). The README placer's branch (`worktree-agent-a22871203b5ca7ab9`, 13ce4bd) equals `spec-512` file for file: nothing to merge.
+- The test WSL distribution is deleted and left no trace. The owner's `Ubuntu` is his; the builders' WSL test runs use only scratch folders under its `/tmp`.
+- `main` is at 30fb3c5 and the main checkout is clean. `better-tui-lead-eefa` was the one other lead running.
+
+### The builders' worktrees
+
+All under `.claude/worktrees/agent-<id>`, kept until #546 merges. A fresh session may find it cannot resume these agents by id; the lead's `## Flow` then sends a finding to a fresh builder of the area whose brief names the branch (`worktree-agent-<id>`).
+
+#516 a1a5138db74382217, #517 a3f0c0efb8b1ff90f, #518 ae569d0641e663c6d, #519 ae3b31cda90112019, #520 ae81d4509ac14e248, #521 a83e0805877cb498f, #522 ad0fe436cbb7337f9, #523 ab3159f6ccd9890a9, #524 ad4d4dad4f3dbddde, #525 ae6165faed7653fad, #526 afbb0068e64839706, #527 a917ee619fd15dd7d, #528 a88a952d6a5d38796, #529 af12a327d62042307, #530 ab29c27aaddfb67cc, #531 a054217ca47e3bbf6, #532 a41a24938b7fc7068, #533 a6035b6159900fc30, #534 a428627675beef10b, #535 a93b81578583682a3, #536 a87397407a0595260, #537 a0e0010dc429ba725, #538 af244fed41f549003, #539 a49a498b8ee6b8b08, #540 a4321a851334500cf, #541 ad229311f521abaa1, #542 a6dd37448183e5e9a (glossary) and a22871203b5ca7ab9 (README), #543 a01b4dbce7c88fb36 (part 1) and ab65e8997bcfe39b6 (part 2; both changed nothing in the repo).
+
+### Next, in order
+
+1. One merger batch: #528's fix and #540's 7171294 into `spec-512`, the whole suite once, the three plugin validates, a push with "no review round yet", then CI.
+2. With the owner, each unanswered on 2026-12-24:
+   - The manual. Its brief is final on #542 (comment 8006077511) and its facts were checked (comment 8008514421). Only he sends it to his writing Project; he asked whether he can send from the session, and was told `/send-to-project` posts one short message without attachments, so it can point at that comment and at `docs/manual.md` at 2ed6547 on GitHub. When he points at the returned file, a fresh `docs-writer` places it unchanged and checks its facts, as the README's was (comment 8010302831 is that round's report), and the batch merges.
+   - V1, recommended yes: the better-tui check row reads the Claude Code version the installed plugin asks for (1.2.4 asks for 2.1.353 or later; the setup's own floor stays 2.1.346) and fails with "update Claude Code" below it. It is #527's area.
+   - V2, recommended yes: on a new PC the installer uses the `claude` it finds in `~/.local/bin` directly, so one run does what takes two at af21789. It touches #527, #524 and #540.
+   - Two things the lead decided or left, his to overrule: the guide does not say that the setup turns on `bypassPermissions` and Remote Control (the lead's reading of his cut of 2026-12-23), and he never said whether the browser opened by itself at `gh auth login` inside WSL.
+3. The end of the spec: set #546's closing lines (the tickets; #136, #147, #189, #216, #249, #303, #304, #305, #207 and #284 with what no longer applied; `Refs` for #512, #544 and the tickets whose live checks wait for the install: #529 to #534), mark it ready, one round of `lead:pre-merge-review` with each fix going to its ticket's builder, CI seen green by hand, the notices `lead-sessions.md` asks for, the merge under the lock, the "merged, install pending" line here, the install from `main`, `machine-checker`, #544 with the owner at a plain terminal, the pending live checks, the worktrees and branches removed, and #543's manifest criteria (`ci`, `docs-setup-guide` and `installer-config` shipped, every pointer to #512 cleared).
+
+### Collected for the review round
+
+Not findings yet: each is a claim for the round to check.
+
+- "install Homebrew" where `brew` is only off PATH, the npm repair sharing it (`installer/tools.py:189-191`); "install git" (`installer/checkout.py:42`); `installer/launch.py:150`; multi-line errors of other programs in the failure list (`installer/run.py`, `step()`).
+- Eight repairs that say "run the installer" in words with no command: `installer/config.py:138`, `installer/memory.py:46,55`, `installer/pinned.py:110`, `installer/plugins.py:123`, `installer/parts/settings.py:131`, `installer/parts/project.py:116,137`.
+- The checkers' five harmless slips: `installer/tools.py:218-220`, `plugins/lead/skills/pre-merge-review/gate.py:135`, `installer/parts/language_servers.py:59`, `.github/workflows/ci.yml:63`, `installer/shells.py:66`.
+- The setup-check skill's off-`main` case on a Windows PC that has not moved yet (`-AnyCheckout`); a Mac where the person refuses the profile line, so `claude` stays unfound.
+- #531 creates a missing projects folder unasked; #536's change to `test_the_steps_serve_every_project_with_a_lead_agent`; opens with the default encoding in the installer's tests; #541's rules for a first install's failures (a flake risk); M1's extra column for an own shell that is neither bash nor zsh; `lead` takes `python` first; `install.ps1` line 4663; `tests/test_machine_lock.py:2` and `devops-manifest.toml:176` still word the lock per PC.
+- The README's ten loosely worded places stay, by the owner's decision of 2026-12-24.
+
+### After #512 is on `main`
+
+#547 (the live check starts the launcher itself); the spec for the six accepted [capability changes](2026-12-23-roster-capability-research.md), with its case pass; tickets in the owner's other projects for what names `install.ps1` or `python`; a note to better-tui's lead on its `tests/live-check-capture.test.mjs` line 33; CI as a required check only on the owner's yes; the Windows `test` leg's 1000 to 1500 s; `CLAUDE.md`'s "no MCP server starts with a session", untrue in an interactive session since 2.1.349; the merger file's line on one plugin-directory warning, where the designer plugin has two.
+
+### Friction not yet offered as SIM attempts
+
+The machine-wide lock is not first-come and made runs wait; `check_edit.py` reports names undefined between paired edits and no suite lints; conflicts on prose lines; guard refusals of read-only `gh` and grep calls and of a `git init` with a relative or variable temp path; the isolation check refusing a read-only `git log` aimed at the main checkout; `capture.ps1 -Launcher`; `tests/run.py` cannot list its skips; `lead.cmd`'s Python lookup; SIM 0007's attempt 12 note; agents writing outside their scratch folder (the research audit left a helper at `/tmp/s.py` as Git Bash names it, which the owner has not been told; a `curl` wrote into the main checkout and was removed; a wide `rm` in the owner's `/tmp`, which he was told).
+
+### The scratchpad
+
+`C:\Users\Home Office\AppData\Local\Temp\claude\s\320849593857\scratchpad` holds this session's evidence and may be cleared by a reboot. Nothing in it is the only copy of something the spec needs: the briefs are comments on #542, the manual's text for the Project is `docs/manual.md` at 2ed6547, and the end-to-end results are comments on #543. Its folders: `e2e-543\` (both parts and their logs), `ci\` (job logs by head), `caps\` (the research reports), `readme-return\`, `manual-brief\`, `lead-l1\` (the hand-check launcher, no longer needed).
