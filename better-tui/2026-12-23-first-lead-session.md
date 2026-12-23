@@ -485,3 +485,17 @@ On the owner's question whether the plugin can redraw only the part of the statu
 **The cache meter's engine fact** (Doofess/better-tui#30), from the scout on 2.1.357: a mod reads the prompt cache's lifetime, expiry time and warmth from `$.session.usage().promptCache`, so the owner's choice (the time left, as a meter) can be built. The facts are in [the engine facts](../shared/claude-code-engine-facts.md), "The prompt cache, as a mod sees it"; a comment on #30 holds what the design must take in. Its design questions wait for the owner's answers on the animation.
 
 **Friction, third sighting:** `engine.mjs --types | head` crashes with EPIPE (the scout's report).
+
+## The owner answers Q78 to Q84 (2026-12-24)
+
+His words: "recommended on all open questions". What that settled:
+
+- **Q78** (the animation): a prototype to watch, at 2, 4 and about 9 frames a second, with Fable's gold, xhigh and max each moving; he picks the speed and the style from it.
+- **Q79**: Fable's gold moves as a lighter sheen sliding through the letters, shown in the prototype beside one lighter letter walking along the name.
+- **Q80**: agent rows stay still; only the status bar moves.
+- **Q81**: on by default; still when Claude Code's own reduced-motion setting is on, and `BETTER_TUI_MOTION=0` turns it off.
+- **Q82**: when a turn ends the bar returns to the designed still frame, and a permission prompt or a question counts as waiting, if the plugin can tell (a scout checks).
+- **Q83** (Doofess/better-tui#38): the one-line summary reads "A Claude Code plugin that displays more information in the session and gives the whole terminal window better, more intuitive visuals." in the README's first sentence, the plugin's `description` and the marketplace entry's. #38 stays his to change and merge; the two descriptions ride in Doofess/better-tui#37, recorded there.
+- **Q84** (spec #28): `☰` and `☷` stay in the VS Code variant, written with one space after them and counted as two cells; recorded on Doofess/better-tui#28 and #36. See [spec #28](2026-12-23-spec-28-symbol-icons.md).
+
+Sent out on these answers: a `mod-dev` prototype of the animation, and an engine-scout on what a mod's status line can know of a turn running, a prompt waiting and the reduced-motion setting.
