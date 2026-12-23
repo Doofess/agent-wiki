@@ -71,3 +71,8 @@ Lead `better-tui-lead-2ad4`.
 - Doofess/better-tui#17, engine-scout on 2.1.357 and VS Code 1.151.1 ([note](../shared/notes/claude-code/2026-12-23-vscode-terminal-background-sources-2.1.357.md)): VS Code's undocumented `storage.json` holds its current theme's colours, and a mod can read it. Under `auto` Claude Code resolved light through VS Code's default ConPTY (headless probe) while better-tui fell back to dark. VS Code's default minimum contrast of 4.5 probably keeps the text legible; at 1 it is not. Four options went to the owner.
 - `Doofess/better-tui@143bdd2` was published as the repository's first GitHub release, tag `better-tui--v1.2.4`, its text made of the README's own lines. The owner wants one for each version (Doofess/better-tui#20); the case pass found three open cases.
 - Friction: the live check's `engine.mjs --types | head` crashed with EPIPE.
+
+## The owner on demo windows and the font line (2026-12-23)
+- Demo windows may take the keyboard focus: no fix was wanted, as the owner will say "pause" when they need the PC. The stray turn above needed a kept demo in bypass mode with keys sent to it, so briefs keep ruling that out.
+- The suggestion says the font is recommended. Proposed: "better-tui: A Nerd Font such as JetBrains Mono is recommended for richer icons: nerdfonts.com".
+- #17 (match the VS Code window's theme) went to the lead `better-tui-lead-2ad4` and lands first; the font line builds on its `font.ts`.
