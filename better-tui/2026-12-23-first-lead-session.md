@@ -218,3 +218,32 @@ The pictures were in the lead's scratchpad, temporary.
 - **Q38, the branch symbol: not settled.** He sent an example he likes, a branch icon of three dots joined by lines, the kind a Nerd Font draws (with a Nerd Font the bar draws Powerline's U+E0A0, `plugin/hooks/bar.ts:67` at `Doofess/better-tui@f153ee1`), and asked whether a candidate matches it. None of the five does: none has dots. A fourth sheet with thirteen symbols of dots and lines (`☋ ☊ ☍ ☌ ⚯ ⧟ ⊶ ⟟ ⫯ ϒ ɣ ᚴ ᚠ`) was briefed to a fresh `mod-dev` the same day, and the same points sent to the probe's third round. On this PC, read from the font files: Segoe UI Symbol holds all of them but `ɣ`, `ᚴ` and `ᚠ`; Consolas holds `ϒ`, `ɣ` and `ψ`; Segoe UI Historic alone holds the two runes; Cascadia Mono's file could not be read.
 - **Q39:** `⇄` (U+21C4) for the MCP tool on Linux. **Q40:** `◆` (U+25C6) for the subagent on Linux. **Q41:** "The tower icon", `♜` (U+265C), for the shield on Linux, against the lead's recommended `☗`. He answered these after the lead had asked him to hold them for the real terminal's screenshot; the symbols stand, and the gap after them on Linux is still to ask.
 - **Q42:** yes, and as a rule in his words: "The wording + connected arrow is the fallback when we can't display an icon safely." The bar on Linux keeps `Repo →` and `Branch →`.
+
+## The fourth sheet: branch symbols with dots (2026-12-23)
+A fresh `mod-dev` cut the prototype down to "The set" and one Branch group of 17 rows (branch `worktree-agent-acff9fbcdcba6537f` at `Doofess/better-tui@482a5f9`, never merged): the thirteen briefed, `⑂` and `ψ` kept for comparison, and two it added, `⚷` (U+26B7, which is the bar's repo symbol already) and `⡗` (U+2857, Braille). It could read Cascadia Mono's file: of the 17, that font holds `ψ`, `ɣ` and `⡗`.
+
+A `live-checker` pictured it four times on Claude Code 2.1.357: Cascadia Mono and Consolas, each on `#0C0C0C` and on `#f6f5f3`. No Branch symbol was a box, a blank or a colour emoji, and no snowflake sat on a measured one. Contrast on light from each symbol's own pixels, the gap from its ink to the `m` of `main`, and how far its ink passes its 9 px cell (one value where both fonts match):
+
+| Symbol | Contrast, Cascadia / Consolas | Gap px | Past px | Reads as (the checker's words) |
+|---|---|---|---|---|
+| `⑂` U+2442 | 4.05 / 4.05 | 11 | 0 | tiny faint fork |
+| `ψ` U+03C8 | 7.01 / 7.01 | 9 | 0 | Greek psi, trident |
+| `☋` U+260B | 6.14 / 6.14 | 6 | 3 | cup, two knobs |
+| `☊` U+260A | 6.14 / 6.14 | 6 | 3 | headphones, omega |
+| `☍` U+260D | 6.14 / 6.14 | 8 | 1 | two linked dots, slanted |
+| `☌` U+260C | 7.01 / 7.01 | 10 | 0 | circle with stalk |
+| `⚯` U+26AF | 6.14 / 6.14 | 1 | 8 | chain link, crowds `main` |
+| `⧟` U+29DF | 5.30 / 5.30 | 6 | 3 | tiny dumbbell |
+| `⊶` U+22B6 | 7.01 / 7.01 | 6 | 3 | hollow-to-solid link |
+| `⟟` U+27DF | 5.30 / 5.30 | 12 | 0 | pin on base |
+| `⫯` U+2AEF | 7.01 / 7.01 | 12 | 0 | thin upright pin |
+| `ϒ` U+03D2 | 7.01 / 7.01 | 8 / 9 | 1 / 0 | capital Y |
+| `ɣ` U+0263 | 7.01 / 7.01 | 9 | 0 | looped gamma |
+| `ᚴ` U+16B4 | 7.01 / 7.01 | 10 | 0 | rune, forked stick |
+| `ᚠ` U+16A0 | 7.01 / 7.01 | 8 | 1 | rune, slanted F |
+| `⚷` U+26B7 | 7.01 / 7.01 | 10 | 0 | small old key |
+| `⡗` U+2857 | 7.01 / 7.01 | 10 / 8 | 0 / 1 | dotted commit graph |
+
+The shipped `⑂` was again the only one under 4.5:1 (this check and the mix sheet's 4.05:1; the third sheet's 4.23:1). The checker's order of those nearest a branch with dots joined by lines: `☋`, `⡗`, `☍`, `⊶`, `⧟`. Each capture took its temporary Terminal profile out again. The checker noted that the cells are 9 px wide, so the window showed about 133 columns, not the 120 asked for.
+
+The lead put the pick to the owner as Q43, recommending `☋`, with macOS still to check for these points (the probe's third round).
