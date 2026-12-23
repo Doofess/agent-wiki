@@ -59,4 +59,13 @@ opened: 2026-11-30
 - observed: 2026-12-01, the live proof refused a merge command and a forced push through Monitor; #256 itself proved the gate fail-closed with four settings variants.
 - status: current
 
+## Attempt 7 (2026-12-23, better-tui)
+- what: in `.claude/agents/engine-scout.md`'s live-probe step: an interactive Claude Code session a probe starts in another app's window is a probe session like a headless one, with `--permission-mode dontAsk --disallowedTools Agent` and no prompt unless the brief gives one. Doofess/better-tui#23, mod-dev, after a case pass.
+- why: matches the record: attempt 3 gave the scout's `claude -p` probes a non-bypass mode and a tool list, and reached headless probes only. On 2026-12-23 the engine-scout's first live round for Doofess/better-tui#17 started Claude Code interactive inside scratch VS Code and Cursor windows, at the repository's main checkout and in the owner's bypass mode, with no prompt sent ([page](../better-tui/2026-12-23-first-lead-session.md), "#17: the owner's choice, and the live VS Code windows"); neither the brief nor the scout's file named a mode for it. The second round's brief named `dontAsk` and a scratch folder, and the session then stopped at the trust dialog, as a scratch folder is not trusted.
+- predicted: the next probe that starts an interactive Claude Code session in another app's window starts it in `dontAsk` with the Agent tool dropped, and its report names the folder it ran in.
+- accepted: by the owner, 2026-12-23 ("Yes to both").
+- provenance: better-tui, lead session `better-tui-lead-2ad4` (Fable 5.2), 2026-12-23; Doofess/better-tui#23.
+- observed: due at the next probe that starts an interactive session in another app's window, once Doofess/better-tui#23 lands.
+- status: current
+
 ---
