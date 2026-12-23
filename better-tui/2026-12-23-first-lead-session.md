@@ -358,3 +358,9 @@ The owner's words: "For web search use a looking glass icon if there is one in t
 - The builder reported `worktree-agent-a6b84924a48e9bdea` at `8f7f34d` green (518 plugin tests, 149 Node with 1 skipped, 137 guard tests with 1 skipped, Biome clean, three validates). It had stopped earlier only because `npm test` queued about 30 minutes for the machine-wide lock and its turn ended first.
 - It brought back five open cases. The lead settled three from the owner's earlier answers and the owner answered two (Q67, Q68); all five are a dated comment on the issue. The builder was resumed to write them in.
 - Friction: the builder saw at least six of claude-setup's runs take the machine-wide lock ahead of its own, so the lock is not first come, first served. Not yet offered as a SIM attempt.
+
+## The owner's answer to Q70, and the icons release ready for its spec (2026-12-23, late evening)
+
+- The scout's fifth sheet (its note's fifth round) showed two hourglasses that take one cell in VS Code's terminal on Windows, unsqueezed and monochrome: `⧖` (U+29D6) and `⧗` (U+29D7). U+231B and U+23F3 took two cells, in colour, or monochrome with U+FE0E but still two cells.
+- Q70, the owner's words: "Only in where the ◷ isn't available". So the 5-hour meter's hourglass is drawn only in VS Code, Cursor and Devin Desktop on Windows; every other status bar keeps `◷`. The lead had recommended the solid `⧗` and he named no other, so the solid one stands.
+- With that, nothing was open on the icons release. The stand-in set for those terminals on Windows: cards `❖` command, `☰` read, `Φ` web fetch, `⌕` web search, `♦` subagent; status bar `⧗` 5-hour, `☷` 7-day, `✇` session time; two spaces after every symbol. Planned number 1.2.5. The lead cued `/mattpocock-skills:to-spec`.
