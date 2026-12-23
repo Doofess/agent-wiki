@@ -473,3 +473,15 @@ Doofess/better-tui#29 merged as `4ea8336` after GitHub's checks passed on Window
 On the owner's question whether the plugin can redraw only the part of the status bar that changed: no. On 2.1.357 a mod's status line redraws as one hook; the engine already writes only the changed cells; a redraw costs about 2.5 ms of CPU whatever the bar holds; the plugin's own layout was already cached, so cutting its work saved nothing clear; and no engine-run shimmer or rainbow is reachable from a mod. The figures are in [the engine facts](../shared/claude-code-engine-facts.md), "What a mod can animate, and where". What is left to make the animation cheap is the frame rate and when it runs: at 2 frames a second the bar measured 1.0% of one core against 0.4% still, at 4 frames a second 2.05%. For the animation's grilling.
 
 **Seen in that run:** Claude Code stopped the scout's first background run "for low system memory"; the scout ran the last three measurements afterwards, with 7.7 GB free. The PC ran several sessions and a claude-setup test run that evening.
+
+## The build starts, the owner's own pull request, and the cache's engine fact (2026-12-23 night to 2026-12-24)
+
+**Spec #28's build** has its own page from here: [spec #28](2026-12-23-spec-28-symbol-icons.md).
+
+**The animation's next round** went to the owner as Q78 to Q82 (a prototype to watch at 2, 4 and about 9 frames a second; how Fable's gold moves; agent rows still; off by Claude Code's reduced-motion setting and a `BETTER_TUI_MOTION=0` switch; back to the designed still frame when a turn ends or Claude asks something). Unanswered when this was written.
+
+**Doofess/better-tui#38**, the owner's own pull request from GitHub's web editor (2026-12-23, 21:53 UTC): the README's first sentence, "displays more information in the status bar" to "displays more information to the session". Its checks passed. As of `Doofess/better-tui@4ea8336` the same sentence is the `description` in `plugin/.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json`, and no test holds the three together. Put to the owner as Q83: (a) he merges it and the two descriptions follow in #37; (b) the same with "in the session"; (c) the descriptions stay. Recommended (b). Unanswered when this was written.
+
+**The cache meter's engine fact** (Doofess/better-tui#30), from the scout on 2.1.357: a mod reads the prompt cache's lifetime, expiry time and warmth from `$.session.usage().promptCache`, so the owner's choice (the time left, as a meter) can be built. The facts are in [the engine facts](../shared/claude-code-engine-facts.md), "The prompt cache, as a mod sees it"; a comment on #30 holds what the design must take in. Its design questions wait for the owner's answers on the animation.
+
+**Friction, third sighting:** `engine.mjs --types | head` crashes with EPIPE (the scout's report).

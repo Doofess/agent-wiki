@@ -276,3 +276,14 @@ Note: [2026-12-23-status-bar-redraw-cost.md](notes/claude-code/2026-12-23-status
 - 2026-12-23, Claude Code 2.1.357 (probes by an `engine-scout` for the roster capability research): a language server starts on the first edit of a matching file or the first `LSP` call, also in an agent that lacks the `LSP` tool, and stops only at session end; diagnostics arrive after Edit and Write without an `LSP` call, but only when Bash is among the session's tools, which the 2026-11-29 and 2026-12-21 notes did not record; files under `.claude/worktrees/` are served from the session's root; an agent file has no language-server or plugin field; the built-in Claude Platform plugin (since 2.1.349) starts a docs MCP server in interactive sessions. Not re-proved on 2.1.357: one server per session shared by subagents (2.1.333, 2.1.345), and whether a subagent gets its own edit's diagnostics.
 
 Note: [2026-12-23-roster-levers-and-lsp-memory-2.1.357.md](notes/claude-code/2026-12-23-roster-levers-and-lsp-memory-2.1.357.md).
+
+## The prompt cache, as a mod sees it
+
+Proven on Claude Code 2.1.357, Windows 11, 2026-12-24, on a subscription login within plan usage (inferred from the 1-hour default). Note: [2026-12-24-prompt-cache-lifetime-for-a-mod.md](notes/claude-code/2026-12-24-prompt-cache-lifetime-for-a-mod.md).
+
+- **The engine hands it over.** `(await $.session.usage()).promptCache` is `{ ttl: '5m' | '1h', expiresAt?, isWarm, recacheTokens?, lastMissCauses? }` (d.ts 18048 to 18095, read; the values observed). It is absent before the main conversation's first response, and after `/clear` or a resume until the first response. `session.measure` carries the same object and can name `promptCache` in `changed`. The d.ts of 2.1.353 declares the type too (names matched, shapes not compared).
+- **`expiresAt`** is the request's start plus the lifetime (observed). A main step, `$.model.fork` and `/compact`'s summary request move it; a subagent's step and `$.model.complete` do not (observed). Not probed: `/btw`, session titles, progress summaries, idle compaction. A mod sees only the new value, not which request moved it.
+- **The lifetime.** `ttl` read `1h` by default and `5m` with `CLAUDE_CODE_PROMPT_CACHE_TTL=5m` (observed). The docs: 1 hour for the main conversation on a subscription within included usage, 5 minutes on usage credits, an API key or a cloud provider, with settings and environment variables overriding. Usage-credit and API-key behaviour was not seen.
+- **No event at expiry** (observed): `isWarm` turns false, `expiresAt` keeps its past value, and no `session.measure` came at that moment. A mod that counts down needs its own timer.
+- **After `/model`** the object still reads warm until the next response; **`/compact`** keeps it warm.
+- A subagent's own cache is separate: `$.agent.list()[].lastRequest` gives `{ at, model, effort, cacheTtl }` (d.ts 539 to 570; observed `5m` for a Haiku subagent).
