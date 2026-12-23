@@ -166,3 +166,18 @@ Friction seen that day and not yet offered to the owner as SIM attempts:
 - The live-checker's report limit of 150 words could not hold what a brief asked it to report.
 - An engine-scout's TUI probe needed a folder trusted in its scratch config, which a scout does not accept.
 - Earlier the same day: a scout's kept demo took the keyboard, and a kept demo lost its title.
+
+## The owner's answers on the symbols, and on version numbers (2026-12-23)
+"Yes to all open ones", to Q24 to Q28 above:
+- the shield is `⛊`;
+- one cell after a symbol, as the cards draw at `Doofess/better-tui@f153ee1`;
+- Write is `↓` on every system;
+- Doofess/better-tui#22, the branch symbol's contrast, is fixed in the same release, from candidates in a picture;
+- on Linux, `⏚`, `⬢` and `⛊` give way to symbols DejaVu Sans Mono holds, picked from candidates; Windows and macOS keep the picks.
+
+On version numbers the owner then wrote: "we should bump the version after the first point, only if I add a big feature. But what we're doing right now is polishing, so it's like after the second point." So the font work raises the patch part, not the minor one, and "1.3.0" and "1.4.0" above no longer hold. ADR 0003 at `Doofess/better-tui@f153ee1` says minor "for a new feature"; a rewording was put to the owner the same day (patch by default, minor only where the owner calls the change a big feature), and the lead `better-tui-lead-2ad4`, which had planned 1.3.0 for #17, was told.
+
+Read for the next round, at `Doofess/better-tui@f153ee1`:
+- Without a Nerd Font the cards draw no icons at all (`docs/manual.md`, the icons paragraph; manifest entry `session-cards-no-nerd-font`), and `BETTER_TUI_NERD_FONT=0` forces that. The cards' Symbol icons change both.
+- NotebookEdit's row says "Edited" under Write's Nerd Font icon (`plugin/hooks/register.tsx:332`).
+- #17 is the light VS Code terminal that gets the dark palette; its design, by its lead's message, also has `font.ts` read the font from the editor the terminal is in.
