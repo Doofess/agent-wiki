@@ -76,3 +76,12 @@ Lead `better-tui-lead-2ad4`.
 - Demo windows may take the keyboard focus: no fix was wanted, as the owner will say "pause" when they need the PC. The stray turn above needed a kept demo in bypass mode with keys sent to it, so briefs keep ruling that out.
 - The suggestion says the font is recommended. Proposed: "better-tui: A Nerd Font such as JetBrains Mono is recommended for richer icons: nerdfonts.com".
 - #17 (match the VS Code window's theme) went to the lead `better-tui-lead-2ad4` and lands first; the font line builds on its `font.ts`.
+
+## The font grilling closed: the plan the owner confirmed (2026-12-23)
+1. better-tui only suggests a Nerd Font; it installs none and changes no setting.
+2. One line, once per PC, for 15 s at a session's start: "better-tui: A Nerd Font such as JetBrains Mono is recommended for richer icons: nerdfonts.com". Only in Windows Terminal and VS Code, only where the font read is no Nerd Font; where the theme hint is due too, it waits for the next session.
+3. The README and the manual get a short section on installing the font.
+4. The session cards get Symbol icons where no Nerd Font is recognised, picked by the owner from pictures first.
+5. All of it ships as 1.3.0, after #17.
+
+#6 (an option to hide the subagent rows) was closed the same day: the owner withdrew the request, as they no longer want a slimmer area under the prompt.
