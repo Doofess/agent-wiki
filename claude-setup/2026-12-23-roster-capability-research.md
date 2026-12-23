@@ -74,3 +74,7 @@ What the lead predicted for each, to go into the SIM attempts that are written w
 - Offer 5, `skill-writer` without `Skill` (and Glob gone where unused): in its next twenty spawns no call to either tool is attempted and no ticket stalls for want of one.
 - Offer 6, the browser started only for a page: in the next ten `live-checker` spawns no browser process starts in a window check, no `browser_wait_for` fails, and a page check still returns its screenshot.
 - Offer 7, the three lines: in the next twenty merges the merger attempts Monitor 0 times; `machine-checker` attempts Write 0 times in its next ten spawns; `engine-scout` gets no `git init` refusal for a scratch path in its next ten.
+
+## Added 2026-12-24, from #543's second part
+
+On Ubuntu 26.04 with Claude Code 2.1.357, in print mode, a session started with a roster agent (`installer-dev`) listed Read, Edit, Write and Bash: no Grep, Glob or PowerShell tool, though the agent file names them, and a plain session there had none either. Offer 5's Glob point and any line that tells an agent to use the PowerShell tool are to be read with that when the follow-up spec is written. Evidence: the lead's scratchpad, `e2e-543\part2.md`, observation 3.
