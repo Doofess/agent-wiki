@@ -254,3 +254,39 @@ The lead put the pick to the owner as Q43, recommending `☋`, with macOS still 
 - **Q45:** yes. On Linux, two spaces after each of the status bar's Symbol icons and after the arrow of `Repo →` and `Branch →`, so Linux follows one rule, two spaces after a symbol; the bar grows by about 7 columns there.
 
 What he saw for Q44 and Q45: screenshots of Ptyxis 50.1 (VTE 0.84.0, font `Ubuntu Sans Mono 11`, read from the desktop's setting) and of kitty with its default font, from the third round's builder's trial run in a scratch Ubuntu 26.04.1 root on this PC. With one space, `★`, `◆`, `♜`, `✻`, `▦` and `◷` sat against the word after them in Ptyxis, and `→` against `Doofess` and `main`; two spaces cleared each. In kitty every symbol sat in one cell, and two spaces only looked roomier. The builder's reading of all three terminals it ran (Ptyxis, kitty, Alacritty): a wide symbol overflows into the blank after it, and none clips or shrinks it.
+
+## Case pass on the version rule (2026-12-23)
+
+The lead ran the case pass (`case-pass.md`) on the owner's version rule before any text was written: a read-only `Plan` agent, given the six decided points (a pull request that changes `plugin/` raises; agents raise the patch part only; the minor part on the owner's dated line on the spec's issue; one raise per pull request by the first plugin ticket to land; a call after the release changes nothing; claude-setup's ADR 0007 stays) and the files the rule meets, as of `Doofess/better-tui@f153ee1`. It returned 13 open cases and 5 settled ones.
+
+**Settled by the files** (the agent's list): a manifest-only pull request raises none (ADR 0003, line 43); a dropped spec's raise goes with its branch (`CLAUDE.md`, `## Flow`); two pull requests merged at one number get a new raise (`## Flow`, the release step's last clause); no line means patch; a line on a spec that leaves `plugin/` alone raises nothing (`CLAUDE.md`, `## Tests`).
+
+**Open, as the agent put them:**
+1. A ticket with no spec (#16 landed from `i16-summary`): where is the line written, and does "one raise per pull request" apply?
+2. #16 was titled `README and description:` yet changed `plugin/` and raised: does a ticket not titled `better-tui:` raise (`docs/agents/ticket-routing.md`, line 6)?
+3. The builder reads only its ticket (`mod-dev.md`, step 1): does it read the spec's issue, or does the brief carry the part to raise?
+4. `mod-dev.md`'s base step names the integration branch, never `main`: against what does a builder, resumed or a replacement, tell the version is already raised?
+5. Tickets are built side by side (`ticket-routing.md`, line 10), so "first to land" is known only at the merge: do both raise, and who resolves two numbers, as the merger reads tickets, not the spec?
+6. `main` reaches or passes the branch's number meanwhile: who raises again, counting from which `main`?
+7. Who makes a raise no ticket owns: a `release missing:` finding of the review, or the new pull request of the release step's last clause? After two minor calls collide, is it 1.3.1 or 1.4.0?
+8. The owner's line arrives, or is withdrawn, after the raise landed: who rewrites the number, how is a withdrawal written, and does that commit fit `pre-merge-review`'s step 8 once the reviewed head is recorded?
+9. `spec-<n>-fix` opens a second pull request while the spec stays open: does the minor line count again?
+10. The raising ticket is reverted, or a review fix removes every `plugin/` change: `gate.py release` skips an untouched plugin, so who removes the raise?
+11. `gate.py release` passes any raise, the major part included, and `npm test` sees neither `main` nor the issue: what catches a minor raise without the line, and who raises the major part?
+12. Is a release "out" at the merge or at `gh release create`?
+13. Does any step ask the owner before the merge, or is the line written only when he volunteers?
+
+**What the lead made of them.** Cases 3, 4, 5 and 6 fall away if the raise belongs to the slice's last ticket, the one the others block, which is one ticket, runs after the rest and already merges `origin/main` (`devops-manifest.md`, the `to-tickets` step): it sets the version to one step above `main`'s, and its brief says which step. That reverses the "first plugin ticket to land" of the owner's Q35, which the lead had recommended, so it went back to him as Q48. Case 12 is a fact, not a decision: the marketplace serves the repository's default branch, so a release is out at the merge to `main`. The lead also planned the rule as a ticket of its own with no spec (`Agents:`, no raise), landing before the icons' spec is implemented, as Q29 said "through a small ticket"; the icons' spec then reworks no rule file and needs no pass of its own.
+
+**Questions put to the owner on 2026-12-23** (with the lead's recommendation):
+- **Q48** (cases 3 to 6): the last ticket of a release writes the number, one step above `main`'s, and the lead's brief names the step. Yes.
+- **Q49** (cases 1, 2): a change with no spec follows the same rule; the owner's line goes on that ticket's issue; what decides a raise is whether the pull request changes `plugin/`, whatever a title says. Yes.
+- **Q50** (cases 6, 7): when another release takes the number first, the last ticket's builder, resumed, merges `main` and raises again; two merges at one number get a small ticket for a fresh builder. Yes.
+- **Q51** (case 7): two releases both called big get 1.3.0 and then 1.4.0. Yes.
+- **Q52** (case 8): a call or its withdrawal counts until the merge; the newest dated line wins; the last ticket's builder changes the number as one more fix. Yes.
+- **Q53** (case 9): a follow-up fix to a release called big raises the patch part only. Yes.
+- **Q54** (case 10): a raise with no other change left in `plugin/` is removed; the lead checks at the review round. Yes.
+- **Q55** (case 11): the lead checks the number against the issue's line at the review round; the major part too rises only on the owner's word. Yes.
+- **Q56** (case 13): no separate question each time; the summary the owner confirms before a spec names the planned number. Yes.
+
+Also open with him from the same day: **Q46** (`BETTER_TUI_NERD_FONT=0` gives Symbol icons on the cards too; recommended yes) and **Q47** (one look at the cards' symbols in VS Code's terminal before the release; recommended yes).
