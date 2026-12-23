@@ -364,3 +364,28 @@ The owner's words: "For web search use a looking glass icon if there is one in t
 - The scout's fifth sheet (its note's fifth round) showed two hourglasses that take one cell in VS Code's terminal on Windows, unsqueezed and monochrome: `⧖` (U+29D6) and `⧗` (U+29D7). U+231B and U+23F3 took two cells, in colour, or monochrome with U+FE0E but still two cells.
 - Q70, the owner's words: "Only in where the ◷ isn't available". So the 5-hour meter's hourglass is drawn only in VS Code, Cursor and Devin Desktop on Windows; every other status bar keeps `◷`. The lead had recommended the solid `⧗` and he named no other, so the solid one stands.
 - With that, nothing was open on the icons release. The stand-in set for those terminals on Windows: cards `❖` command, `☰` read, `Φ` web fetch, `⌕` web search, `♦` subagent; status bar `⧗` 5-hour, `☷` 7-day, `✇` session time; two spaces after every symbol. Planned number 1.2.5. The lead cued `/mattpocock-skills:to-spec`.
+
+## #24's review round, the owner's animation question, and two open questions (2026-12-23, late evening)
+
+**The owner's answers.** Q69: "Lets do it like it is in Claude Code", so the rule #24 already held stands (the patch part for nearly every release, the minor part only on his call). Q70: the hourglass "Only in where the ◷ isn't available", so `⧗` (U+29D7) stands for the 5-hour meter only in VS Code, Cursor and Devin Desktop on Windows.
+
+**The owner typed `/mattpocock-skills:to-spec`** for the icons release. The draft spec was written in the lead's scratchpad and is not published as of this note. Two questions were put to him first and are unanswered:
+- Q71, the test seams: the plugin's own suite, the Symbol icons' rule test widened to every icon, the live check in Windows Terminal dark and light, and one look in VS Code's terminal. No new seam.
+- Q72: the lead's own recommendation for the agent row in the VS Code family, `♦` (U+2666), has Unicode's Emoji property, which the Symbol icons' rule and `plugin/tests/bar.test.tsx` ("each Symbol icon is one code point with no Emoji property", at `Doofess/better-tui@f153ee1`) forbid. A node check of every picked symbol found it the only one. The lead recommended `☗` (U+2617) instead.
+
+**The owner asked** "Is there a way to make the fable text, xhigh text and max text animated ?". As of `Doofess/better-tui@f153ee1` the three are still frames of the `/effort` picker's animations, by his own answer Q83 of 2026-12-14 (`better-tui/2026-12-06-light-mode-and-mod-status-bar.md`); the reason is not recorded. An engine-scout was sent to find how the engine animates them, whether the status bar and the agent rows can redraw on a timer, and what that costs in CPU at 250 ms and 125 ms against the still bar. Its report had not arrived when this note was written.
+
+**#24's build.** The builder wrote the five cases in and reported head `2494768`. `npm test` was green only on its third whole run: `tests/live-check-capture.test.mjs` failed twice with "the second turn did not end within 90 s" and passed alone. Filed as Doofess/better-tui#25 (`needs-triage`). The merger merged the branch into `i24-version-rule` at `7fa9081` and pushed; the pull request is Doofess/better-tui#26.
+
+**The review round on `7fa9081`** (the built-in `/code-review high` and Matt's two axes). Seven findings were confirmed against the files and sent back to the builder; none changes a decision of the owner's:
+1. The builder's Version step checked `git diff origin/main...HEAD -- plugin` before merging the integration tip, so a `plugin/` change that sat only on the integration branch was invisible and the step dropped a raise the lead had asked for. Confirmed in a scratch repository: the three-dot diff listed only the version file before the merge of the integration branch, and both files after it.
+2. "Unless the raise is what the ticket itself asks for" read two ways, as ticket routing puts the raise in every last ticket's criteria.
+3. "The issue the pull request closes" left out a spec the pull request only refers to while a ticket waits on a live check.
+4. "The slice's last ticket" had no answer for a `spec-<n>-fix` pull request, and "slice" also names one ticket in ticket routing.
+5. The rule did not say whose `Version:` line counts; the repository is public.
+6. "The summary the owner confirms" named no step.
+7. The Version step set the number before saying when to leave it, had no Done line and no reason beside its refusal.
+
+Left unchanged, each checked: the ADR restating each reader's part (#24's acceptance criteria 1 and 4 ask for it) and the patch part as the default when a brief names no step (criterion 3).
+
+**The builder's own question**, whether a `Version: patch` line on one issue may cancel an older minor call on another issue of the same pull request: the lead answered yes, as the call is about the release and Q68 says the newest line wins across the issues.
