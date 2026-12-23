@@ -148,3 +148,21 @@ The second sheet (the same prototype branch at 3e5595f): the owner's picks at on
 - With the flakes left out, nothing else was under 4.5:1 on either background.
 
 The snow: the engine-scout sent for it found no clean way to start a demo without it; its flag ends on 2026-12-30 ([engine facts](../shared/claude-code-engine-facts.md), "The seasonal snow").
+
+## Open with the owner (2026-12-23, afternoon)
+Asked after the mix sheet and the font lookup on macOS and Ubuntu ([that page](2026-12-23-symbol-fonts-macos-ubuntu.md)), not yet answered when this was written:
+- Q24, the shield: `⛊` recommended (on macOS `⬟` is 1.4 cells wide).
+- Q25, the gap after a symbol: one cell recommended, as the cards draw at `Doofess/better-tui@f153ee1`.
+- Q26, Write: `↓` recommended in place of `↧`, as `⭳` has no font on macOS; the other offer was `⭳` on Windows alone.
+- Q27, Doofess/better-tui#22 (the branch symbol's contrast) fixed in the same release: yes recommended.
+- Q28, Linux: replacements from DejaVu Sans Mono for `⏚`, `⬢` and `⛊` there, as the status bar already writes words for `⚷` and `⑂` on Linux: yes recommended.
+
+Started before the answers, as each is needed if the owner accepts: a third sheet in the prototype (the set as recommended, candidates for the branch symbol and for the three Linux replacements), and a second round of the probe that renders pictures on macOS and Ubuntu.
+
+The version: on 2026-12-23 the lead `better-tui-lead-2ad4` wrote that #17, a new feature, takes 1.3.0 when it lands. The font work was planned to land after #17, so by ADR 0003 it would then be 1.4.0; the plan's "1.3.0" above meant the next minor.
+
+Friction seen that day and not yet offered to the owner as SIM attempts:
+- A capture's removal of its Terminal profile waits 120 s for the machine-wide lock, less than other leads' test runs hold it; one capture exited 1 and left its profile for the next. Both live-checkers then set `LIVECHECK_LOCK_WAIT` to 420.
+- The live-checker's report limit of 150 words could not hold what a brief asked it to report.
+- An engine-scout's TUI probe needed a folder trusted in its scratch config, which a scout does not accept.
+- Earlier the same day: a scout's kept demo took the keyboard, and a kept demo lost its title.
