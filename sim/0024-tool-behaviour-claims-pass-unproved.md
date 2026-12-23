@@ -19,3 +19,12 @@ Related: [0018](0018-a-contract-test-pins-text-not-effect.md) (a test pins text,
 - outcome (2026-12-04): built in claude-setup#148's PR, Doofess/claude-setup#149, merged as Doofess/claude-setup@1406e48 (squash; reviewed head 0f57c57, four review rounds; round 4's leftovers, mostly edge cases of step 2's detach, are claude-setup#152). `install.ps1` from 1406e48 exited 0, so the installed `pre-merge-review` skill carries the step 2, 4 and 5 lines. Reported by the claude-setup lead session to the omnichannel lead.
 - observed: 2026-12-04, held, as reported by claude-setup's lead session (not read by the omnichannel lead): in the pre-merge reviews of Doofess/claude-setup#153 (#150, merged f610b45) and #154 (#151, merged 57d894f), the first after #149 installed the rule, the step-4 rule settled three program-behaviour claims by running the program: git on a detached HEAD, `gh pr view` there, and a Claude Code engine probe (2.1.336) whose result became claude-setup#155 and #156.
 - status: current
+
+## Attempt 2 (2026-12-23, claude-setup)
+- what: one clause in the `chief-of-staff` skill's `public-writing.md`, Steps: each fact in a public-writing brief is checked against the code, or by running the thing, before the owner gives the brief to the writing Project; one that cannot be checked is marked so. Ticket [Doofess/claude-setup#513](https://github.com/Doofess/claude-setup/issues/513).
+- why: matched here because the cause is the same, a claim about what a program does handed on as fact, this time through a brief to the Project. Doofess/better-tui#12's brief (2026-12-22) listed its facts as "all true as of version 1.2.2". Nine facts in the returned README were wrong or too broad, most of them the brief's own; the placing builder found six and the review round three ([PR 15](https://github.com/Doofess/better-tui/pull/15)'s table).
+- predicted: the next text the writing Project returns from a brief written after this lands needs no wrong-fact change at placing or in review.
+- accepted: by the owner, 2026-12-23 ("Yes to both").
+- provenance: better-tui, lead session `better-tui-lead-2ad4` (Opus 5.6), 2026-12-23.
+- observed: due at the first public text placed from a brief written after Doofess/claude-setup#513 lands.
+- status: current
