@@ -128,6 +128,7 @@ Doofess/better-tui, the status bar and session-cards mod, in its own repository 
 - [better-tui with a bundled font](better-tui/2026-12-18-better-tui-bundled-font.md): spec Doofess/claude-setup#409 and the font question, the new repository's first spec to grill.
 - [better-tui-next](better-tui/2026-12-20-better-tui-next.md): the 1.2.2 batch, the move's grilling, case pass and progress.
 - [2026-12-23 the first lead session](better-tui/2026-12-23-first-lead-session.md): the first plan for the open issues, and the bundled font grilled again; #8 to #10 and #12 (the README, 1.2.3) landed.
+- [2026-12-23 symbol fonts on macOS and Ubuntu](better-tui/2026-12-23-symbol-fonts-macos-ubuntu.md): which fonts draw the cards' Symbol icons there, from a throwaway workflow on GitHub's runners.
 - [demo window captures](better-tui/demo-window-captures.md): the live check's capture history.
 
 ## claude-setup

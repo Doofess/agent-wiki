@@ -1,0 +1,464 @@
+# Which fonts draw the cards' Symbol icons on macOS and Ubuntu (2026-12-23)
+
+On 2026-12-23 a throwaway workflow on `Doofess/better-tui`'s branch `probe-fonts` (head 4f22a0a, never for `main`) asked the fonts of GitHub's `macos-latest` and `ubuntu-latest` runners for 46 code points: the three sets of the cards' prototype, the status bar's Symbol icons as shipped at `Doofess/better-tui@f153ee1`, and four candidates for Write. The run: https://github.com/Doofess/better-tui/actions/runs/51353248877, both jobs with 0 failures. It is a font lookup, not a picture: no terminal drew anything. It was asked for by the lead `better-tui-lead-eefa` after the owner picked the cards' symbols from pictures taken on Windows ([the session's page](2026-12-23-first-lead-session.md)).
+
+## What it found
+
+macOS 26.7.3 (runner image macos26 20261215), Core Text's fallback from SF Mono (Terminal.app's own file, and the system's monospaced font), Menlo and Monaco:
+- Every code point but one has a font, and none comes from a colour font. `⭳` (U+2B73) has none: Core Text answers with the last-resort font.
+- Menlo draws `❯ ✎ ↧ ⌸ ⌕ ★ ⊕ ☼ ↨ ◙`; SF Mono draws `⌘ ? ▲ ↓` itself; `⏚ ⬢ ⑂` come from Apple Symbols and `⛊ ⬟ ⚷` from STIX Two Math.
+- Ink against the cell: `⬟` 1.39 to 1.43 cells, the one symbol wider than its cell; `⛊` 0.95 to 0.98; `⏚` 0.96 to 0.99; `⬢` 0.88 to 0.90; `↧` and `↨` 0.52 to 0.54.
+- Under the system's monospaced font `⏚` came from `.CJKSymbolsFallbackSC`, with an advance of 1.54 cells.
+
+Ubuntu 26.04.1 (runner image ubuntu26 20261214), with the font packages apt plans for `ubuntu-desktop-minimal` installed and the runner's own fonts hidden; fontconfig's `monospace` list (DejaVu Sans Mono first), and the desktop's terminal font, Ubuntu Sans Mono:
+- Every code point has a font, and none comes from a colour font.
+- DejaVu Sans Mono holds 39 of the 46. Not in it: `⬢ ⬟ ⚷`, which DejaVu Sans draws; `⛊ ⑂ ⭳`, which only Noto Sans Symbols2 holds (`fonts-noto-core`, a Recommends of the desktop); and `⏚`, which only the Noto CJK fonts hold (`fonts-noto-cjk`, a Recommends).
+- Ubuntu Sans Mono holds five of the 46 (`?`, `±`, `¶`, `∞`, `◊`); the rest fall back, mostly to DejaVu Sans and Noto Sans Math.
+- No width was measured on Ubuntu.
+
+At `Doofess/better-tui@f153ee1` the status bar already draws `Repo →` and `Branch →` on Linux in place of `⚷` and `⑂`, as DejaVu Sans Mono lacks `⚷` (`repoSymbolIn` in `plugin/hooks/register.tsx`).
+
+A dry run of the Ubuntu job in a chroot on the owner's PC, before the push, gave the same answers for the first 42 points.
+
+## The output
+
+The two jobs' output as the run printed it, kept here because a run's log expires.
+
+## macOS
+
+macOS Version 26.7.3 (Build 25G342), runner image macos26 20261215.0569.1, languages en-US
+
+### Fonts added to this machine
+
+- /Library/Fonts: Arial Unicode.ttf
+- /Users/runner/Library/Fonts: none
+
+### Base fonts
+
+- `SFMono-Regular` by name: got `Helvetica`, /System/Library/Fonts/Helvetica.ttc
+- /System/Applications/Utilities/Terminal.app/Contents/Resources/Fonts holds: SFMono-Terminal.ttf, SF-Mono-Bold.otf, SF-Mono-Light.otf, SF-Mono-Regular.otf, SF-Mono-Heavy.otf, SF-Mono-BoldItalic.otf, SF-Mono-MediumItalic.otf, SF-Mono-RegularItalic.otf, SF-Mono-Semibold.otf, SF-Mono-SemiboldItalic.otf, SFMonoItalic-Terminal.ttf, SF-Mono-Medium.otf, SF-Mono-LightItalic.otf, SF-Mono-HeavyItalic.otf
+- `Menlo-Regular` by name: got `Menlo-Regular`, /System/Library/Fonts/Menlo.ttc
+- `Monaco` by name: got `Monaco`, /System/Library/Fonts/Monaco.ttf
+
+### Base font: SF Mono, Terminal.app's own file
+
+`SFMono-Regular`, version Version 15.0d5e1, /System/Applications/Utilities/Terminal.app/Contents/Resources/Fonts/SF-Mono-Regular.otf, at 12 pt; cell (the advance of 0) 7.418 pt.
+
+| Code point | Symbol | Used by | Font (CTFontCreateForString) | Colour font | Advance / cell | Ink / cell | Font (CTLine) |
+|---|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | `Menlo-Regular` | no | 0.97 | 0.64 | `Menlo-Regular` |
+| U+2318 | ⌘ | A command | `SFMono-Regular` | no | 1.00 | 0.97 | `SFMono-Regular` |
+| U+270E | ✎ | A edit | `Menlo-Regular` | no | 0.97 | 0.83 | `Menlo-Regular` |
+| U+21A7 | ↧ | A write | `Menlo-Regular` | no | 0.97 | 0.52 | `Menlo-Regular` |
+| U+2338 | ⌸ | A read | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2315 | ⌕ | A search | `Menlo-Regular` | no | 0.97 | 0.69 | `Menlo-Regular` |
+| U+2605 | ★ | A skill | `Menlo-Regular` | no | 0.97 | 0.88 | `Menlo-Regular` |
+| U+003F | ? | A question | `SFMono-Regular` | no | 1.00 | 0.66 | `SFMono-Regular` |
+| U+2295 | ⊕ | A web | `Menlo-Regular` | no | 0.97 | 0.85 | `Menlo-Regular` |
+| U+23DA | ⏚ | A mcp | `AppleSymbols` | no | 1.16 | 0.96 | `AppleSymbols` |
+| U+263C | ☼ | A other, C skill, C other | `Menlo-Regular` | no | 0.97 | 0.92 | `Menlo-Regular` |
+| U+263B | ☻ | A prompt, C prompt, C question | `Menlo-Regular` | no | 0.97 | 0.92 | `Menlo-Regular` |
+| U+2687 | ⚇ | A agent | `Menlo-Regular` | no | 0.97 | 0.90 | `Menlo-Regular` |
+| U+26CA | ⛊ | A shield | `STIXTwoMath-Regular` | no | 1.20 | 0.95 | `STIXTwoMath-Regular` |
+| U+25BA | ► | B shell, C shell, C command | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25B7 | ▷ | B command | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25E7 | ◧ | B edit | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25A0 | ■ | B write | `SFMono-Regular` | no | 1.00 | 0.95 | `SFMono-Regular` |
+| U+25A1 | □ | B read | `SFMono-Regular` | no | 1.00 | 0.95 | `SFMono-Regular` |
+| U+25CB | ○ | B search | `SFMono-Regular` | no | 1.00 | 1.00 | `SFMono-Regular` |
+| U+25CD | ◍ | B web | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C6 | ◆ | B skill | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C8 | ◈ | B mcp | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C7 | ◇ | B other | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25B2 | ▲ | B prompt | `SFMono-Regular` | no | 1.00 | 0.96 | `SFMono-Regular` |
+| U+25B3 | △ | B question | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2B22 | ⬢ | B agent | `AppleSymbols` | no | 1.08 | 0.88 | `AppleSymbols` |
+| U+2B1F | ⬟ | B shield | `STIXTwoMath-Regular` | no | 1.51 | 1.39 | `STIXTwoMath-Regular` |
+| U+00B1 | ± | C edit, C write | `SFMono-Regular` | no | 1.00 | 0.79 | `SFMono-Regular` |
+| U+00B6 | ¶ | C read, C search | `SFMono-Regular` | no | 1.00 | 0.77 | `SFMono-Regular` |
+| U+221E | ∞ | C web, C mcp | `SFMono-Regular` | no | 1.00 | 0.88 | `SFMono-Regular` |
+| U+25CA | ◊ | C agent | `SFMono-Regular` | no | 1.00 | 0.71 | `SFMono-Regular` |
+| U+2302 | ⌂ | C shield | `Menlo-Regular` | no | 0.97 | 0.74 | `Menlo-Regular` |
+| U+273B | ✻ | bar model, every set's model | `Menlo-Regular` | no | 0.97 | 0.89 | `Menlo-Regular` |
+| U+21AF | ↯ | bar effort, every set's effort | `Menlo-Regular` | no | 0.97 | 0.79 | `Menlo-Regular` |
+| U+26B7 | ⚷ | bar repo | `STIXTwoMath-Regular` | no | 0.85 | 0.63 | `STIXTwoMath-Regular` |
+| U+2442 | ⑂ | bar branch | `AppleSymbols` | no | 0.95 | 0.65 | `AppleSymbols` |
+| U+2261 | ≡ | bar ctx | `Menlo-Regular` | no | 0.97 | 0.83 | `Menlo-Regular` |
+| U+25F7 | ◷ | bar 5h | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25A6 | ▦ | bar 7d | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25F4 | ◴ | bar time | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2192 | → | bar word-label arrow | `SFMono-Regular` | no | 1.00 | 0.89 | `SFMono-Regular` |
+| U+21A8 | ↨ | write candidate | `Menlo-Regular` | no | 0.97 | 0.52 | `Menlo-Regular` |
+| U+2193 | ↓ | write candidate | `SFMono-Regular` | no | 1.00 | 0.95 | `SFMono-Regular` |
+| U+25D9 | ◙ | write candidate | `Menlo-Regular` | no | 0.97 | 1.01 | `Menlo-Regular` |
+| U+2B73 | ⭳ | write candidate | none (`LastResort`) | - | - | - | `LastResort` |
+
+### Base font: SF Mono, the system's monospaced font
+
+`.AppleSystemUIFontMonospaced-Regular`, version 21.0d1e1, no file, at 12 pt; cell (the advance of 0) 7.418 pt.
+
+| Code point | Symbol | Used by | Font (CTFontCreateForString) | Colour font | Advance / cell | Ink / cell | Font (CTLine) |
+|---|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | `Menlo-Regular` | no | 0.97 | 0.64 | `Menlo-Regular` |
+| U+2318 | ⌘ | A command | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.97 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+270E | ✎ | A edit | `Menlo-Regular` | no | 0.97 | 0.83 | `Menlo-Regular` |
+| U+21A7 | ↧ | A write | `Menlo-Regular` | no | 0.97 | 0.52 | `Menlo-Regular` |
+| U+2338 | ⌸ | A read | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2315 | ⌕ | A search | `Menlo-Regular` | no | 0.97 | 0.69 | `Menlo-Regular` |
+| U+2605 | ★ | A skill | `Menlo-Regular` | no | 0.97 | 0.88 | `Menlo-Regular` |
+| U+003F | ? | A question | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.67 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+2295 | ⊕ | A web | `Menlo-Regular` | no | 0.97 | 0.85 | `Menlo-Regular` |
+| U+23DA | ⏚ | A mcp | `.CJKSymbolsFallbackSC-Regular` | no | 1.54 | 0.99 | `.CJKSymbolsFallbackSC-Regular` |
+| U+263C | ☼ | A other, C skill, C other | `Menlo-Regular` | no | 0.97 | 0.92 | `Menlo-Regular` |
+| U+263B | ☻ | A prompt, C prompt, C question | `Menlo-Regular` | no | 0.97 | 0.92 | `Menlo-Regular` |
+| U+2687 | ⚇ | A agent | `Menlo-Regular` | no | 0.97 | 0.90 | `Menlo-Regular` |
+| U+26CA | ⛊ | A shield | `STIXTwoMath-Regular` | no | 1.20 | 0.95 | `STIXTwoMath-Regular` |
+| U+25BA | ► | B shell, C shell, C command | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25B7 | ▷ | B command | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25E7 | ◧ | B edit | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25A0 | ■ | B write | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.95 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25A1 | □ | B read | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.95 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25CB | ○ | B search | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 1.00 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25CD | ◍ | B web | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C6 | ◆ | B skill | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C8 | ◈ | B mcp | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25C7 | ◇ | B other | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25B2 | ▲ | B prompt | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.95 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25B3 | △ | B question | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2B22 | ⬢ | B agent | `AppleSymbols` | no | 1.08 | 0.88 | `AppleSymbols` |
+| U+2B1F | ⬟ | B shield | `STIXTwoMath-Regular` | no | 1.51 | 1.39 | `STIXTwoMath-Regular` |
+| U+00B1 | ± | C edit, C write | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.79 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+00B6 | ¶ | C read, C search | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.77 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+221E | ∞ | C web, C mcp | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.88 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25CA | ◊ | C agent | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.71 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+2302 | ⌂ | C shield | `Menlo-Regular` | no | 0.97 | 0.74 | `Menlo-Regular` |
+| U+273B | ✻ | bar model, every set's model | `Menlo-Regular` | no | 0.97 | 0.89 | `Menlo-Regular` |
+| U+21AF | ↯ | bar effort, every set's effort | `Menlo-Regular` | no | 0.97 | 0.79 | `Menlo-Regular` |
+| U+26B7 | ⚷ | bar repo | `STIXTwoMath-Regular` | no | 0.85 | 0.63 | `STIXTwoMath-Regular` |
+| U+2442 | ⑂ | bar branch | `AppleSymbols` | no | 0.95 | 0.65 | `AppleSymbols` |
+| U+2261 | ≡ | bar ctx | `Menlo-Regular` | no | 0.97 | 0.83 | `Menlo-Regular` |
+| U+25F7 | ◷ | bar 5h | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25A6 | ▦ | bar 7d | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+25F4 | ◴ | bar time | `Menlo-Regular` | no | 0.97 | 0.96 | `Menlo-Regular` |
+| U+2192 | → | bar word-label arrow | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.89 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+21A8 | ↨ | write candidate | `Menlo-Regular` | no | 0.97 | 0.52 | `Menlo-Regular` |
+| U+2193 | ↓ | write candidate | `.AppleSystemUIFontMonospaced-Regular` | no | 1.00 | 0.95 | `.AppleSystemUIFontMonospaced-Regular` |
+| U+25D9 | ◙ | write candidate | `Menlo-Regular` | no | 0.97 | 1.01 | `Menlo-Regular` |
+| U+2B73 | ⭳ | write candidate | none (`LastResort`) | - | - | - | `LastResort` |
+
+### Base font: Menlo
+
+`Menlo-Regular`, version 17.0d1e1, /System/Library/Fonts/Menlo.ttc, at 12 pt; cell (the advance of 0) 7.225 pt.
+
+| Code point | Symbol | Used by | Font (CTFontCreateForString) | Colour font | Advance / cell | Ink / cell | Font (CTLine) |
+|---|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | `Menlo-Regular` | no | 1.00 | 0.66 | `Menlo-Regular` |
+| U+2318 | ⌘ | A command | `Menlo-Regular` | no | 1.00 | 0.88 | `Menlo-Regular` |
+| U+270E | ✎ | A edit | `Menlo-Regular` | no | 1.00 | 0.86 | `Menlo-Regular` |
+| U+21A7 | ↧ | A write | `Menlo-Regular` | no | 1.00 | 0.54 | `Menlo-Regular` |
+| U+2338 | ⌸ | A read | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2315 | ⌕ | A search | `Menlo-Regular` | no | 1.00 | 0.71 | `Menlo-Regular` |
+| U+2605 | ★ | A skill | `Menlo-Regular` | no | 1.00 | 0.91 | `Menlo-Regular` |
+| U+003F | ? | A question | `Menlo-Regular` | no | 1.00 | 0.65 | `Menlo-Regular` |
+| U+2295 | ⊕ | A web | `Menlo-Regular` | no | 1.00 | 0.87 | `Menlo-Regular` |
+| U+23DA | ⏚ | A mcp | `AppleSymbols` | no | 1.19 | 0.98 | `AppleSymbols` |
+| U+263C | ☼ | A other, C skill, C other | `Menlo-Regular` | no | 1.00 | 0.95 | `Menlo-Regular` |
+| U+263B | ☻ | A prompt, C prompt, C question | `Menlo-Regular` | no | 1.00 | 0.95 | `Menlo-Regular` |
+| U+2687 | ⚇ | A agent | `Menlo-Regular` | no | 1.00 | 0.92 | `Menlo-Regular` |
+| U+26CA | ⛊ | A shield | `STIXTwoMath-Regular` | no | 1.23 | 0.98 | `STIXTwoMath-Regular` |
+| U+25BA | ► | B shell, C shell, C command | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B7 | ▷ | B command | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25E7 | ◧ | B edit | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A0 | ■ | B write | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A1 | □ | B read | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25CB | ○ | B search | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25CD | ◍ | B web | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25C6 | ◆ | B skill | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25C8 | ◈ | B mcp | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25C7 | ◇ | B other | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B2 | ▲ | B prompt | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B3 | △ | B question | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2B22 | ⬢ | B agent | `AppleSymbols` | no | 1.11 | 0.90 | `AppleSymbols` |
+| U+2B1F | ⬟ | B shield | `STIXTwoMath-Regular` | no | 1.55 | 1.43 | `STIXTwoMath-Regular` |
+| U+00B1 | ± | C edit, C write | `Menlo-Regular` | no | 1.00 | 0.86 | `Menlo-Regular` |
+| U+00B6 | ¶ | C read, C search | `Menlo-Regular` | no | 1.00 | 0.75 | `Menlo-Regular` |
+| U+221E | ∞ | C web, C mcp | `Menlo-Regular` | no | 1.00 | 0.93 | `Menlo-Regular` |
+| U+25CA | ◊ | C agent | `Menlo-Regular` | no | 1.00 | 0.81 | `Menlo-Regular` |
+| U+2302 | ⌂ | C shield | `Menlo-Regular` | no | 1.00 | 0.76 | `Menlo-Regular` |
+| U+273B | ✻ | bar model, every set's model | `Menlo-Regular` | no | 1.00 | 0.92 | `Menlo-Regular` |
+| U+21AF | ↯ | bar effort, every set's effort | `Menlo-Regular` | no | 1.00 | 0.82 | `Menlo-Regular` |
+| U+26B7 | ⚷ | bar repo | `STIXTwoMath-Regular` | no | 0.87 | 0.65 | `STIXTwoMath-Regular` |
+| U+2442 | ⑂ | bar branch | `AppleSymbols` | no | 0.98 | 0.66 | `AppleSymbols` |
+| U+2261 | ≡ | bar ctx | `Menlo-Regular` | no | 1.00 | 0.86 | `Menlo-Regular` |
+| U+25F7 | ◷ | bar 5h | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A6 | ▦ | bar 7d | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25F4 | ◴ | bar time | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2192 | → | bar word-label arrow | `Menlo-Regular` | no | 1.00 | 0.89 | `Menlo-Regular` |
+| U+21A8 | ↨ | write candidate | `Menlo-Regular` | no | 1.00 | 0.54 | `Menlo-Regular` |
+| U+2193 | ↓ | write candidate | `Menlo-Regular` | no | 1.00 | 0.54 | `Menlo-Regular` |
+| U+25D9 | ◙ | write candidate | `Menlo-Regular` | no | 1.00 | 1.03 | `Menlo-Regular` |
+| U+2B73 | ⭳ | write candidate | none (`LastResort`) | - | - | - | `LastResort` |
+
+### Base font: Monaco
+
+`Monaco`, version 17.0d1e5, /System/Library/Fonts/Monaco.ttf, at 12 pt; cell (the advance of 0) 7.201 pt.
+
+| Code point | Symbol | Used by | Font (CTFontCreateForString) | Colour font | Advance / cell | Ink / cell | Font (CTLine) |
+|---|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | `Menlo-Regular` | no | 1.00 | 0.66 | `Menlo-Regular` |
+| U+2318 | ⌘ | A command | `Menlo-Regular` | no | 1.00 | 0.89 | `Menlo-Regular` |
+| U+270E | ✎ | A edit | `Menlo-Regular` | no | 1.00 | 0.86 | `Menlo-Regular` |
+| U+21A7 | ↧ | A write | `Menlo-Regular` | no | 1.00 | 0.54 | `Menlo-Regular` |
+| U+2338 | ⌸ | A read | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2315 | ⌕ | A search | `Menlo-Regular` | no | 1.00 | 0.71 | `Menlo-Regular` |
+| U+2605 | ★ | A skill | `Menlo-Regular` | no | 1.00 | 0.91 | `Menlo-Regular` |
+| U+003F | ? | A question | `Monaco` | no | 1.00 | 0.69 | `Monaco` |
+| U+2295 | ⊕ | A web | `Menlo-Regular` | no | 1.00 | 0.87 | `Menlo-Regular` |
+| U+23DA | ⏚ | A mcp | `AppleSymbols` | no | 1.20 | 0.99 | `AppleSymbols` |
+| U+263C | ☼ | A other, C skill, C other | `Menlo-Regular` | no | 1.00 | 0.95 | `Menlo-Regular` |
+| U+263B | ☻ | A prompt, C prompt, C question | `Menlo-Regular` | no | 1.00 | 0.95 | `Menlo-Regular` |
+| U+2687 | ⚇ | A agent | `Menlo-Regular` | no | 1.00 | 0.93 | `Menlo-Regular` |
+| U+26CA | ⛊ | A shield | `STIXTwoMath-Regular` | no | 1.23 | 0.98 | `STIXTwoMath-Regular` |
+| U+25BA | ► | B shell, C shell, C command | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B7 | ▷ | B command | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25E7 | ◧ | B edit | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A0 | ■ | B write | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A1 | □ | B read | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25CB | ○ | B search | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25CD | ◍ | B web | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25C6 | ◆ | B skill | `Monaco` | no | 1.00 | 1.00 | `Monaco` |
+| U+25C8 | ◈ | B mcp | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25C7 | ◇ | B other | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B2 | ▲ | B prompt | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25B3 | △ | B question | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2B22 | ⬢ | B agent | `AppleSymbols` | no | 1.11 | 0.90 | `AppleSymbols` |
+| U+2B1F | ⬟ | B shield | `STIXTwoMath-Regular` | no | 1.55 | 1.43 | `STIXTwoMath-Regular` |
+| U+00B1 | ± | C edit, C write | `Monaco` | no | 1.00 | 0.88 | `Monaco` |
+| U+00B6 | ¶ | C read, C search | `Monaco` | no | 1.00 | 0.89 | `Monaco` |
+| U+221E | ∞ | C web, C mcp | `Monaco` | no | 1.00 | 0.88 | `Monaco` |
+| U+25CA | ◊ | C agent | `Monaco` | no | 1.00 | 0.88 | `Monaco` |
+| U+2302 | ⌂ | C shield | `Menlo-Regular` | no | 1.00 | 0.76 | `Menlo-Regular` |
+| U+273B | ✻ | bar model, every set's model | `Menlo-Regular` | no | 1.00 | 0.92 | `Menlo-Regular` |
+| U+21AF | ↯ | bar effort, every set's effort | `Menlo-Regular` | no | 1.00 | 0.82 | `Menlo-Regular` |
+| U+26B7 | ⚷ | bar repo | `STIXTwoMath-Regular` | no | 0.87 | 0.65 | `STIXTwoMath-Regular` |
+| U+2442 | ⑂ | bar branch | `AppleSymbols` | no | 0.98 | 0.67 | `AppleSymbols` |
+| U+2261 | ≡ | bar ctx | `Monaco` | no | 1.00 | 0.88 | `Monaco` |
+| U+25F7 | ◷ | bar 5h | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25A6 | ▦ | bar 7d | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+25F4 | ◴ | bar time | `Menlo-Regular` | no | 1.00 | 0.99 | `Menlo-Regular` |
+| U+2192 | → | bar word-label arrow | `Monaco` | no | 1.00 | 0.87 | `Monaco` |
+| U+21A8 | ↨ | write candidate | `Menlo-Regular` | no | 1.00 | 0.54 | `Menlo-Regular` |
+| U+2193 | ↓ | write candidate | `Monaco` | no | 1.00 | 0.70 | `Monaco` |
+| U+25D9 | ◙ | write candidate | `Menlo-Regular` | no | 1.00 | 1.04 | `Menlo-Regular` |
+| U+2B73 | ⭳ | write candidate | none (`LastResort`) | - | - | - | `LastResort` |
+
+### Fonts the tables name
+
+- `.AppleSystemUIFontMonospaced-Regular`: .AppleSystemUIFontMonospaced, version 21.0d1e1, no file
+- `.CJKSymbolsFallbackSC-Regular`: .CJK Symbols Fallback SC, version 21.0d2e1, /System/Library/Fonts/CJKSymbolsFallback.ttc
+- `AppleSymbols`: Apple Symbols, version 17.0d1e2, /System/Library/Fonts/Apple Symbols.ttf
+- `Menlo-Regular`: Menlo, version 17.0d1e1, /System/Library/Fonts/Menlo.ttc
+- `Monaco`: Monaco, version 17.0d1e5, /System/Library/Fonts/Monaco.ttf
+- `SFMono-Regular`: SF Mono, version Version 15.0d5e1, /System/Applications/Utilities/Terminal.app/Contents/Resources/Fonts/SF-Mono-Regular.otf
+- `STIXTwoMath-Regular`: STIX Two Math, version Version 2.13 b171, /System/Library/Fonts/Supplemental/STIXTwoMath.otf
+
+Failures: 0
+
+## Ubuntu
+
+### System
+
+Ubuntu 26.04.1 LTS
+
+Runner image ubuntu26 20261214.36.1, LANG=C.UTF-8, LC_ALL=undefined
+
+### Package lists
+
+
+### Fonts `ubuntu-desktop-minimal` names itself
+
+- Depends: fonts-dejavu-core
+- Recommends: fonts-liberation
+- Recommends: fonts-noto-cjk
+- Recommends: fonts-noto-color-emoji
+- Recommends: fonts-noto-core
+- Recommends: fonts-ubuntu
+
+### Fonts installed
+
+apt's plan for `ubuntu-desktop-minimal` on an empty system holds 1358 packages, these of them for fonts:
+
+- `fonts-dejavu-core` 2.37-8build1
+- `fonts-dejavu-mono` 2.37-8build1
+- `fonts-droid-fallback` 1:8.1.0r7-1~1.gbp36536bbuild1
+- `fonts-liberation` 1:2.1.5-3build1
+- `fonts-liberation-sans-narrow` 1:1.07.6-4build1
+- `fonts-noto-cjk` 1:20240730+repack1-1build1
+- `fonts-noto-color-emoji` 2.051-1build1
+- `fonts-noto-core` 20201225-2build1
+- `fonts-noto-mono` 20201225-2build1
+- `fonts-ubuntu` 0.869+git20240321-0ubuntu2
+- `fonts-urw-base35` 20200910-8build1
+- `language-selector-common` 0.228build1
+- `xfonts-base` 1:1.0.5+nmu1build1
+- `xfonts-encodings` 1:1.0.5-0ubuntu3
+- `xfonts-utils` 1:7.7+7build1
+
+### The runner's own fonts
+
+446 font files, 414 the desktop's, 32 the runner's own and hidden:
+
+- `/usr/share/fonts/truetype/dejavu/DejaVuMathTeXGyre.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSans-ExtraLight.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-BoldOblique.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Oblique.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Italic.ttf`
+- `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Black.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-BlackItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Bold.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-BoldItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Hairline.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-HairlineItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Heavy.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-HeavyItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Italic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Light.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-LightItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Medium.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-MediumItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Regular.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Semibold.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-SemiboldItalic.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-Thin.ttf`
+- `/usr/share/fonts/truetype/lato/Lato-ThinItalic.ttf`
+
+### fontconfig
+
+fontconfig 2.17.1-3ubuntu1, rules in /etc/fonts/conf.d:
+
+`10-hinting-slight.conf`, `10-scale-bitmap-fonts.conf`, `10-sub-pixel-rgb.conf`, `10-yes-antialias.conf`, `11-lcdfilter-default.conf`, `20-unhint-small-dejavu-lgc-sans-mono.conf`, `20-unhint-small-dejavu-lgc-sans.conf`, `20-unhint-small-dejavu-lgc-serif.conf`, `20-unhint-small-dejavu-sans-mono.conf`, `20-unhint-small-dejavu-sans.conf`, `20-unhint-small-dejavu-serif.conf`, `20-unhint-small-vera.conf`, `30-cjk-aliases.conf`, `30-metric-aliases.conf`, `40-nonlatin.conf`, `45-generic.conf`, `45-latin.conf`, `48-spacing.conf`, `49-sansserif.conf`, `50-user.conf`, `51-local.conf`, `56-language-selector-prefer.conf`, `57-dejavu-sans-mono.conf`, `57-dejavu-sans.conf`, `57-dejavu-serif.conf`, `58-dejavu-lgc-sans-mono.conf`, `58-dejavu-lgc-sans.conf`, `58-dejavu-lgc-serif.conf`, `60-generic.conf`, `60-latin.conf`, `61-urw-bookman.conf`, `61-urw-c059.conf`, `61-urw-d050000l.conf`, `61-urw-fallback-backwards.conf`, `61-urw-fallback-generics.conf`, `61-urw-gothic.conf`, `61-urw-nimbus-mono-ps.conf`, `61-urw-nimbus-roman.conf`, `61-urw-nimbus-sans.conf`, `61-urw-p052.conf`, `61-urw-standard-symbols-ps.conf`, `61-urw-z003.conf`, `64-language-selector-cjk-prefer.conf`, `65-droid-sans-fallback.conf`, `65-fonts-persian.conf`, `65-nonlatin.conf`, `69-language-selector-ja.conf`, `69-language-selector-zh-cn.conf`, `69-language-selector-zh-hk.conf`, `69-language-selector-zh-mo.conf`, `69-language-selector-zh-sg.conf`, `69-language-selector-zh-tw.conf`, `69-unifont.conf`, `70-fonts-noto-cjk.conf`, `70-no-bitmaps-except-emoji.conf`, `71-ubuntulegacy.conf`, `80-delicious.conf`, `90-synthetic.conf`, `99-language-selector-zh.conf`, `README`
+
+### The desktop's terminal font
+
+`ubuntu-settings_26.04.6_all.deb` sets: `monospace-font-name = "Ubuntu Sans Mono 11"`
+
+### Families installed
+
+231 families in 514 fonts.
+
+### Base font: monospace
+
+514 fonts in the sorted list, the first: DejaVu Sans Mono (`/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf`).
+
+| Code point | Symbol | Used by | First family that holds it | Its place in the list | Colour font | Every installed family that holds it |
+|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | DejaVu Sans Mono | 1 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+2318 | ⌘ | A command | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+270E | ✎ | A edit | DejaVu Sans Mono | 1 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+21A7 | ↧ | A write | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Math |
+| U+2338 | ⌸ | A read | DejaVu Sans Mono | 1 | no | DejaVu Sans Mono, Noto Sans Math, Noto Sans Mono |
+| U+2315 | ⌕ | A search | DejaVu Sans Mono | 1 | no | DejaVu Sans Mono, Noto Sans Symbols |
+| U+2605 | ★ | A skill | DejaVu Sans Mono | 1 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+003F | ? | A question | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Looped Lao, Noto Looped Thai, Noto Mono, Noto Sans, Noto Sans Adlam, Noto Sans Adlam Unjoined, Noto Sans Balinese, Noto Sans Bengali, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Cham, Noto Sans Devanagari, Noto Sans Display, Noto Sans Gujarati, Noto Sans Gunjala Gondi, Noto Sans Gurmukhi, Noto Sans Kannada, Noto Sans Khmer, Noto Sans Malayalam, Noto Sans Masaram Gondi, Noto Sans Math, Noto Sans Mongolian, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Myanmar, Noto Sans Oriya, Noto Sans Sinhala, Noto Sans Tamil, Noto Sans Telugu, Noto Serif, Noto Serif Bengali, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Devanagari, Noto Serif Display, Noto Serif Gujarati, Noto Serif Gurmukhi, Noto Serif Kannada, Noto Serif Khmer, Noto Serif Khojki, Noto Serif Malayalam, Noto Serif Myanmar, Noto Serif Sinhala, Noto Serif Tamil, Noto Serif Tamil Slanted, Noto Serif Telugu, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+2295 | ⊕ | A web | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+23DA | ⏚ | A mcp | Noto Sans Mono CJK JP | 20 | no | Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+263C | ☼ | A other, C skill, C other | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+263B | ☻ | A prompt, C prompt, C question | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols, P052, URW Bookman, URW Gothic, Z003 |
+| U+2687 | ⚇ | A agent | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+26CA | ⛊ | A shield | Noto Sans Symbols2 | 57 | no | Noto Sans Symbols2 |
+| U+25BA | ► | B shell, C shell, C command | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Mono, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B7 | ▷ | B command | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+25E7 | ◧ | B edit | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25A0 | ■ | B write | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25A1 | □ | B read | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25CB | ○ | B search | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25CD | ◍ | B web | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25C6 | ◆ | B skill | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25C8 | ◈ | B mcp | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25C7 | ◇ | B other | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B2 | ▲ | B prompt | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B3 | △ | B question | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+2B22 | ⬢ | B agent | DejaVu Sans | 34 | no | DejaVu Sans, Noto Sans Symbols2 |
+| U+2B1F | ⬟ | B shield | DejaVu Sans | 34 | no | DejaVu Sans, Noto Sans Symbols2 |
+| U+00B1 | ± | C edit, C write | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Display, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Display, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+00B6 | ¶ | C read, C search | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Display, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Display, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+221E | ∞ | C web, C mcp | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+25CA | ◊ | C agent | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+2302 | ⌂ | C shield | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols, P052, URW Bookman, URW Gothic, Z003 |
+| U+273B | ✻ | bar model, every set's model | DejaVu Sans Mono | 1 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+21AF | ↯ | bar effort, every set's effort | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Symbols2 |
+| U+26B7 | ⚷ | bar repo | DejaVu Sans | 34 | no | DejaVu Sans, Noto Sans Symbols |
+| U+2442 | ⑂ | bar branch | Noto Sans Symbols2 | 57 | no | Noto Sans Symbols2 |
+| U+2261 | ≡ | bar ctx | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+25F7 | ◷ | bar 5h | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25A6 | ▦ | bar 7d | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+25F4 | ◴ | bar time | DejaVu Sans Mono | 1 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+2192 | → | bar word-label arrow | DejaVu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+21A8 | ↨ | write candidate | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Math, P052, URW Bookman, URW Gothic, Z003 |
+| U+2193 | ↓ | write candidate | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+25D9 | ◙ | write candidate | DejaVu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Mono, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+2B73 | ⭳ | write candidate | Noto Sans Symbols2 | 57 | no | Noto Sans Symbols2 |
+
+### Base font: Ubuntu Sans Mono
+
+514 fonts in the sorted list, the first: Ubuntu Sans Mono (`/usr/share/fonts/truetype/ubuntu/UbuntuSansMono[wght].ttf`).
+
+| Code point | Symbol | Used by | First family that holds it | Its place in the list | Colour font | Every installed family that holds it |
+|---|---|---|---|---|---|---|
+| U+276F | ❯ | A shell | DejaVu Sans | 173 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+2318 | ⌘ | A command | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+270E | ✎ | A edit | DejaVu Sans | 173 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+21A7 | ↧ | A write | Noto Sans Math | 172 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Math |
+| U+2338 | ⌸ | A read | Noto Sans Math | 172 | no | DejaVu Sans Mono, Noto Sans Math, Noto Sans Mono |
+| U+2315 | ⌕ | A search | DejaVu Sans Mono | 223 | no | DejaVu Sans Mono, Noto Sans Symbols |
+| U+2605 | ★ | A skill | DejaVu Sans | 173 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+003F | ? | A question | Ubuntu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Looped Lao, Noto Looped Thai, Noto Mono, Noto Sans, Noto Sans Adlam, Noto Sans Adlam Unjoined, Noto Sans Balinese, Noto Sans Bengali, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Cham, Noto Sans Devanagari, Noto Sans Display, Noto Sans Gujarati, Noto Sans Gunjala Gondi, Noto Sans Gurmukhi, Noto Sans Kannada, Noto Sans Khmer, Noto Sans Malayalam, Noto Sans Masaram Gondi, Noto Sans Math, Noto Sans Mongolian, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Myanmar, Noto Sans Oriya, Noto Sans Sinhala, Noto Sans Tamil, Noto Sans Telugu, Noto Serif, Noto Serif Bengali, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Devanagari, Noto Serif Display, Noto Serif Gujarati, Noto Serif Gurmukhi, Noto Serif Kannada, Noto Serif Khmer, Noto Serif Khojki, Noto Serif Malayalam, Noto Serif Myanmar, Noto Serif Sinhala, Noto Serif Tamil, Noto Serif Tamil Slanted, Noto Serif Telugu, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+2295 | ⊕ | A web | Noto Sans Math | 172 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+23DA | ⏚ | A mcp | Noto Sans CJK JP | 211 | no | Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+263C | ☼ | A other, C skill, C other | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+263B | ☻ | A prompt, C prompt, C question | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols, P052, URW Bookman, URW Gothic, Z003 |
+| U+2687 | ⚇ | A agent | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+26CA | ⛊ | A shield | Noto Sans Symbols2 | 240 | no | Noto Sans Symbols2 |
+| U+25BA | ► | B shell, C shell, C command | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Mono, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B7 | ▷ | B command | Noto Sans Math | 172 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+25E7 | ◧ | B edit | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25A0 | ■ | B write | DejaVu Sans | 173 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25A1 | □ | B read | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25CB | ○ | B search | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25CD | ◍ | B web | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25C6 | ◆ | B skill | DejaVu Sans | 173 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25C8 | ◈ | B mcp | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25C7 | ◇ | B other | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B2 | ▲ | B prompt | DejaVu Sans | 173 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, URW Bookman, URW Gothic, Z003 |
+| U+25B3 | △ | B question | Noto Sans Math | 172 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+2B22 | ⬢ | B agent | DejaVu Sans | 173 | no | DejaVu Sans, Noto Sans Symbols2 |
+| U+2B1F | ⬟ | B shield | DejaVu Sans | 173 | no | DejaVu Sans, Noto Sans Symbols2 |
+| U+00B1 | ± | C edit, C write | Ubuntu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Display, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Display, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+00B6 | ¶ | C read, C search | Ubuntu Sans Mono | 1 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Display, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, Noto Serif Display, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+221E | ∞ | C web, C mcp | Ubuntu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+25CA | ◊ | C agent | Ubuntu Sans Mono | 1 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Mono, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Ubuntu, Ubuntu Mono, Ubuntu Sans, Ubuntu Sans Mono, Z003 |
+| U+2302 | ⌂ | C shield | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Symbols, P052, URW Bookman, URW Gothic, Z003 |
+| U+273B | ✻ | bar model, every set's model | DejaVu Sans | 173 | no | D050000L, DejaVu Sans, DejaVu Sans Mono, Noto Sans Symbols2 |
+| U+21AF | ↯ | bar effort, every set's effort | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Symbols2 |
+| U+26B7 | ⚷ | bar repo | DejaVu Sans | 173 | no | DejaVu Sans, Noto Sans Symbols |
+| U+2442 | ⑂ | bar branch | Noto Sans Symbols2 | 240 | no | Noto Sans Symbols2 |
+| U+2261 | ≡ | bar ctx | Noto Sans Math | 172 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+25F7 | ◷ | bar 5h | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+25A6 | ▦ | bar 7d | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols2, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC |
+| U+25F4 | ◴ | bar time | DejaVu Sans | 173 | no | DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Noto Sans Mono, Noto Sans Symbols2 |
+| U+2192 | → | bar word-label arrow | Noto Sans Math | 172 | no | C059, D050000L, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+21A8 | ↨ | write candidate | Noto Sans Math | 172 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Math, P052, URW Bookman, URW Gothic, Z003 |
+| U+2193 | ↓ | write candidate | Noto Sans Math | 172 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans CJK HK, Noto Sans CJK JP, Noto Sans CJK KR, Noto Sans CJK SC, Noto Sans CJK TC, Noto Sans Math, Noto Sans Mono, Noto Sans Mono CJK HK, Noto Sans Mono CJK JP, Noto Sans Mono CJK KR, Noto Sans Mono CJK SC, Noto Sans Mono CJK TC, Noto Sans Symbols, Noto Serif CJK HK, Noto Serif CJK JP, Noto Serif CJK KR, Noto Serif CJK SC, Noto Serif CJK TC, P052, Standard Symbols PS, URW Bookman, URW Gothic, Z003 |
+| U+25D9 | ◙ | write candidate | DejaVu Sans | 173 | no | C059, DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Liberation Mono, Liberation Sans, Liberation Sans Narrow, Liberation Serif, Nimbus Mono PS, Nimbus Roman, Nimbus Sans, Nimbus Sans Narrow, Noto Sans Mono, Noto Sans Symbols2, P052, URW Bookman, URW Gothic, Z003 |
+| U+2B73 | ⭳ | write candidate | Noto Sans Symbols2 | 240 | no | Noto Sans Symbols2 |
+
+Failures: 0
