@@ -272,3 +272,7 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - Not settled: a turn running (all runs idle), 125 ms in this round, Windows Terminal's own paint.
 
 Note: [2026-12-23-status-bar-redraw-cost.md](notes/claude-code/2026-12-23-status-bar-redraw-cost.md).
+
+- 2026-12-23, Claude Code 2.1.357 (probes by an `engine-scout` for the roster capability research): a language server starts on the first edit of a matching file or the first `LSP` call, also in an agent that lacks the `LSP` tool, and stops only at session end; diagnostics arrive after Edit and Write without an `LSP` call, but only when Bash is among the session's tools, which the 2026-11-29 and 2026-12-21 notes did not record; files under `.claude/worktrees/` are served from the session's root; an agent file has no language-server or plugin field; the built-in Claude Platform plugin (since 2.1.349) starts a docs MCP server in interactive sessions. Not re-proved on 2.1.357: one server per session shared by subagents (2.1.333, 2.1.345), and whether a subagent gets its own edit's diagnostics.
+
+Note: [2026-12-23-roster-levers-and-lsp-memory-2.1.357.md](notes/claude-code/2026-12-23-roster-levers-and-lsp-memory-2.1.357.md).

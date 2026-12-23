@@ -41,3 +41,5 @@ On 2026-12-11 the claude-setup lead checked an outside comment on [Doofess/claud
   - `numThreads` saves CPU, not memory.
   - An invalid file is logged, not quiet.
 - **Not in the comment:** `GOMEMLIMIT` through `env` is the native TypeScript server's equivalent, and `files.exclude` for nested worktrees is a candidate for rust-analyzer. Neither has been measured.
+
+- 2026-12-23, pyright 1.1.414 on `Doofess/claude-setup`'s 40 Python files (27k lines), driven by a scout's own client, not by Claude Code: 63 MB idle, 139 MB with one file open, 350 MB with all open (peak 528), about 1.27 GB with four worktree copies also open. `NODE_OPTIONS=--max-old-space-size` at 512 and 256 ended the server process instead of slowing it. With a stub server in Claude Code 2.1.357: a wrapper that refuses to start is started again on each edit and each `LSP` call and the edits succeed; one that waits past 60 s makes `LSP` calls fail. Note: [2026-12-23-roster-levers-and-lsp-memory-2.1.357.md](notes/claude-code/2026-12-23-roster-levers-and-lsp-memory-2.1.357.md); the research it was for: [roster capability research](../claude-setup/2026-12-23-roster-capability-research.md).
