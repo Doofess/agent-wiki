@@ -309,3 +309,13 @@ Proven on Claude Code 2.1.357 (embedded Bun 1.5.0, read from the binary), Window
 - **The count.** Of every symbol in the three sets of Doofess/better-tui#28, the engine counts two as two cells when it lays out a mod's Text: `☰` U+2630 and `☷` U+2637 (Unicode 16 made U+2630 to U+2637 East Asian Wide). Every other one counts as one. Bun 1.4.2's `stringWidth` agrees for these symbols.
 - **Where the terminal draws one cell** (the inbox conhost and a headless xterm both count these two as one; observed under ConPTY, `fullscreen` and `default` renderers alike): one extra blank cell follows the symbol, and what follows sits at the column the engine counted, so `☰` plus one space plus a word shows two blanks. A background fill covers the blank. A row that alternates left no stale character. A `truncate-end` Text keeps its ellipsis at the same column and shows one letter fewer; a row wraps one cell earlier; a right-aligned piece stays where it was.
 - **Not shown:** the bytes the engine writes (ConPTY re-renders them), so a terminal without ConPTY (macOS, Linux) is unobserved; the engine's own status line; a terminal that draws these two wide, which by inference shows no extra gap.
+
+## Blank cells on the hint line (2.1.357, probed 2026-12-24 by engine-scout, source: [notes](notes/claude-code/2026-12-24-hint-line-blank-cells-2.1.357.md))
+
+For a mod's rewrite of `PromptHint`'s `hint` and `tail` props, passed on through `next`, in an idle session under ConPTY, bytes read:
+
+- **Every run of blanks is drawn as one space** in both props, and the engine lays out the squeezed text (observed). So are U+00A0, U+2007, U+2002, U+202F, U+2009, U+3000 and U+FEFF, alone, doubled or beside a space; leading blanks are lost. Where the squeeze happens was not found; the d.ts says `hint` is read "one space between parts" (read).
+- **Unusable:** U+200B, U+2060, U+034F, U+3164, U+FFA0, U+180E, U+200D, U+200E and U+00AD are drawn as visible inverse text such as `<U+200B>`; an escape sequence in `hint` makes the engine skip the hook (observed).
+- **U+2800, the blank braille pattern, is kept**, counted as one cell and cut like a letter (observed). How it looks in a font and what a screen reader says of it were not checked.
+- **A hook's own `<Text>`**, returned in place of the engine's row, keeps two ordinary spaces and no-break spaces as written, and gives up the engine's live pills (observed).
+- Not tried: a running turn.
