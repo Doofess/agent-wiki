@@ -74,6 +74,7 @@ Moved here on 2026-11-30 from the lead's auto-memory. What the project did with 
   - Picker (`local-jsx`) commands that close with the default display (`/model`, `/effort`, `/mcp`, `/plugin`, `/theme`, `/login`, `/advisor`) store their output as a plain user message with no `commandRun`. The engine draws its own `⎿` row and raises neither `CommandOutput` nor `UserMessage`. In the binary: `case"local-jsx"` → `w?.display==="system"`.
   - `/clear` raises none (empty output), and skills none (no output row). `/context`, `/color`, `/usage`, `/memory`, `/skills` and `/reload-plugins` raise it.
 - **dev-mods hot load (October 2026):** a mod copied into `~/.claude/dev-mods/<session id>/<mod>/` makes the engine ask the user once; it loads at turn end and reloads on each save. The transcript JSONL carries `<mod>: This mod reloaded…` or `…didn't load` lines. A copy left behind makes a restart load the mod twice.
+- A mod cannot recolour Claude Code's own tree: `next(e)` resolves to an opaque engine node (read in the d.ts of 2.1.352, recorded in better-tui's manifest until `Doofess/better-tui@7cea9ed`), so a recoloured surface is drawn anew from its render props.
 
 ## Background-task labels (2.1.332, read from the binary on 2026-11-30 by mod-dev for Doofess/claude-setup#116)
 

@@ -30,3 +30,5 @@ The owner's pick, 2026-12-10: the recommendation, at the repo root; a removed fe
 - JSON Schema: https://json-schema.org/specification
 - YAML: https://pyyaml.org/wiki/PyYAMLDocumentation, https://github.com/dtolnay/serde-yaml
 - Git: https://git-scm.com/docs/gitattributes
+
+2026-12-23: better-tui dropped `needs` too and cut each `does` to one sentence, checked by its manifest test (Doofess/better-tui#13), as claude-setup had at `Doofess/claude-setup@a80fa6e`. The file went from 96 KB to 28 KB with its 70 entries kept; the longer text is at `Doofess/better-tui@7cea9ed:devops-manifest.toml`.
