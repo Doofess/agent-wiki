@@ -26,5 +26,6 @@ Related: [0018](0018-a-contract-test-pins-text-not-effect.md) (a test pins text,
 - predicted: the next text the writing Project returns from a brief written after this lands needs no wrong-fact change at placing or in review.
 - accepted: by the owner, 2026-12-23 ("Yes to both").
 - provenance: better-tui, lead session `better-tui-lead-2ad4` (Opus 5.6), 2026-12-23.
+- outcome (2026-12-23): built by claude-setup's lead session `claude-setup-lead-d83a` in Doofess/claude-setup#545, merged as Doofess/claude-setup@30fb3c5 (squash; reviewed head b576f94, fixes at 40e5388, one review round). Before the build the owner settled two points the ticket left open, recorded on #513 ("yes to both"): a fresh agent does the checking, builder-reported facts included, and the owner confirms or cuts a fact that cannot be checked before sending the brief. `install.ps1` from 30fb3c5 exited 0 on the dev PC the same day, so the installed `public-writing.md` carries the sentence.
 - observed: due at the first public text placed from a brief written after Doofess/claude-setup#513 lands.
 - status: current
