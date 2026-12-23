@@ -22,3 +22,5 @@ The history of Doofess/better-tui#28, driven by the lead session `better-tui-lea
 - **The merger** merged #31 as `c49eab8`, with no conflict, and pushed `spec-28`; it skipped the suite, as the merge's files equal the builder's green head, and ran the three validates (exit 0 each).
 - **The second wave**: #33 (tool rows) and #34 (agent rows) went to two builders at once, each told the other works in the same files.
 - **Friction:** a `cd` into a builder's worktree inside a read-only shell command moved the lead's own working directory there; `git -C` and full paths avoid it.
+
+- **The width scout** (2026-12-24, 2.1.357): the engine counts `☰` and `☷` as two cells and every other symbol of the three sets as one; where the terminal draws one cell, one extra blank follows the symbol and the text after it sits where the engine counted. Facts: [the engine facts](../shared/claude-code-engine-facts.md), "Symbols the engine counts as two cells"; a comment on Doofess/better-tui#36 holds them for its builder. Put to the owner as Q84: keep the two, written with one space after them, or pick replacements. Unanswered when this was written.

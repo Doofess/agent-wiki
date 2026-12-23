@@ -287,3 +287,11 @@ Proven on Claude Code 2.1.357, Windows 11, 2026-12-24, on a subscription login w
 - **No event at expiry** (observed): `isWarm` turns false, `expiresAt` keeps its past value, and no `session.measure` came at that moment. A mod that counts down needs its own timer.
 - **After `/model`** the object still reads warm until the next response; **`/compact`** keeps it warm.
 - A subagent's own cache is separate: `$.agent.list()[].lastRequest` gives `{ at, model, effort, cacheTtl }` (d.ts 539 to 570; observed `5m` for a Haiku subagent).
+
+## Symbols the engine counts as two cells
+
+Proven on Claude Code 2.1.357 (embedded Bun 1.5.0, read from the binary), Windows 11, 2026-12-24. Note: [2026-12-24-symbol-icon-cell-widths.md](notes/claude-code/2026-12-24-symbol-icon-cell-widths.md).
+
+- **The count.** Of every symbol in the three sets of Doofess/better-tui#28, the engine counts two as two cells when it lays out a mod's Text: `☰` U+2630 and `☷` U+2637 (Unicode 16 made U+2630 to U+2637 East Asian Wide). Every other one counts as one. Bun 1.4.2's `stringWidth` agrees for these symbols.
+- **Where the terminal draws one cell** (the inbox conhost and a headless xterm both count these two as one; observed under ConPTY, `fullscreen` and `default` renderers alike): one extra blank cell follows the symbol, and what follows sits at the column the engine counted, so `☰` plus one space plus a word shows two blanks. A background fill covers the blank. A row that alternates left no stale character. A `truncate-end` Text keeps its ellipsis at the same column and shows one letter fewer; a row wraps one cell earlier; a right-aligned piece stays where it was.
+- **Not shown:** the bytes the engine writes (ConPTY re-renders them), so a terminal without ConPTY (macOS, Linux) is unobserved; the engine's own status line; a terminal that draws these two wide, which by inference shows no extra gap.
