@@ -62,4 +62,15 @@ The last three wrote reports into the lead's scratchpad (`caps\audit\report.md`,
 
 Left as they are: each agent's model and effort, the builders' `tdd` preload and edit hook, the guards, `platform-scout`'s Microsoft Learn server, `omitClaudeMd` on the merger and the verifiers, connectors off. Looked at and not offered: a type checker as a gate, PSScriptAnalyzer, link or prose linters, actionlint, test-impact tools, a dead-code finder.
 
-The owner's answers are added below when he gives them.
+## The owner's answer, 2026-12-24
+
+"recommended on the 7 decisions": all seven as the lead recommended them. So no Python language server for now, and the manifest's `user-level-mcp-and-lsp` entry stays as it was; offers 2 to 7 go into a spec of their own after #512 is on `main` (his decision of 2026-12-23 on timing). Nothing of them was built on this date.
+
+What the lead predicted for each, to go into the SIM attempts that are written when that spec is prepared (with the case pass, as the work reworks agent files and a hook's reach):
+
+- Offer 2, lint in the suite and CI: a planted ruff finding turns the suite red, and across the next ten merged pull requests no lint finding is first found at review.
+- Offer 3, the docs server for `engine-scout`: in its next ten spawns that read Claude Code's docs, most use the server and its WebFetch calls to `code.claude.com` fall.
+- Offer 4, the Claude Platform plugin off: an interactive lead session lists no MCP server, and a subagent's context holds no instructions of that server.
+- Offer 5, `skill-writer` without `Skill` (and Glob gone where unused): in its next twenty spawns no call to either tool is attempted and no ticket stalls for want of one.
+- Offer 6, the browser started only for a page: in the next ten `live-checker` spawns no browser process starts in a window check, no `browser_wait_for` fails, and a page check still returns its screenshot.
+- Offer 7, the three lines: in the next twenty merges the merger attempts Monitor 0 times; `machine-checker` attempts Write 0 times in its next ten spawns; `engine-scout` gets no `git init` refusal for a scratch path in its next ten.
