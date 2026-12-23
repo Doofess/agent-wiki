@@ -316,3 +316,8 @@ His message: "For Q46, of course, I want the symbols in the cards as well. The U
 - The lead filed the version rule as Doofess/better-tui#24 (`Agents:`, no spec, no raise), its body holding the rule in seven points and its one comment the owner's decisions Q34 to Q37 and Q48 to Q56. Its integration branch `i24-version-rule` was cut from `main` at `f153ee1`, and a `mod-dev` builder was started on it.
 - For Q47 the lead sent an engine-scout on one freehand probe: the fourth sheet's prototype (`worktree-agent-acff9fbcdcba6537f` at `482a5f9`) in a scratch VS Code window, dark and `Light Modern`, by the method of the other lead's rounds that day. It ran before the spec so that a symbol VS Code draws badly could still change.
 - The lead noted on #17 and #23 that the owner had given it both.
+
+## The owner confirms the first release (2026-12-23, evening)
+Q58: the lead put the whole of release 1 to him (the cards' Symbol icons where no Nerd Font is recognised, the set as picked, the Linux set and its two spaces, `☍` for the bar's branch, `BETTER_TUI_NERD_FONT=0` giving Symbol icons everywhere, the notebook pencil, the docs and the decision record, the checks, version 1.2.5 as polish; the font line and the README's font section left for release 2 after #17). His answer: "yes". The lead held the `to-spec` cue for the VS Code look's result.
+
+The same evening the closed lead `better-tui-lead-2ad4` relayed two answers he gave it on #17 and #23: "yes. and everything is polish until i say otherwise" (agents open another app only through the live check's script; #17 raises the patch part). The lead told him it would go by that relay, and he did not correct it.
