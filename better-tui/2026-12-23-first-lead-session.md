@@ -247,3 +247,10 @@ A `live-checker` pictured it four times on Claude Code 2.1.357: Cascadia Mono an
 The shipped `⑂` was again the only one under 4.5:1 (this check and the mix sheet's 4.05:1; the third sheet's 4.23:1). The checker's order of those nearest a branch with dots joined by lines: `☋`, `⡗`, `☍`, `⊶`, `⧟`. Each capture took its temporary Terminal profile out again. The checker noted that the cells are 9 px wide, so the window showed about 133 columns, not the 120 asked for.
 
 The lead put the pick to the owner as Q43, recommending `☋`, with macOS still to check for these points (the probe's third round).
+
+## The owner's answers to Q43 to Q45 (2026-12-23)
+- **Q43, the branch symbol:** "fifth row", `☍` (U+260D, OPPOSITION), after "i like the two dots ?" and the lead's question which of the three two-dot rows he meant. The lead had recommended `☋` and warned that `☍` is the smallest of them and can pass for a percent sign at real size. On Windows it comes from Segoe UI Symbol, 6.14:1 on `#f6f5f3`. macOS had not drawn it when he picked; the probe's third run does.
+- **Q44:** yes. On Linux, two spaces after the icon on tool rows and after the shield.
+- **Q45:** yes. On Linux, two spaces after each of the status bar's Symbol icons and after the arrow of `Repo →` and `Branch →`, so Linux follows one rule, two spaces after a symbol; the bar grows by about 7 columns there.
+
+What he saw for Q44 and Q45: screenshots of Ptyxis 50.1 (VTE 0.84.0, font `Ubuntu Sans Mono 11`, read from the desktop's setting) and of kitty with its default font, from the third round's builder's trial run in a scratch Ubuntu 26.04.1 root on this PC. With one space, `★`, `◆`, `♜`, `✻`, `▦` and `◷` sat against the word after them in Ptyxis, and `→` against `Doofess` and `main`; two spaces cleared each. In kitty every symbol sat in one cell, and two spaces only looked roomier. The builder's reading of all three terminals it ran (Ptyxis, kitty, Alacritty): a wide symbol overflows into the blank after it, and none clips or shrinks it.
