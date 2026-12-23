@@ -15,6 +15,14 @@ Round 1, the owner, 2026-12-23:
 - Q3: the cards get Symbol icons where there is no Nerd Font, as a ticket of its own, the symbols approved from pictures first.
 - The owner's goal, in his words: "have that font installed with the mod, telling the users that the mod does this before and after the install when it will ask users to restart their terminal".
 
+Round 2, the owner, 2026-12-23:
+- Q4: the font is a choice ("We can make the font a choise, since we have alot of icons on the default font"): the mod asks on a first session and acts only on a yes, then says what it did, how to undo it, and to restart the terminal.
+- Q5: Windows Terminal only at first; elsewhere the manual says how to set the font by hand.
+- Q6: never asked where a Nerd Font is already set; everyone else is asked, the question naming the font it would replace.
+- Q7: Terminal's default font changes, or the running profile's own where it sets one; the font alone, not its size or line height; the settings file is backed up first.
+- Q8: one command, `/better-tui:font`, installs the font or puts the old one back and removes the files; the README tells users to run it before uninstalling, as no plugin code runs at an uninstall.
+- Q9: the font ships inside the plugin, regular and bold with its licence files, about 5 MB; nothing is downloaded at run time.
+
 ## Handover of #12, the README (2026-12-23)
 The owner opened a second lead session for this repository and gave it the README. This lead stopped its `mod-dev` on #12 before it had committed or run the suite. From here #12 is that lead's, its branch, pull request, review and merge included.
 - The ticket's last comment holds the owner's decisions: the description, patch release 1.2.3, "left" corrected to "used".
