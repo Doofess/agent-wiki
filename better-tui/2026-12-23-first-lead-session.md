@@ -181,3 +181,15 @@ Read for the next round, at `Doofess/better-tui@f153ee1`:
 - Without a Nerd Font the cards draw no icons at all (`docs/manual.md`, the icons paragraph; manifest entry `session-cards-no-nerd-font`), and `BETTER_TUI_NERD_FONT=0` forces that. The cards' Symbol icons change both.
 - NotebookEdit's row says "Edited" under Write's Nerd Font icon (`plugin/hooks/register.tsx:332`).
 - #17 is the light VS Code terminal that gets the dark palette; its design, by its lead's message, also has `font.ts` read the font from the editor the terminal is in.
+
+## The owner's answers to Q29 to Q33 (2026-12-23)
+"Yes to all":
+- Q29: the version rule goes into the repository as "the patch part by default; the minor part only when the owner calls the change a big feature", through a ticket on the release rule (CLAUDE.md's Releases line and ADR 0003).
+- Q30: two releases. The cards' Symbol icons and the branch symbol's fix (Doofess/better-tui#22) ship first, once the last candidates are picked. The font line and the README and manual section on installing a font ship after #17, as the line must never tell someone who has a Nerd Font to install one and #17 changes how the font is read in VS Code and editors like it.
+- Q31: the font line shows wherever the font can be read and is no Nerd Font: Windows Terminal, VS Code, and Cursor and Devin Desktop once #17 reads the font there.
+- Q32: NotebookEdit's row takes Edit's icon, `✎` in the Symbol icons and the pencil in the Nerd Font icons.
+- Q33: an ADR records "better-tui suggests a Nerd Font and installs none", with the owner's reasons of that day: better accepted by users and by Anthropic, and a better chance of becoming an official mod.
+
+A correction to Q25 as recorded above: at `Doofess/better-tui@f153ee1` the tool rows have one cell after the icon and the prompt and command cards two. The owner's "as the cards have now" keeps both; the mix sheet's left column, labelled "Gap 1, cards 2 (as at main)", is what they chose.
+
+Still open after this: the branch symbol and the three Linux replacements, each from a picture of candidates (a third sheet, prototype branch `worktree-agent-aa849f7c77c6b5582` at 2723ec5), and a look at the picks as macOS and Ubuntu draw them (the probe's second round). The release rule's change takes the case pass's clash question before `to-spec`.
