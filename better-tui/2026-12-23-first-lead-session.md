@@ -405,3 +405,12 @@ The probes ran in this repository's folder on the real config, so they left tran
 **Friction.** `engine.mjs --types` crashed with EPIPE when its output was piped to `head` (the scout's report).
 
 **#24's fixes.** The builder fixed the seven findings in `33c566e` (`npm test: OK` on its first run); the merger merged them into `i24-version-rule` as `b48f4dd`, same tree. The reviewed head `7fa9081` was recorded on Doofess/better-tui#26 with the fixes pending, and the pull request's description gained `Refs #25`.
+
+## #24 merged (2026-12-23, 18:16 UTC)
+
+Doofess/better-tui#26 merged as `Doofess/better-tui@ee69c42`, closing #24. From that commit on, `CLAUDE.md`, `.claude/agents/mod-dev.md`, `docs/agents/ticket-routing.md` and ADR 0003's 2026-12-23 update hold the version rule the owner decided: the patch part for every release unless he calls it bigger, written once by the pull request's last ticket. `plugin/` was untouched, so no version rose and no GitHub release was owed (1.2.4 stayed Latest).
+
+- The review's record and the fixes' record are comments on the pull request: reviewed at `7fa9081`, fixes recorded at `b48f4dd`. CI was green on `b48f4dd` on all three systems before the merge.
+- The merge command waited 9 minutes for the machine-wide lock. While it waited, the lock passed from one claude-setup test run (pid 38224, since 20:06) to another (pid 24188, since 20:11): a second sighting that the lock is not first come, first served.
+- After the merge the integration worktree `.claude/worktrees/i24-version-rule` and its branch were already gone when the lead went to remove them; what removed them was not looked into. The builder's worktree and branch were removed by the lead.
+- Asked on the same evening and unanswered when this was written: Q71 and Q72 (the icons spec), Q73 and Q74 (whether to animate Fable, xhigh and max, and whether only while a turn runs).
