@@ -321,3 +321,23 @@ His message: "For Q46, of course, I want the symbols in the cards as well. The U
 Q58: the lead put the whole of release 1 to him (the cards' Symbol icons where no Nerd Font is recognised, the set as picked, the Linux set and its two spaces, `☍` for the bar's branch, `BETTER_TUI_NERD_FONT=0` giving Symbol icons everywhere, the notebook pencil, the docs and the decision record, the checks, version 1.2.5 as polish; the font line and the README's font section left for release 2 after #17). His answer: "yes". The lead held the `to-spec` cue for the VS Code look's result.
 
 The same evening the closed lead `better-tui-lead-2ad4` relayed two answers he gave it on #17 and #23: "yes. and everything is polish until i say otherwise" (agents open another app only through the live check's script; #17 raises the patch part). The lead told him it would go by that relay, and he did not correct it.
+
+## The Symbol icons in VS Code's terminal on Windows (2026-12-23, evening)
+
+Source: an `engine-scout`'s note, `shared/notes/claude-code/2026-12-23-vscode-terminal-symbol-icons-2.1.357.md` (four rounds). The owner had agreed to one look in VS Code (Q47).
+
+- On 2026-12-23 the scout opened the prototype's sheet (`Doofess/better-tui`, local branch `worktree-agent-acff9fbcdcba6537f` @ `482a5f9`, never pushed) in a scratch VS Code 1.151.1 window on the owner's PC, Claude Code 2.1.357, dark and `Light Modern`. Three more runs printed candidate rows as plain text, with no Claude Code session.
+- Observed: every symbol of the set was drawn, none as a box, none cut. Four card symbols were squeezed to under one cell: `⌘` (command), `⌸` (read), `⊕` (web), `⬢` (subagent). So were three of the status bar's, shipped in 1.2.4 (`Doofess/better-tui@f153ee1`): `◷`, `▦`, `◴`.
+- Cause, read in xterm's WebGL addon inside VS Code 1.151.1 and confirmed by a run with `terminal.integrated.rescaleOverlappingGlyphs` off (its default is on): a one-cell glyph above U+00FF whose ink is wider than one and a half cells is squeezed to the cell. U+2600 to U+26FF and U+2700 to U+27BF are exempt, so those spill into the next cell instead. The terminal font was Consolas, 14 px, a 7x17 cell. Two spaces after a symbol do not stop the squeezing.
+- With one space after it, `✎`, `★` and `⛊` ended 2 to 3 px before the word; with two, 9 px or more.
+- On macOS the same day's probe (`better-tui/2026-12-23-symbol-fonts-macos-ubuntu.md`) measured those seven symbols at 0.97 to 1.23 cells under Menlo, VS Code's default there, below the rule's one and a half. Inferred: not squeezed on a Mac. VS Code on a Mac and on Linux was not looked at.
+- Stand-ins seen clean at one cell (Consolas holds them): `► » § ≡ □ ¶ ○ Φ ¤ ● ■ ◊ ♦ ◘ ☻ ∞ τ #`. Stand-ins from the exempt block, seen whole and clear of the word at two spaces: `❖ ➤ ❱ ➜ ✦ ✱ ☛`, `☰ ☷ ☲ ❏ ❐ ❑ ❒`, `☉ ✪ ❂ ⚇ ⛒ ☸`, `☗ ⛋ ⚉ ♟ ⚑`, `⚆ ☽`, `⚃ ⚅ ⛶`, `✇ ⚲ ⛭`. None was drawn as a colour emoji.
+- `●` is the engine's own marker for the assistant's text, so the lead did not recommend it for a card.
+- Left on the PC by the first run, which needed a real Claude Code session on the owner's `~/.claude`: two project entries in `~/.claude.json` and their folders under `~/.claude/projects/`, for `C:\dev\livecheck-scratch\better-tui-lead-eefa\sym-dark` and `sym-light`. VS Code rewrote its jump list file `1ced32d74a95c7bc` in each run. The owner was told the same evening.
+- The scout's harness stayed in the lead's scratchpad (`vsc-sym\`, `vsc-sym3\`): temporary.
+
+Put to the owner the same evening, not yet answered when this was written: Q59 (stand-ins only in VS Code, Cursor and Devin Desktop on Windows), Q60 (two spaces after every symbol there), Q61 (fix the status bar's three in the same release), and the picks themselves.
+
+## #24's builder stopped before committing (2026-12-23, evening)
+
+The `mod-dev` builder of Doofess/better-tui#24 ended with its five edited files uncommitted and no final report; its output file was empty. Its worktree was still there (`git worktree list`), so the lead resumed it to run the suite, commit and report.
