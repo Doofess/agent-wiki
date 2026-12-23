@@ -632,3 +632,38 @@ A general-purpose agent read each project's own source, documentation or issue t
 The agent's own reading of the table, an inference: where the fallback font is proportional, a symbol followed by one space looks crowded in all seven. VTE, Konsole, Alacritty and foot draw the whole glyph into the space; kitty, WezTerm and Ghostty hand that one space to the symbol. kitty, Konsole and Ghostty are the least exposed, as they ask for a monospace fallback.
 
 What it means for the probe's second run: its Pango pictures match what VTE is read to do (overflow, fontconfig's order), so the crowding they show with Ubuntu Sans Mono is likely what GNOME's terminal shows. No real terminal had confirmed it when this was written; the probe's third round takes that screenshot.
+
+## Third run: real terminals, and the branch symbols with dots (2026-12-23)
+
+Run [51366588861](https://github.com/Doofess/better-tui/actions/runs/51366588861) of `probe-fonts` at `Doofess/better-tui@bbe7eb8`, on 2026-12-23: both jobs passed, each report ending `Failures: 0`. The merger had merged the round's builder branch (`worktree-agent-aa1de18c78775be87` at `652915e`) with no conflict; on the merge commit `npm test` printed `npm test: OK` (518 Bun tests, 149 Node passes with 1 skip, 137 Python tests with 1 skip) and the three `--strict` validates passed. The round added `scripts/probe-fonts/terminals.mjs` (real terminals under a virtual display), 13 branch candidates with dots, and four groups that set one space against two after a symbol.
+
+### The branch candidates on macOS
+macOS 26.7.3 (25G342), runner image `macos26 20261215.0569.1`. Under each of the four base fonts (Terminal.app's SF Mono file, the system's SF Mono, Menlo, Monaco):
+
+| Symbol | Font that draws it | Advance, in cells | Ink, in cells |
+|---|---|---|---|
+| `☋ ☊ ☍ ☌ ϒ ɣ` | `Menlo-Regular` | 0.97 under SF Mono, 1.00 under Menlo and Monaco | 0.81 to 0.99 |
+| `ᚴ` | `AppleSymbols` | 1.01 to 1.04 | 0.84 to 0.86 |
+| `⧟`, `ᚠ` | `AppleSymbols` | 1.09 to 1.12 | 0.89 to 0.97 |
+| `⊶` | `AppleSymbols` | 1.19 to 1.22 | 0.88 to 0.91 |
+| `⚯` | `AppleSymbols` | 1.81 to 1.86 | 1.71 to 1.76 |
+| `⟟` | `AppleSymbols` | 0.64 to 0.66 | 0.44 to 0.45 |
+| `⫯` | `AppleSymbols` | 0.46 to 0.47 | 0.26 to 0.27 |
+
+None is a colour glyph. `☍` (U+260D), the owner's pick of the same day, has ink 0.90 to 0.93 of a cell; in the SF Mono picture at 36 pt it sits in its cell with a clear gap before `main`, two dots joined by a slanted line. `⚯` runs into the name there, as it did in Windows Terminal. `⡗`, on the fourth sheet only, was not in this run.
+
+### The branch pick on Ubuntu
+With `monospace`, DejaVu Sans Mono draws `☍` at 1.00 cell (ink 0.93). With Ubuntu Sans Mono, Pango takes it from DejaVu Sans at 1.81 cells (ink 1.59), the widest of the symbols the owner picked. The bar draws no branch symbol on Linux: it writes `Branch →` (the owner's Q42).
+
+### Real terminals on Ubuntu 26.04.1
+On the runner: Xvfb, 2200 by 3000 px at 96 dpi, no window manager. `gsettings get org.gnome.desktop.interface monospace-font-name` with `ubuntu-settings` 26.04.6 printed `Ubuntu Sans Mono 11`, and `/usr/share/xdg-terminal-exec/ubuntu-xdg-terminals.list` names `org.gnome.Ptyxis.desktop:new-window` first, so a default desktop opens Ptyxis with that font. Versions: Ptyxis 50.1-1ubuntu2 on VTE 0.84.0-2 (GTK 4), kitty 0.45.0-1build1, Alacritty 0.16.1-2ubuntu1. The run made 32 screenshots: Ptyxis with `Ubuntu Sans Mono` and with `monospace`, kitty and Alacritty with their default (`monospace`, DejaVu Sans Mono), each dark (`#0C0C0C`) and light (`#F6F5F3`), at 11 and 22 pt, in two parts.
+
+What the lead read in `screenshot-ptyxis-ubuntu-sans-mono-light-22pt-part2.png`, the default desktop's case:
+- **Tool rows and the shield, one space:** `★Used`, `⇄Called`, `◆Ran`, `⊕Fetched` and `♜(shift` have the symbol against the word; `✎ Edited` keeps a small gap. No symbol is cut off, shrunk or drawn as a box.
+- **The same with two spaces:** every row has a clear gap.
+- **The bar, one space:** `✻Opus`, `↯high`, `▦7D`, `◷0m`, and the arrow in `→Doofess` and `→main`, touch the text after them; `≡ 0%` is clear.
+- **The bar, two spaces:** the symbols are clear. The probe left the two arrows at one space in this line, so the picture shows no two-space arrow.
+
+In kitty (the trial run's `screenshot-kitty-default-font-dark-22pt-part2.png`, same font as the runner's) every symbol sits in one cell with one space, and two spaces only look roomier. This agrees with the research section above: VTE lets a wide fallback glyph overflow into the next cell, and with DejaVu Sans Mono as the terminal font nothing is wide.
+
+The owner's Q44 and Q45 (two spaces after a symbol on Linux, tool rows, shield, bar and arrows) were answered from the trial run's pictures of the same terminals on this PC; this run shows the same on GitHub's runner. The reports and pictures were in the lead's scratchpad (`probe-run3`), which is temporary; the run's artifacts `symbols-macos` and `symbols-ubuntu` keep them on GitHub for its retention time.
