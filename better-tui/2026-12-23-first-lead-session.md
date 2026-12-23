@@ -195,3 +195,19 @@ Read for the next round, at `Doofess/better-tui@f153ee1`:
 A correction to Q25 as recorded above: at `Doofess/better-tui@f153ee1` the tool rows have one cell after the icon and the prompt and command cards two. The owner's "as the cards have now" keeps both; the mix sheet's left column, labelled "Gap 1, cards 2 (as at main)", is what they chose.
 
 Still open after this: the branch symbol and the three Linux replacements, each from a picture of candidates (a third sheet, prototype branch `worktree-agent-aa849f7c77c6b5582` at 2723ec5), and a look at the picks as macOS and Ubuntu draw them (the probe's second round). The release rule's change takes the case pass's clash question before `to-spec`.
+
+## The candidates sheet's live check (2026-12-23)
+A `live-checker` pictured the third sheet (prototype branch `worktree-agent-aa849f7c77c6b5582` at `Doofess/better-tui@2723ec5`, never merged) five times on Claude Code 2.1.357, at 120 columns by 45 rows: Cascadia Mono dark and light, Consolas light, DejaVu Sans Mono dark and light. In each, the 27-row sheet was whole, its rows aligned, and no sheet symbol a box, a blank or a colour emoji. Contrast was measured on each symbol's own pixels, so no snowflake counted.
+- **Branch, on `#f6f5f3`:** the shipped `⑂` 4.23:1 (the mix sheet's check measured 4.05:1); `┣`, `ψ`, `Υ`, `⋔` and `⎇` 7.32:1 each. From the symbol's ink to the name, Cascadia / DejaVu: `⑂` 11 / 14 px, `┣` 9 / 11, `ψ` 9 / 12, `Υ` 9 / 11, `⋔` 8 / 11, `⎇` 3 / 6 (it spills 5 to 6 px past its cell).
+- **Linux candidates, in DejaVu Sans Mono 2.37:** all twelve take one cell, 10 to 14 px from the next letter. On light, the MCP and subagent rows read 4.70:1 each and the shields 8.49:1 each.
+- **The set:** every symbol at least 4.5:1 in the three light pictures.
+- Each capture took its temporary Terminal profile out again.
+- Friction the checker reported: the machine-wide lock held the first capture for some minutes, and `contrast.mjs` rates whole rows, so it wrote a script of its own to measure one symbol.
+
+The pictures were in the lead's scratchpad, temporary.
+
+## Questions put to the owner after it (2026-12-23), unanswered when this was written
+- **Q34 to Q37**, from the case pass's clash question on the release rule (a read-only `Plan` agent): where the owner's "big feature" call is written (recommended: one dated line in the spec's issue, "Version: minor, the owner's call of <date>"; with no such line, the patch part); who raises the version in a pull request of several plugin tickets (recommended: one raise per pull request, by the first plugin ticket to land); a call made after the release is out (recommended: nothing changes); Doofess/claude-setup's ADR 0007, whose line 53 repeats the old wording (recommended: leave it, a dated record).
+- What that agent found settled at `Doofess/better-tui@f153ee1`: the lead plugin's `gate.py release` checks only that the version rises, and `tests/release.test.mjs` only its format and place; the manual, the README, CONTRIBUTING.md, `merger.md` and the manifest's `better-tui-releases` entry name no part. The old wording sits in CLAUDE.md's Releases line, `.claude/agents/mod-dev.md:51` and ADR 0003 (lines 25-26 and 42-43).
+- **Q38** the branch symbol (recommended `ψ`, U+03C8); **Q39** Linux's MCP tool (`⇄`, U+21C4); **Q40** Linux's subagent (`◆`, U+25C6); **Q41** Linux's shield (`☗`, U+2617); **Q42** the bar on Linux keeps the words `Repo →` and `Branch →`.
+- After the probe's second run (`2026-12-23-symbol-fonts-macos-ubuntu.md`, "Second run") the lead asked the owner to hold Q39 to Q41: with Ubuntu's default terminal font the replacements are no narrower than the picks they replace. A third probe round, a real terminal's screenshot on Ubuntu, and web research on how Linux terminals draw a fallback glyph wider than its cell were started the same day.

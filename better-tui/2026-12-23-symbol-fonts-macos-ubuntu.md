@@ -462,3 +462,156 @@ fontconfig 2.17.1-3ubuntu1, rules in /etc/fonts/conf.d:
 | U+2B73 | ⭳ | write candidate | Noto Sans Symbols2 | 240 | no | Noto Sans Symbols2 |
 
 Failures: 0
+
+## Second run: pictures and widths (2026-12-23)
+Run 51358038126 of `probe-fonts` at `Doofess/better-tui@b86b515` (a throwaway branch), 62 code points, both jobs passed with "Failures: 0". Each job drew two sheets per base font, each character at its own cell so that a wide glyph overflows as in a terminal: through Core Text on macOS 26.7.3, and through Pango 1.57.0 on Ubuntu 26.04.1 with the fonts of `ubuntu-desktop-minimal`. The Ubuntu table gained the font Pango takes, its advance and its ink, in cells. No real terminal drew anything in this run.
+
+**macOS** (SF Mono, the system's monospaced font, Menlo, Monaco):
+- Every pick and candidate has a font, none of them colour.
+- `ψ`, `Υ`, `┣`, `↓` and `▼` come from the base font itself, and the Linux candidates from Menlo at 0.97 to 1.00 cells.
+- `⛊` comes from STIX Two Math: advance 1.20 to 1.23, ink 0.95 to 0.98.
+- `⎇` comes from Lucida Grande, ink 1.35 to 1.38, and touches the name after it in the picture. `⍊` and `⍎` come from Apple Symbols at 1.12 to 1.15.
+
+**Ubuntu, base font `monospace`:** DejaVu Sans Mono draws 53 of the 62 at exactly one cell, every candidate but `⋔` and `⎇` among them. Five have ink wider than a cell: `⏚` (Noto Sans Mono CJK JP, advance 1.66, ink 1.08), `⬢` (DejaVu Sans, 1.45 / 1.21), `⬟` (1.44 / 1.39), `◙` (1.03 ink) and `⎇` (DejaVu Sans, 1.91 / 1.69). `⛊` comes from Noto Sans Symbols2 at 1.04 / 0.87.
+
+**Ubuntu, base font Ubuntu Sans Mono** (which the probe takes as the terminal's default; this run did not read the desktop's setting):
+- The font itself draws 7 of the 62: `?`, `±`, `¶`, `∞`, `◊`, `ψ` and `Υ`.
+- The other 55 come from fallback fonts, and Pango takes a proportional one before DejaVu Sans Mono: DejaVu Sans for 36, Noto Sans Math for 14, Noto Sans Symbols2 for 3, Noto Sans CJK JP for 1, DejaVu Sans Mono for 1 (`⌕`).
+- 50 have an advance over one cell and 42 have ink over one cell. In the picture, at one space after the symbol, `★`, `⌘`, `⬢`, `◆` and `☗` run into the word after them.
+- The owner's picks there, advance / ink: `❯` 1.50 / 0.97, `⌘` 1.79 / 1.35, `✎` 1.50 / 1.13, `↓` 0.78 / 0.53, `⌸` 1.30 / 1.02, `⌕` 1.08 / 0.77, `★` 1.60 / 1.37, `⊕` 1.32 / 1.18, `⏚` 1.79 / 1.16, `☼` 1.60 / 1.30, `▲` 1.37 / 1.36, `⬢` 1.56 / 1.30, `⛊` 1.12 / 0.94.
+- The Linux candidates there: `⇄` 1.42 / 1.24, `⍊` `⍎` `⊞` 1.35 / 1.17, `◆` 1.37 / 1.36, `◉` 1.56 / 1.36, `⚉` `❖` 1.60 / 1.30, `☗` `☖` 1.60 / 1.30, `♜` 1.60 / 1.01, `▼` 1.37 / 1.36. So the replacements are no narrower there than `⏚`, `⬢` and `⛊`, and `⛊` is the narrowest shield.
+- The bar's shipped Symbol icons there: `≡` 1.02 / 0.84, `▦` 1.69 / 1.36, `◷` and `◴` 1.56 / 1.36, `✻` 1.50 / 1.21, `↯` 1.50 / 0.99, `→` 1.42 / 1.24.
+
+What the replacements still give: `⇄`, `◆`, `☗` and `▼` are held by many more of Ubuntu's fonts (DejaVu Sans Mono, DejaVu Sans, and for most the URW and Liberation families) than `⏚` (the CJK fonts alone), `⬢` (DejaVu Sans, Noto Sans Symbols2) and `⛊` (Noto Sans Symbols2 alone), so a Linux install without those fonts still draws them.
+
+Not known from this run: what a real terminal does with a fallback glyph wider than its cell (overflow, clip or shrink), and whether GNOME's terminal picks the same fallback fonts as Pango did here.
+
+The run's log and pictures were in the lead's scratchpad (`probe-run2\`), temporary. The Ubuntu table, as code point, symbol, Pango's font, advance and ink, first with `monospace` and then with Ubuntu Sans Mono:
+
+```
+ U+276F ❯ | DejaVu Sans Mono | 1.00 | 0.66 
+ U+2318 ⌘ | DejaVu Sans Mono | 1.00 | 0.88 
+ U+270E ✎ | DejaVu Sans Mono | 1.00 | 0.86 
+ U+2193 ↓ | DejaVu Sans Mono | 1.00 | 0.54 
+ U+21A7 ↧ | DejaVu Sans Mono | 1.00 | 0.54 
+ U+2338 ⌸ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+2315 ⌕ | DejaVu Sans Mono | 1.00 | 0.71 
+ U+2605 ★ | DejaVu Sans Mono | 1.00 | 0.91 
+ U+003F ? | DejaVu Sans Mono | 1.00 | 0.65 
+ U+2295 ⊕ | DejaVu Sans Mono | 1.00 | 0.87 
+ U+23DA ⏚ | Noto Sans Mono CJK JP | 1.66 | 1.08 
+ U+263C ☼ | DejaVu Sans Mono | 1.00 | 0.95 
+ U+25B2 ▲ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+2B22 ⬢ | DejaVu Sans | 1.45 | 1.21 
+ U+26CA ⛊ | Noto Sans Symbols2 | 1.04 | 0.87 
+ U+2B1F ⬟ | DejaVu Sans | 1.44 | 1.39 
+ U+263B ☻ | DejaVu Sans Mono | 1.00 | 0.95 
+ U+2687 ⚇ | DejaVu Sans Mono | 1.00 | 0.92 
+ U+25BA ► | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25B7 ▷ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25E7 ◧ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25A0 ■ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25A1 □ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25CB ○ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25CD ◍ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25C8 ◈ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25C7 ◇ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25B3 △ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+00B1 ± | DejaVu Sans Mono | 1.00 | 0.86 
+ U+00B6 ¶ | DejaVu Sans Mono | 1.00 | 0.75 
+ U+221E ∞ | DejaVu Sans Mono | 1.00 | 0.93 
+ U+25CA ◊ | DejaVu Sans Mono | 1.00 | 0.81 
+ U+2302 ⌂ | DejaVu Sans Mono | 1.00 | 0.76 
+ U+273B ✻ | DejaVu Sans Mono | 1.00 | 0.92 
+ U+21AF ↯ | DejaVu Sans Mono | 1.00 | 0.82 
+ U+26B7 ⚷ | DejaVu Sans | 1.22 | 0.67 
+ U+2442 ⑂ | Noto Sans Symbols2 | 0.83 | 0.64 
+ U+2261 ≡ | DejaVu Sans Mono | 1.00 | 0.86 
+ U+25F7 ◷ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25A6 ▦ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25F4 ◴ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+2192 → | DejaVu Sans Mono | 1.00 | 0.89 
+ U+21A8 ↨ | DejaVu Sans Mono | 1.00 | 0.54 
+ U+25D9 ◙ | DejaVu Sans Mono | 1.00 | 1.03 
+ U+2B73 ⭳ | Noto Sans Symbols2 | 0.58 | 0.41 
+ U+2523 ┣ | DejaVu Sans Mono | 1.00 | 0.65 
+ U+03C8 ψ | DejaVu Sans Mono | 1.00 | 0.79 
+ U+03A5 Υ | DejaVu Sans Mono | 1.00 | 0.94 
+ U+22D4 ⋔ | DejaVu Sans | 1.39 | 0.78 
+ U+2387 ⎇ | DejaVu Sans | 1.91 | 1.69 
+ U+234A ⍊ | DejaVu Sans Mono | 1.00 | 0.86 
+ U+234E ⍎ | DejaVu Sans Mono | 1.00 | 0.86 
+ U+21C4 ⇄ | DejaVu Sans Mono | 1.00 | 0.89 
+ U+229E ⊞ | DejaVu Sans Mono | 1.00 | 0.87 
+ U+25C6 ◆ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+25C9 ◉ | DejaVu Sans Mono | 1.00 | 0.99 
+ U+2689 ⚉ | DejaVu Sans Mono | 1.00 | 0.92 
+ U+2756 ❖ | DejaVu Sans Mono | 1.00 | 0.93 
+ U+2617 ☗ | DejaVu Sans Mono | 1.00 | 0.92 
+ U+2616 ☖ | DejaVu Sans Mono | 1.00 | 0.91 
+ U+265C ♜ | DejaVu Sans Mono | 1.00 | 0.76 
+ U+25BC ▼ | DejaVu Sans Mono | 1.00 | 0.99 
+--- Ubuntu Sans Mono
+ U+276F ❯ | DejaVu Sans | 1.50 | 0.97 
+ U+2318 ⌘ | DejaVu Sans | 1.79 | 1.35 
+ U+270E ✎ | DejaVu Sans | 1.50 | 1.13 
+ U+2193 ↓ | Noto Sans Math | 0.78 | 0.53 
+ U+21A7 ↧ | Noto Sans Math | 0.78 | 0.53 
+ U+2338 ⌸ | Noto Sans Math | 1.30 | 1.02 
+ U+2315 ⌕ | DejaVu Sans Mono | 1.08 | 0.77 
+ U+2605 ★ | DejaVu Sans | 1.60 | 1.37 
+ U+003F ? | Ubuntu Sans Mono | 1.00 | 0.61 
+ U+2295 ⊕ | Noto Sans Math | 1.32 | 1.18 
+ U+23DA ⏚ | Noto Sans CJK JP | 1.79 | 1.16 
+ U+263C ☼ | DejaVu Sans | 1.60 | 1.30 
+ U+25B2 ▲ | DejaVu Sans | 1.37 | 1.36 
+ U+2B22 ⬢ | DejaVu Sans | 1.56 | 1.30 
+ U+26CA ⛊ | Noto Sans Symbols2 | 1.12 | 0.94 
+ U+2B1F ⬟ | DejaVu Sans | 1.55 | 1.49 
+ U+263B ☻ | DejaVu Sans | 1.86 | 1.57 
+ U+2687 ⚇ | DejaVu Sans | 1.60 | 1.30 
+ U+25BA ► | DejaVu Sans | 1.37 | 1.36 
+ U+25B7 ▷ | Noto Sans Math | 1.43 | 1.24 
+ U+25E7 ◧ | DejaVu Sans | 1.69 | 1.36 
+ U+25A0 ■ | DejaVu Sans | 1.69 | 1.36 
+ U+25A1 □ | DejaVu Sans | 1.69 | 1.36 
+ U+25CB ○ | DejaVu Sans | 1.56 | 1.36 
+ U+25CD ◍ | DejaVu Sans | 1.56 | 1.36 
+ U+25C8 ◈ | DejaVu Sans | 1.37 | 1.36 
+ U+25C7 ◇ | DejaVu Sans | 1.37 | 1.36 
+ U+25B3 △ | Noto Sans Math | 1.62 | 1.44 
+ U+00B1 ± | Ubuntu Sans Mono | 1.00 | 0.81 
+ U+00B6 ¶ | Ubuntu Sans Mono | 1.00 | 0.83 
+ U+221E ∞ | Ubuntu Sans Mono | 1.00 | 0.86 
+ U+25CA ◊ | Ubuntu Sans Mono | 1.00 | 0.83 
+ U+2302 ⌂ | DejaVu Sans | 1.13 | 0.88 
+ U+273B ✻ | DejaVu Sans | 1.50 | 1.21 
+ U+21AF ↯ | DejaVu Sans | 1.50 | 0.99 
+ U+26B7 ⚷ | DejaVu Sans | 1.31 | 0.71 
+ U+2442 ⑂ | Noto Sans Symbols2 | 0.89 | 0.69 
+ U+2261 ≡ | Noto Sans Math | 1.02 | 0.84 
+ U+25F7 ◷ | DejaVu Sans | 1.56 | 1.36 
+ U+25A6 ▦ | DejaVu Sans | 1.69 | 1.36 
+ U+25F4 ◴ | DejaVu Sans | 1.56 | 1.36 
+ U+2192 → | Noto Sans Math | 1.42 | 1.24 
+ U+21A8 ↨ | Noto Sans Math | 0.78 | 0.53 
+ U+25D9 ◙ | DejaVu Sans | 1.73 | 1.41 
+ U+2B73 ⭳ | Noto Sans Symbols2 | 0.63 | 0.44 
+ U+2523 ┣ | DejaVu Sans | 1.08 | 0.69 
+ U+03C8 ψ | Ubuntu Sans Mono | 1.00 | 0.84 
+ U+03A5 Υ | Ubuntu Sans Mono | 1.00 | 0.95 
+ U+22D4 ⋔ | Noto Sans Math | 1.22 | 1.04 
+ U+2387 ⎇ | DejaVu Sans | 2.06 | 1.82 
+ U+234A ⍊ | Noto Sans Math | 1.35 | 1.17 
+ U+234E ⍎ | Noto Sans Math | 1.35 | 1.17 
+ U+21C4 ⇄ | Noto Sans Math | 1.42 | 1.24 
+ U+229E ⊞ | Noto Sans Math | 1.35 | 1.17 
+ U+25C6 ◆ | DejaVu Sans | 1.37 | 1.36 
+ U+25C9 ◉ | DejaVu Sans | 1.56 | 1.36 
+ U+2689 ⚉ | DejaVu Sans | 1.60 | 1.30 
+ U+2756 ❖ | DejaVu Sans | 1.60 | 1.30 
+ U+2617 ☗ | DejaVu Sans | 1.60 | 1.30 
+ U+2616 ☖ | DejaVu Sans | 1.60 | 1.30 
+ U+265C ♜ | DejaVu Sans | 1.60 | 1.01 
+ U+25BC ▼ | DejaVu Sans | 1.37 | 1.36 
+```
