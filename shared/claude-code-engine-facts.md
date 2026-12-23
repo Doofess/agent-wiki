@@ -256,3 +256,19 @@ The footer pill's label switch. The 2.1.310 hint above (`1 shell`) still holds f
 - The cost of a status bar moved by a timer, on the owner's PC in normal use, an idle session, 60 s, three rounds, CPU of the session's whole process tree: still 0.33 s (0.6% of one core), every 250 ms 1.59 s (2.6%), every 125 ms 2.80 s (4.7%, from 1.8 to 3.3). No refused write, no ended interval. Windows Terminal's own paint cost and the agent rows' cost were not measured.
 
 **The engine's own `/effort` picker, measured (2.1.357, Windows 11, 2026-12-23, later the same day).** Idle session with the unmodified plugin of `Doofess/better-tui@ee69c42`, the picker left open for 60 s, three runs each: still 0.20 s of CPU (0.3% of one core; 0.14, 0.30, 0.17), open on xhigh 0.75 s (1.3%; 0.69, 0.63, 0.94), open on max 1.10 s (1.8%; 0.77, 1.50, 1.03). Output in 60 s: 75 bytes still, about 15,100 on xhigh (about 360 writes), about 39,200 on max (about 535 writes). Above its own still baseline the picker costs about +0.55 s (xhigh) and +0.9 s (max) per 60 s, against +1.26 s at 250 ms and +2.47 s at 125 ms for a mod's timer-moved status bar measured in another session: inferred, the engine's own animation costs less per frame than a mod's whole `StatusLine` redraw. Note: [2026-12-23-animating-fable-xhigh-max.md](notes/claude-code/2026-12-23-animating-fable-xhigh-max.md), its dated picker section.
+
+**What a timer-moved status bar costs at its cheapest, and why no part of it redraws alone (2.1.357, Windows 11, 2026-12-23, night).** Idle session, 60 s, three runs each, CPU of the whole process tree, as percent of one core:
+
+| | still | 250 ms | 500 ms |
+|---|---|---|---|
+| A one-Text status line (the engine's floor) | 0.27% | 1.26% | 0.77% |
+| better-tui's bar as at `Doofess/better-tui@4ea8336` | 0.38% | 2.05% | 1.00% |
+| The same bar with its laid-out line kept between frames | | 1.61% | 1.09% |
+
+- The floor is about 2.5 ms of CPU per redraw of a mod's status line, whatever it draws (observed). Keeping the laid-out line gave no clear saving: the plugin's layout was already cached (3 to 4 layouts against 180 to 360 redraws), so the engine's own redraw dominates (inferred). Differences under about 0.3 s per 60 s are inside the noise.
+- A mod cannot redraw part of a `StatusLine`: the unit is the whole hook (observed). A function child in its tree ran on every hook run; a `derive` over an unchanged atom computed once; an async child reading its own atom made the drawing invalid ("returned a drawing that holds an object that is not plain data") on every tick. Another site (`PromptHint`) reading another atom was not re-run by the status line's atom.
+- The engine writes only the changed cells to the terminal, about 70 bytes a frame (observed).
+- No engine-run animation is reachable from a mod's Text (observed and read): `autoAccept-shimmer`, `rainbow-animated` and `rainbow` draw uncoloured; `autoAcceptShimmer`, `rainbow_red_shimmer` and `claudeShimmer` resolve as static colours; `TextProps` has no animation prop.
+- Not settled: a turn running (all runs idle), 125 ms in this round, Windows Terminal's own paint.
+
+Note: [2026-12-23-status-bar-redraw-cost.md](notes/claude-code/2026-12-23-status-bar-redraw-cost.md).

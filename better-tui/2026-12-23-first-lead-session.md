@@ -467,3 +467,9 @@ Doofess/better-tui#29 merged as `4ea8336` after GitHub's checks passed on Window
 **The owner asked** whether the plugin can redraw only the part of the status bar that changed, as Claude Code does. Known from the scout's note of the same day: the engine already writes only the changed cells to the terminal (a redraw wrote two cells, 47 to 70 bytes); what repeats per frame is the plugin's whole status bar hook and the engine's render pass. A fresh engine-scout was sent to measure the engine's floor for a mod's status line redraw, the real bar with its laid-out line kept between frames, whether part of a `StatusLine` can redraw alone, and whether a mod's Text can select the engine's own animated modes (`autoAccept-shimmer`, `rainbow-animated`). Not back when this was written.
 
 **The advisor** was switched to Opus for the project before the `implement-spec` cue; it goes off when the run ends.
+
+## The scout's answer on partial redraws (2026-12-23, night)
+
+On the owner's question whether the plugin can redraw only the part of the status bar that changed: no. On 2.1.357 a mod's status line redraws as one hook; the engine already writes only the changed cells; a redraw costs about 2.5 ms of CPU whatever the bar holds; the plugin's own layout was already cached, so cutting its work saved nothing clear; and no engine-run shimmer or rainbow is reachable from a mod. The figures are in [the engine facts](../shared/claude-code-engine-facts.md), "What a mod can animate, and where". What is left to make the animation cheap is the frame rate and when it runs: at 2 frames a second the bar measured 1.0% of one core against 0.4% still, at 4 frames a second 2.05%. For the animation's grilling.
+
+**Seen in that run:** Claude Code stopped the scout's first background run "for low system memory"; the scout ran the last three measurements afterwards, with 7.7 GB free. The PC ran several sessions and a claude-setup test run that evening.
