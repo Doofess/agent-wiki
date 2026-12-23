@@ -49,3 +49,8 @@ engine-scout, [note](../shared/notes/claude-code/2026-12-23-better-tui-2.1.357-c
 
 ## #8, #9 and #10 landed (2026-12-23)
 On main as `Doofess/better-tui@e77c550` ([PR 14](https://github.com/Doofess/better-tui/pull/14)), no release. The review round found two real bugs in #10's first version of `capture.ps1`: a relative `-Out` was read from the process's folder, which `Set-Location` does not move, and a folder that could not be made failed only after Terminal's settings were edited. Both were fixed first. When the lead went to remove the integration worktree and its local branch, both were already gone, probably through gh's `--delete-branch`.
+
+## The font is suggested, not installed (2026-12-23)
+The owner, after rounds 1 and 2: better-tui suggests the font "instead of installing it for the users", because users and Anthropic should accept that better and it should raise the mod's chances of becoming an official one. This supersedes, of the decisions above, the ones on installing: Q1's install, Q4's action on a yes, Q7 (Terminal's settings), Q8 (the command and undo) and Q9 (the font shipped in the plugin). Q3 (Symbol icons on the cards) stands. Round 3's questions on installing (Q10 to Q13, Q15 to Q18) were dropped unanswered; the test install of a spare font never ran.
+
+Facts for the new design, at `Doofess/better-tui@e77c550`: the mod already shows one line above the status bar at a session's start, for 15 s, when the theme and the terminal's background do not match (`hintTheme` in `plugin/hooks/register.tsx`), and changes no setting. winget's JetBrains Mono Nerd Font (`DEVCOM.JetBrainsMonoNerdFont` 3.3.0) is an MSI by a third party, DevelopersCommunity, not by the Nerd Fonts project (`winget show`, 2026-12-23).
