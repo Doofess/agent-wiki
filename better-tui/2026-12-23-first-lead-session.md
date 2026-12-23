@@ -46,3 +46,6 @@ engine-scout, [note](../shared/notes/claude-code/2026-12-23-better-tui-2.1.357-c
 - #6: a mod's `AgentRow` hook hides subagent rows with `isHidden` (observed, running agents); with all of them hidden the `main` row, the blank line and `↓ to manage` go too, and the mode label stays.
 - #4: the mail notice reaches no `ui.render` a mod hears, so the mod cannot recolour it. Closed.
 - Captures timed out three times that day on the machine-wide lock behind test runs, twice leaving a `livecheck-` profile in Terminal's settings; the next capture takes it out.
+
+## #8, #9 and #10 landed (2026-12-23)
+On main as `Doofess/better-tui@e77c550` ([PR 14](https://github.com/Doofess/better-tui/pull/14)), no release. The review round found two real bugs in #10's first version of `capture.ps1`: a relative `-Out` was read from the process's folder, which `Set-Location` does not move, and a folder that could not be made failed only after Terminal's settings were edited. Both were fixed first. When the lead went to remove the integration worktree and its local branch, both were already gone, probably through gh's `--delete-branch`.
