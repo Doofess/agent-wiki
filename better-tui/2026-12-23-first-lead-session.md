@@ -85,3 +85,20 @@ Lead `better-tui-lead-2ad4`.
 5. All of it ships as 1.3.0, after #17.
 
 #6 (an option to hide the subagent rows) was closed the same day: the owner withdrew the request, as they no longer want a slimmer area under the prompt.
+
+## #17: the owner's choice, and the live VS Code windows (2026-12-23)
+Lead `better-tui-lead-2ad4`.
+- The owner, on the four options: "Don't go with the easier solution or the smaller change. Let's go with the better result at the end for better UX." The design that followed joins VS Code's own files with its settings and theme files, follows a theme change and covers Cursor and Windsurf (Doofess/better-tui#17, comments of 2026-12-23); the owner confirmed it ("yes to all, windows now").
+- engine-scout, in scratch windows of VS Code 1.151.1 and Cursor 3.32.10 with Claude Code 2.1.357 and the plugin at `Doofess/better-tui@143bdd2` ([note](../shared/notes/claude-code/2026-12-23-vscode-terminal-live-windows-2.1.357.md)):
+  - VS Code's rule for the terminal's background predicted the true colour in every case tried.
+  - `storage.json` names no theme and never holds `terminal.background`, so it cannot be the source the design made it; it changes within 0.5 s of a theme change, and a watch on it fired 3 times of 3.
+  - `VSCODE_GIT_IPC_HANDLE` names the window, and through it the folder, its settings and its profile. Where in the window the terminal sits cannot be known.
+  - Under `auto` in a light window the bar read at VS Code's default minimum contrast (4.5) but for its separators, and lost four parts at 1.
+  - Cursor gave no OSC 11 answer and none of the git variables, and refused a debugging port, so nothing of it was seen.
+  - Not settled: "follow the system", interactive terminals, Cursor.
+- What the windows left on the owner's PC, though each had its own user-data folder: `~/.vscode/argv.json` with crash reporting off, six scratch folders in VS Code's recent list (`~/.vscode-shared`), one folder under `~/.cursor/projects`. The brief had said scratch only; VS Code 1.151 shares those files across user-data folders.
+- The scout's Claude Code ran on the owner's real config, interactive, in `C:\dev\better-tui` and in the owner's bypass mode, with no prompt sent; its report said so. The checkout was clean afterwards and both processes were gone. The brief had not named `dontAsk` or a folder for it.
+
+## #20: the release step (2026-12-23)
+- Built as one `## Flow` step and the manifest entry, pull request 21 of Doofess/better-tui. The owner's answers: the highest version is the latest; a release's tag never changes; a lead that finds a version without a release publishes it; approved notes may be added later.
+- The lead's mistake: answering the builder's open case, the lead wrote on the ticket that a lower version stays unpublished once a higher one is out, which the owner had not decided and which went against "every version gets a release". The builder built it and flagged the wording; the lead withdrew it on the ticket the same hour, before the pull request opened.

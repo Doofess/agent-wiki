@@ -22,5 +22,5 @@ Related: [0005](0005-text-guards-get-bypassed.md) (no sandbox on native Windows,
 - predicted: the next probe brief that asks for a scratch config the probe cannot use gets a report naming the fallback and what it leaves, before or with the result, not only in a friction line.
 - accepted: by the owner, 2026-12-16 ("fix those 2", then Q244 "a").
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-16.
-- observed: due at the next probe brief that asks for a scratch config.
+- observed: 2026-12-23, held, in better-tui (its engine-scout file is a copy): a brief for live VS Code windows forbade a copy of the credentials; the scout found a scratch config had no login, ran Claude Code on the real config and said so with its result, naming what the run left ([note](../shared/notes/claude-code/2026-12-23-vscode-terminal-live-windows-2.1.357.md), "Side effects on the real config"). That session was interactive, in the owner's bypass mode and with no prompt sent, not `dontAsk`: the brief had not named a mode.
 - status: current
