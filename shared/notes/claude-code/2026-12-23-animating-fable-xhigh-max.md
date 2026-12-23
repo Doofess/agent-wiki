@@ -46,6 +46,23 @@ Copy of `plugin/` with a timer writing an atom the StatusLine draw reads, moving
 - Spread at 125 ms is wide (1.8 to 3.3 s); this PC was in normal use.
 - A redraw writes only the two changed cells (about 47 to 70 bytes).
 
+## 2026-12-23, later: cost of the engine's own `/effort` picker (observed)
+Same method, settings and size as the cost table above, but the unmodified `plugin/` of the checkout (HEAD ee69c42; no `plugin/` difference from f153ee1), and no timer of the probe's. `--model opus --effort xhigh`; keypress to clear the snow; `/effort` opened at 15 s (max: one Right arrow at 19 s); 30 s settle; 60 s measured; Esc. Three rounds, still / xhigh / max in turn.
+
+| | still idle | picker on xhigh | picker on max |
+|---|---|---|---|
+| CPU s per 60 s (r1, r2, r3) | 0.14, 0.30, 0.17 | 0.69, 0.63, 0.94 | 0.77, 1.50, 1.03 |
+| mean, % of one core | 0.20 s, 0.3% | 0.75 s, 1.3% | 1.10 s, 1.8% |
+| output bytes per 60 s | 75 | about 15,100 | about 39,200 |
+| output chunks in 60 s | 1 | 359-361 | 535-536 |
+
+- The picker stayed open and animating the whole 60 s in all six runs: bytes per 10 s steady, longest silence 0.46 s (xhigh's rest) and 0.12 s (max).
+- conhost: 0.00-0.11 s per run.
+- Above this session's still baseline: xhigh about +0.55 s, max about +0.9 s per 60 s.
+- Against the bar's redraw above (another session, its own baseline 0.33 s): +1.26 s at 250 ms and +2.47 s at 125 ms. So the engine's own animation costs less per frame than a mod's full StatusLine redraw (inferred).
+- Esc closed the picker; `settings.json` and `themes/better-tui-*.json` have the same sha256 as before.
+- `plugins/known_marketplaces.json` changed during these runs: `claude-plugins-official.lastUpdated` became 2026-12-23T20:04:47Z (in the second round). Likely the marketplace's background refresh by a probe or another session (inferred); no other entry is dated today, and `enabledPlugins` is as it was.
+
 ## Risks
 - The bar's cost is a full hook redraw each frame; no cheap path there (no Raster, no Client).
 - No focus signal for the status bar, so it would animate with nobody looking. `$.session` idle/working signals were not probed.
@@ -56,4 +73,4 @@ Copy of `plugin/` with a timer writing an atom the StatusLine draw reads, moving
 The unmodified `plugin/` at f153ee1, idle, started with `--model opus --effort xhigh`: the welcome header read "with xhigh effort", the bar showed `Opus 5.6` with no effort piece.
 
 ## Leftovers
-Transcripts under `~/.claude/projects/C--dev-better-tui/` (capability probes ran one turn with a Haiku subagent), session state, the repo's project entry in `~/.claude.json`. `settings.json`, `known_marketplaces.json` and `themes/better-tui-*.json` unchanged (same sha256 before and after). Harness and raw output: `C:\Users\Home Office\AppData\Local\Temp\claude\s\705111688944\scratchpad\anim-probe\`.
+Transcripts under `~/.claude/projects/C--dev-better-tui/` (capability probes ran one turn with a Haiku subagent), session state, the repo's project entry in `~/.claude.json`. In the first runs `settings.json`, `known_marketplaces.json` and `themes/better-tui-*.json` were unchanged (same sha256 before and after); in the picker runs the one change is the marketplace timestamp above. Harness and raw output: `C:\Users\Home Office\AppData\Local\Temp\claude\s\705111688944\scratchpad\anim-probe\`.

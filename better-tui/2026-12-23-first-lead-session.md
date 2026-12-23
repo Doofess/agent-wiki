@@ -442,3 +442,11 @@ He also asked "does the effort picker also takes resources like that ?". The sco
 **The owner typed `/mattpocock-skills:to-tickets`** for #28. The scout's measurement of the `/effort` picker's own cost had not come back: its run ended with no report and no picker section in its note, and the lead resumed it.
 
 **Peer sessions seen** by `ListAgents` that night: `claude-setup-lead-d83a`, and `better-tui-b8`, which is no lead by its name.
+
+## The `/effort` picker's cost, and the breakdown put to the owner (2026-12-23, night)
+
+**The scout's answer to the owner's question** ("does the effort picker also takes resources like that ?"), on 2.1.357: yes, less. An idle session with the picker left open used 1.3% of one core on xhigh and 1.8% on max, against 0.3% still (60 s, three runs each); the figures and the method are in [the engine facts](../shared/claude-code-engine-facts.md), "What a mod can animate, and where". Its first resumed run ended without a report and was resumed again. One change it saw that it did not make on purpose: `claude-plugins-official.lastUpdated` in `plugins/known_marketplaces.json` became 2026-12-23T20:04:47Z during the runs (inferred: the marketplace's background refresh); `settings.json` and the theme files kept their sha256.
+
+**The breakdown of #28 put to the owner** (seven tickets, four waves), unanswered when this was written: (1) Symbol icons on the prompt card, the command cards and the hint line, with the one icon set, the switch and `☍` (closes #22); (2) the tool rows, blocked by 1; (3) the agent rows, blocked by 1; (4) the Linux variant, blocked by 2 and 3; (5) the variant for VS Code, Cursor and Devin Desktop on Windows, with the one look in VS Code's terminal, blocked by 2 and 3; (6) the decision record, unblocked; (7) the manual's icons section, the live check, the manifest's end and 1.2.5, blocked by all. Q76: seven tickets or five (recommended seven). Q77: one picture of the cards with Symbol icons in the manual (recommended yes).
+
+**Checked for the breakdown**, as of `Doofess/better-tui@ee69c42`: the README's lines on icons (its "Icons or Words" section and the `BETTER_TUI_NERD_FONT` line) stay true after the release; the manual's lines 87 to 93 say the cards draw no icons without a Nerd Font and name `⑂`, so they are rewritten, through the owner's writing Project.
