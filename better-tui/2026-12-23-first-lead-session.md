@@ -23,6 +23,13 @@ Round 2, the owner, 2026-12-23:
 - Q8: one command, `/better-tui:font`, installs the font or puts the old one back and removes the files; the README tells users to run it before uninstalling, as no plugin code runs at an uninstall.
 - Q9: the font ships inside the plugin, regular and bold with its licence files, about 5 MB; nothing is downloaded at run time.
 
+Facts for round 3 (engine-scout, 2.1.357, [note](../shared/notes/claude-code/2026-12-23-ui-ask-command-fs-for-font-consent-2.1.357.md)): a mod can ask with `$.ui.ask` from `session.start` with no turn, and from its own command; the first option is highlighted, so a stray Enter picks it; Escape rejects; no dialog in `-p` or dontAsk; nothing of it is stored in the conversation. A mod's own command name takes letters, digits, `_` and `-`, so round 2's `/better-tui:font` cannot be one: `/better-tui-font` can (read). Writes outside the config folder raised no prompt (in `-p`, scratch files only).
+
+## Demo windows take the keyboard (2026-12-23)
+During that probe a `-Keep` bypass demo took the focus and caught "bot", which the scout had not typed; the scout's own Enter then ran it as a turn in the main checkout (session cf6d3d06). It fetched and read; the lead checked afterwards that `main` was clean and unmoved. The live-check skill had called the focus question "unchecked". It bears on #9, which drops the ask before a capture.
+
+On #4 the same day (live-checker, 2.1.357): the grey rows are Claude Code's own, at 2.18:1 only with a dark theme on a light background; with the light theme or `auto` the mail notice reads at 5.86:1.
+
 ## Handover of #12, the README (2026-12-23)
 The owner opened a second lead session for this repository and gave it the README. This lead stopped its `mod-dev` on #12 before it had committed or run the suite. From here #12 is that lead's, its branch, pull request, review and merge included.
 - The ticket's last comment holds the owner's decisions: the description, patch release 1.2.3, "left" corrected to "used".
