@@ -104,3 +104,12 @@ Lead `better-tui-lead-2ad4`.
 - The lead's mistake: answering the builder's open case, the lead wrote on the ticket that a lower version stays unpublished once a higher one is out, which the owner had not decided and which went against "every version gets a release". The builder built it and flagged the wording; the lead withdrew it on the ticket the same hour, before the pull request opened.
 - Landed the same day as `Doofess/better-tui@f153ee1` (pull request 21). The one review round raised seven findings on the step's one line, all fixed: it now names the check for versions without a release, creates each release unmarked and then marks the highest as Latest, spells the release's text out, and protects a release's title and text as well as its tag. No version was raised, as `plugin/` stayed untouched. The release commands themselves stayed unrun until the next version.
 - The release's text is now the README's whole Install and Update sections, one paragraph more than 1.2.4's release holds; the owner was told and had not answered by the merge.
+
+## The cards' Symbol icons: the owner's picks (2026-12-23)
+From pictures of a prototype (`Doofess/better-tui` branch `worktree-agent-aa583b70a283b5470` at 9e55249, never merged; three sets, in Cascadia Mono on dark and light), the owner picked:
+- the prompt card: `▲` (U+25B2), set B's;
+- the command card: `⌘` (U+2318), set A's;
+- the tool rows: set A's (`❯` shell, `✎` edit, `↧` write, `⌸` read, `⌕` search, `★` skill, `?` question, `⊕` web, `⏚` MCP tool, `☼` other tool);
+- the subagent rows: set B's (`⬢`, U+2B22). Whether the shield is B's `⬟` too was asked back.
+
+Known when they picked (the prototype builder's font read on this PC, not yet seen on another system): `✎`, `★` and `⛊` have ink 1.25 cells wide and `⏚` 1.12; `⏚` and `⛊` are in neither DejaVu Sans Mono nor DejaVu Sans; macOS was unchecked. The builder also noted that NotebookEdit's row says "Edited" under Write's icon at `Doofess/better-tui@143bdd2`.
