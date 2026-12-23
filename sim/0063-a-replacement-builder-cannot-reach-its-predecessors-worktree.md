@@ -13,5 +13,5 @@ On 2026-12-17 (PR #386's review fixes, after a session refresh), three builders 
 - accepted: by the owner, 2026-12-17.
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-17, PR #386's review fixes.
 - landed: 2026-12-17, `Doofess/claude-setup@89e8b4d` (PR #391, one review round: the removal rule now waits for the replacement's report instead of `git apply -R --check`, the patch goes to a full path, and a worktree mid-merge goes to the owner).
-- observed: due at the next replacement builder for a stopped builder with uncommitted work.
+- observed: 2026-12-23, held (Doofess/better-tui#12, across two lead sessions): the brief named the first lead's patch, the replacement `mod-dev` applied it in its own worktree, reported no isolation refusal and lost no edit; the old worktree went once the patch was committed.
 - status: current

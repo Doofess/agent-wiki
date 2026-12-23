@@ -127,7 +127,7 @@ Doofess/better-tui, the status bar and session-cards mod, in its own repository 
 - [2026-12-06 light mode, and the status bar as a mod](better-tui/2026-12-06-light-mode-and-mod-status-bar.md)
 - [better-tui with a bundled font](better-tui/2026-12-18-better-tui-bundled-font.md): spec Doofess/claude-setup#409 and the font question, the new repository's first spec to grill.
 - [better-tui-next](better-tui/2026-12-20-better-tui-next.md): the 1.2.2 batch, the move's grilling, case pass and progress.
-- [2026-12-23 the first lead session](better-tui/2026-12-23-first-lead-session.md): the first plan for the open issues, and the bundled font grilled again.
+- [2026-12-23 the first lead session](better-tui/2026-12-23-first-lead-session.md): the first plan for the open issues, and the bundled font grilled again; #8 to #10 and #12 (the README, 1.2.3) landed.
 - [demo window captures](better-tui/demo-window-captures.md): the live check's capture history.
 
 ## claude-setup
