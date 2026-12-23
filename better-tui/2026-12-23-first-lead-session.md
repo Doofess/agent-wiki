@@ -39,3 +39,10 @@ The owner opened a second lead session for this repository and gave it the READM
 - To weigh: "Every text has 4.5:1 contrast or more" is broader than the mod, as #4 has a row in Claude Code's own grey.
 - Once a new builder has the patch committed, or it is not wanted, that worktree and branch can go; the new lead removes them.
 - This lead keeps #4, #6, #8, #9, #10, the font grilling and #13. #8 and #9 (branch `setup-8-9-10`) also edit CLAUDE.md and `devops-manifest.toml`, so whichever pull request merges second brings `main` in first. #13 rewrites the whole manifest and waits for #12. The font spec will need its own lines in the README, through the writing Project.
+
+## What 2.1.357 changed for the mod (2026-12-23)
+engine-scout, [note](../shared/notes/claude-code/2026-12-23-better-tui-2.1.357-colours-api-agentrow.md), against `Doofess/better-tui@a34c2b5`:
+- All 68 reference colours drew their pinned values; nothing the mod renders or hooks differed in the d.ts. No patch release was needed.
+- #6: a mod's `AgentRow` hook hides subagent rows with `isHidden` (observed, running agents); with all of them hidden the `main` row, the blank line and `↓ to manage` go too, and the mode label stays.
+- #4: the mail notice reaches no `ui.render` a mod hears, so the mod cannot recolour it. Closed.
+- Captures timed out three times that day on the machine-wide lock behind test runs, twice leaving a `livecheck-` profile in Terminal's settings; the next capture takes it out.
