@@ -74,6 +74,7 @@ One flat store for every project (`sim/`), one record per root cause; each attem
 - [0066 a live-check demo registers with Remote Control](sim/0066-a-demo-registers-with-remote-control.md): 406 offline demo peers in ListAgents, 2026-12-20; attempt 1, the demo's settings file turns its start-up off.
 - [0067 live-check demos that edit Windows Terminal's settings interfere](sim/0067-parallel-demos-share-terminal-settings.md): three `-Font` runs lost to "window not found" and a parallel batch discarded, 2026-12-20; attempt 1, #440.
 - [0068 a scratch profile does not keep another app off the files it shares](sim/0068-a-scratch-profile-does-not-isolate-another-app.md): a scout's scratch VS Code turned the owner's crash reporting off, 2026-12-23; attempt 1, Doofess/better-tui#23.
+- [0069 agents work on the owner's public text unasked](sim/0069-agents-work-on-the-owners-public-text-unasked.md): READMEs, the manual, writing Project briefs, placing byte for byte, 2026-12-24; attempt 1, claude-setup#548.
 
 ## Shared
 
