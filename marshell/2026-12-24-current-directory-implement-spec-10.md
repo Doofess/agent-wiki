@@ -13,7 +13,13 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
 - #443 `8cc168db`, #526 `56df46ae`, both pushed.
 - #525 `49e3bbca`, #501 `47a469c5`, #413 `b4bd012a` (a fresh builder took the old branch over, built rulings 51 and 52, and moved repo scripts and Recent onto the core's `current_project`), #527 `e349b261` (built by the adapters builder: `src/features/history` is that area's, whatever the title says), #425 `d7218bf1`.
 
+- #415 `4f972ad5` and #416 `cb2c7246`. With them every ticket open at the session's start is merged; #530, #531, #532 and #533, filed this session, were left.
+
 ## Filed and asked (2026-12-24)
+- #533 (Rust, core), in #400: ruling 37's Rust half. #415's builder found `shown` still optional at `elevated_resume` and `elevated_restart`.
+- The owner, 2026-12-24: the Doctor's removal ships with #400, in the same alpha. The lead grilled with `mattpocock-skills:grilling`: Q1 to Q9 (everything Doctor-only goes; no footer notice, since a row already shows "Status Limited · Set Up"; routes and the `doctor` event deleted outright; the `doctor` folder, whose `usage.json` lists project folders, deleted on first start; PLAN.md, glossary and one BRIEF.md amendment line; twelve Doctor issues closed; its own spec issue built on #400's branch; past fixes not undoable from Marshell; the hook-state gaps to a follow-up issue), each with the lead's recommendation, unanswered at the time of writing.
+- Q10 for #400, unanswered at the time of writing: with Allow Marshell to Input on, a live tab whose launched harness exited in zsh, fish, a WSL tab or Command Prompt has a Resume bar that always refuses (`typing.rs:830-834`), and ruling 51 hides Mode, so only turning the toggle off gets a Restart. The lead recommended a Restart plan there, as ruling 42 gives an administrator tab.
+- From #416's builder: ADR 0007's amendment had already dropped the Sidebar Shell's `cd` following, so the toggle has one feature (the typed Resume), not the two that #400's body names.
 - #531 (Rust) and #532 (TypeScript), in #400, the lead's call from #527's report: History's search hits and bookmarks don't carry the own agent, against the owner's ruling of 2026-12-11 on #440.
 - The owner, 2026-12-24: his hand check comes after the release, so whatever an agent can't prove (the `ssh` row, the tray, native menus, notifications, the window frame) goes on a hand-check list with the release.
 - The owner, 2026-12-24: he wants the Doctor removed entirely. An Explore map (156 code files: 68 Rust, 80 TypeScript; the instruction library, live hook status, file saves, the toast and the `doctor` event frame call into Doctor code) was relayed, and he was cued to type `/mattpocock-skills:grill-with-docs`. Its build waits for #400's merge.
