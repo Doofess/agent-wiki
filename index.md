@@ -133,7 +133,7 @@ Doofess/better-tui, the status bar and session-cards mod, in its own repository 
 - [2026-12-23 the first lead session](better-tui/2026-12-23-first-lead-session.md): the first plan for the open issues, and the bundled font grilled again; #8 to #10 and #12 (the README, 1.2.3) landed.
 - [2026-12-23 the live check in a VS Code window](better-tui/2026-12-23-vscode-live-check-design.md): the design for Doofess/better-tui#17's spec and the reshaped scout rule, two case passes worked in; not built when its lead's session closed.
 - [2026-12-23 the scout rule's case pass](better-tui/2026-12-23-scout-rule-case-pass.md): the 30 cases Doofess/better-tui#23's first shape left open.
-- [2026-12-23 spec #28, Symbol icons on the session cards](better-tui/2026-12-23-spec-28-symbol-icons.md): the build of Doofess/better-tui#28 (planned as 1.2.5), ticket by ticket, from its start on 2026-12-23.
+- [2026-12-23 spec #28, Symbol icons on the session cards](better-tui/2026-12-23-spec-28-symbol-icons.md): the build of Doofess/better-tui#28, ticket by ticket, from its start on 2026-12-23 to its merge and release as 1.2.5 on 2026-12-24.
 - [2026-12-23 symbol fonts on macOS and Ubuntu](better-tui/2026-12-23-symbol-fonts-macos-ubuntu.md): which fonts draw the cards' Symbol icons there and how wide, from a throwaway workflow on GitHub's runners, how Linux terminals draw a fallback glyph wider than its cell, and real Ubuntu terminals with one space against two after a symbol.
 - [demo window captures](better-tui/demo-window-captures.md): the live check's capture history.
 
