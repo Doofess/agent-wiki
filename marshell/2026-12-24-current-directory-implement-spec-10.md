@@ -9,8 +9,16 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
 - #505 stays open for #514 (ruling 11). #426's items 1 and 2 are on hold for #463 (the owner's ruling of 2026-12-10), so #426 stays open and leaves PR #419's `Closes` lines.
 - SIM 0059's setup change (`fix-setup-reaches-specs` at `9c3a7e92`, ruling 49 owed) is not part of #400 and ships as its own PR.
 
+## Merged (2026-12-24)
+- #443 `8cc168db`, #526 `56df46ae`, both pushed.
+
+## Lessons
+- **"Push: no review round yet" reads two ways.** #443's merger took it as leave to push and #526's as "don't push". `merger.md` pushes "only when the brief says so", so a brief says "Push: yes" beside the phrase.
+
 ## Reviews and checks (2026-12-24)
 - **#526's 18 failures at `47d30901` were load.** With nothing else on the cargo lock, `shell_integration` and `launched_harness` passed on the base `d74b0391`; on `47d30901` one test (`bash_refuses_after_a_key_left_half_typed_until_ctrl_c`) failed once and passed on a rerun. Filed on #518.
 - **#443 passed review round 3** at `49f4140c`: no Critical or Important finding, four Minors (panic paths nothing reaches in practice) recorded on #443 for the PR's Known limits.
 - **#526 review round 2** at `47d30901`: one Important (a Codex own agent in a WSL profile gets no `--no-daemon` and can't start as administrator, `sessions.rs:363-373`), four Minors, and two questions for the owner (a conversation continued with the plain harness stays listed as the own agent; an own agent off PATH blocks Resume, Fork, Copy and Open). Findings on #526; a fresh adapters-builder took the fix.
+- **#526 passed review round 3** at `2882ae48` (branch `worktree-agent-a23c711f054a5da5b`, a fresh builder that merged the old branch in). Its full core run failed only in `shell_integration` (8, load), which passed alone.
+- **#530 filed in #400** (the lead's call, from #526's review): a WSL conversation's Copy resume command and Open in system terminal use the default profile, and a WSL tab's copied line starts with a Windows `cd`. Both were on `main` before #400 and miss story 40. Rust, adapters; queued after the TypeScript rounds.
 - The lead's call on #527: it also shows the core's fallback sentence, which `src/lib/api/history.ts` drops (comment on #527).
