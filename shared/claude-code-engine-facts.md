@@ -319,3 +319,13 @@ For a mod's rewrite of `PromptHint`'s `hint` and `tail` props, passed on through
 - **U+2800, the blank braille pattern, is kept**, counted as one cell and cut like a letter (observed). How it looks in a font and what a screen reader says of it were not checked.
 - **A hook's own `<Text>`**, returned in place of the engine's row, keeps two ordinary spaces and no-break spaces as written, and gives up the engine's live pills (observed).
 - Not tried: a running turn.
+
+**`/clear` empties a mod's `$.state` and raises no `session.start` (2.1.357 and 2.1.358, Windows 11, probed 2026-12-24 by engine-scout under a ConPTY harness; for Doofess/better-tui#45).**
+
+- `/clear` empties every `$.state` value a plugin wrote; the hooks module, its module-level variables, its `on(...)` registrations and its `$.clock.every` timers survive (observed, both versions). The engine's own `engine`/`mode` value survives. No `state.set` announces the wipe.
+- The events at `/clear`, in order (observed, three runs): `command.run {name:"clear"}`, `session.state busy`, `session.load`, `classic.SessionEnd {reason:"clear"}`, `session.end {reason:"clear"}`, `classic.SessionStart {source:"clear"}`, `session.append` three times, `session.state idle`. No `session.start`, `plugin.register` or `session.measure`. The values read empty by `classic.SessionStart`.
+- `/reload-plugins` did not reload a plugin loaded with `--plugin-dir`: one "hooks module loaded" line per process, and its timer kept its phase (observed).
+- Inferred, not tried: `/resume` and `/branch` empty the state the same way (the same `session.load` swap). Where in the binary the wipe happens was not found.
+- What it does to better-tui as at `Doofess/better-tui@e8fde2b` (1.2.4): the status bar and the hint line's pieces are gone until the next turn's first model step or the plugin's minute tick; the bar an idle refill brings back lacks the effort; the `background` value is never set again, so the colours are those for `#0C0C0C` for the rest of the process (inferred for a background other than that one). The cards of later turns draw as before.
+
+Note: [2026-12-24-clear-wipes-mod-state.md](notes/claude-code/2026-12-24-clear-wipes-mod-state.md).
