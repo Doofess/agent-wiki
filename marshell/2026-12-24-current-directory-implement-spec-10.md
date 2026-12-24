@@ -11,6 +11,13 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
 
 ## Merged (2026-12-24)
 - #443 `8cc168db`, #526 `56df46ae`, both pushed.
+- #525 `49e3bbca`, #501 `47a469c5`, #413 `b4bd012a` (a fresh builder took the old branch over, built rulings 51 and 52, and moved repo scripts and Recent onto the core's `current_project`), #527 `e349b261` (built by the adapters builder: `src/features/history` is that area's, whatever the title says), #425 `d7218bf1`.
+
+## Filed and asked (2026-12-24)
+- #531 (Rust) and #532 (TypeScript), in #400, the lead's call from #527's report: History's search hits and bookmarks don't carry the own agent, against the owner's ruling of 2026-12-11 on #440.
+- The owner, 2026-12-24: his hand check comes after the release, so whatever an agent can't prove (the `ssh` row, the tray, native menus, notifications, the window frame) goes on a hand-check list with the release.
+- The owner, 2026-12-24: he wants the Doctor removed entirely. An Explore map (156 code files: 68 Rust, 80 TypeScript; the instruction library, live hook status, file saves, the toast and the `doctor` event frame call into Doctor code) was relayed, and he was cued to type `/mattpocock-skills:grill-with-docs`. Its build waits for #400's merge.
+- Open questions put to the owner, behaviour kept as built: an own agent's conversation continued with the plain harness; an own agent off PATH; History's Agent filter grouping by harness; the collapsed rail's accent bar (#425 names only the rows).
 
 ## Lessons
 - **"Push: no review round yet" reads two ways.** #443's merger took it as leave to push and #526's as "don't push". `merger.md` pushes "only when the brief says so", so a brief says "Push: yes" beside the phrase.
