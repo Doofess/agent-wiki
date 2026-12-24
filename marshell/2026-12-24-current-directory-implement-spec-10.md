@@ -33,6 +33,24 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
   4. A Git Bash tab under `%TEMP%` reports `/tmp/…` after a resume and loses Files and Changes, by ruling 32. A known limit.
   5. With "Allow Marshell to Input" on, every refusal of the typed line disables Resume where the switch off offers a Restart (`crates/core/src/server/typing.rs:653-664`, from `f64ff6b4`): no folder, a folder gone, a mapped drive, Command Prompt, WSL, zsh and fish, a harness off PATH. No ruling asked for it. Folded into Q10 for the owner.
 - The live check's side effects on the PC: the real Antigravity updated itself from 1.5.25 to 1.6.4 when `agy` ran; a few commands reached the real PSReadLine history, which `live-check.ps1` does not redirect; Ubuntu was started and had stopped again when the lead looked. Scratch `lc-400-1` and `/tmp/lc-400` in Ubuntu stay until the owner says to delete them (Q18).
+- #539 merged as `22cba3e7` (builder's `585ec9bc`). #538's builder fixed the first-prompt regression at `d2144fb3`; marshell-reviewer's round 1 at `ca022719` found, from reading, that a program Git Bash's prompt starts was still named at a first prompt; the builder reproduced it (`["bash", "git"]`) and fixed it at `672fb1f4` by having each shell script say before its prompt mark whether it will mark the next command (head `41d86cc5`, 11 files). Round 2 was running when the owner answered. One of the builder's cold builds was killed for low memory; the lead then measured 11.2 GB of 31.7 GB free, with the session's two rust-analyzer processes at 3.41 GB.
+
+## The owner's answers (2026-12-24, late in session 10)
+
+On 2026-12-24 the owner answered "Yes to all" to every question then open, each worded so that yes took the lead's recommendation. The lead read it as these rulings:
+
+- **The Doctor's removal (Q1 to Q9):** everything only the Doctor does goes and nothing moves in this slice (the instruction-file checks may come back inside the Instructions page as a later spec); no new footer notice, the row's "Status Limited · Set Up" link stays the sign; the entry points, the `/v1/doctor…` routes and the `doctor` event are deleted outright; the `doctor` folder in the Marshell home is deleted once at first start and `doctor_on_start` is ignored; PLAN.md keeps phase 7 as history with a dated removal line, the glossary's entry goes, `docs/BRIEF.md` §5.4 gets one dated amendment line; #188, #189, #192, #193, #194, #195, #197, #199, #292, #324, #326 and #337 close as not planned and #455 stays open; its own spec issue, built on `current-directory-400`, closed by PR #419; past Doctor fixes can't be undone from Marshell and the release notes name the harness keys; the hook-state gaps get one follow-up issue after the alpha and onboarding's "run the doctor" sentence points at Settings > Agents.
+- **Q10, revised:** where Marshell can't type the resume line for a reason retrying won't clear, the bar offers a Restart. Filed as #540.
+- **Q13:** Resume from a menu shows a stopped administrator tab's bar first. Filed as #541.
+- **Q14:** the planted-file hole is fixed in this alpha and tracked privately: draft advisory GHSA-7w75-q269-g4hj, and the plain ticket #543.
+- **Q15:** a hand-made WSL profile with no distro keeps Copy for the default distro. Filed as #544, blocked by #543.
+- **Q16:** the live check may use `live-check.ps1 -AgyAuth` for Antigravity, in the one check that proves the typed Resume.
+- **Q17:** #536 is fixed in this alpha; its builder started the same hour. The owner did not say whether to skip the claude.ai Project's second opinion on the scout's note; the lead went ahead with the build and kept the offer open.
+- **Q18:** the live check's scratch data is deleted once its findings are fixed.
+- **Q19:** during a command a WSL or Git Bash tab names no program for the shell's own start, so the row reads "Running a Command". Filed as #542, blocked by #538.
+- **Q11:** bookmarking in an own agent's tab running Claude Code is allowed in a follow-up: #545, outside #400.
+- **#534's public text** stays as it is.
+- The smaller questions keep what was built: an own agent continued with the plain harness stays listed as the own agent; an own agent off PATH blocks Resume, Fork, Copy and Open; History's Agent filter groups by harness; plain-harness History rows show no mark; the collapsed rail keeps its accent bar; the typing notice stays until dismissed; the palette's Resume on a refused bar means Check again; #530 to #545's tickets stay in #400. No `ssh` host was named, so the SSH rows stay on the hand-check list.
 
 ## Filed and asked (2026-12-24)
 - #534 (Rust, adapters), in #400, from #530's review: Command Prompt's copied line breaks on `"` in a reported directory (`crates/core/src/outside.rs:37`, already so on `main`; the reviewer's probe printed `INJECTED`), a bare `wsl.exe` profile trusts any share's distro, and a directory like `-` isn't refused in a WSL tab's line.
