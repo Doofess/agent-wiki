@@ -15,7 +15,13 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
 
 - #415 `4f972ad5` and #416 `cb2c7246`. With them every ticket open at the session's start is merged; #530, #531, #532 and #533, filed this session, were left.
 
+- #531 `133ff81a`, #530 `8fcbde99` (marshell-reviewer round 1 pass at `93d583ab`, 3 Minors) and #533 `5a577490` (round 1 pass at `8ab9e257`, then `3c5bb949`, two comments only).
+
 ## Filed and asked (2026-12-24)
+- #534 (Rust, adapters), in #400, from #530's review: Command Prompt's copied line breaks on `"` in a reported directory (`crates/core/src/outside.rs:37`, already so on `main`; the reviewer's probe printed `INJECTED`), a bare `wsl.exe` profile trusts any share's distro, and a directory like `-` isn't refused in a WSL tab's line.
+- #533's review found its Restart check inert for a real Restart from Resume: an administrator plan's mode is always Manual, so the request is the mode bar's shape. Ruling 45 on #410 lets the core tell the two apart by `shown` alone, so the lead kept the behaviour and had the comments corrected.
+- Q13 for #400, unanswered at the time of writing: Resume from a menu on a stopped tab with no bar on screen fetches a plan and sends it as `shown` (`sessionActions.ts:499` at `4f972ad5`), so an administrator tab can start on a plan nobody saw. The lead recommended showing the bar first for administrator tabs only.
+- Q11, unanswered: "bookmark this point" is refused in an own agent's tab whose program is Claude Code (`recorder.rs:745`).
 - #533 (Rust, core), in #400: ruling 37's Rust half. #415's builder found `shown` still optional at `elevated_resume` and `elevated_restart`.
 - The owner, 2026-12-24: the Doctor's removal ships with #400, in the same alpha. The lead grilled with `mattpocock-skills:grilling`: Q1 to Q9 (everything Doctor-only goes; no footer notice, since a row already shows "Status Limited · Set Up"; routes and the `doctor` event deleted outright; the `doctor` folder, whose `usage.json` lists project folders, deleted on first start; PLAN.md, glossary and one BRIEF.md amendment line; twelve Doctor issues closed; its own spec issue built on #400's branch; past fixes not undoable from Marshell; the hook-state gaps to a follow-up issue), each with the lead's recommendation, unanswered at the time of writing.
 - Q10 for #400, unanswered at the time of writing: with Allow Marshell to Input on, a live tab whose launched harness exited in zsh, fish, a WSL tab or Command Prompt has a Resume bar that always refuses (`typing.rs:830-834`), and ruling 51 hides Mode, so only turning the toggle off gets a Restart. The lead recommended a Restart plan there, as ruling 42 gives an administrator tab.
