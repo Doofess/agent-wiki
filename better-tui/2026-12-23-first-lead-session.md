@@ -521,3 +521,9 @@ What the builder met: each frame moves the light by one letter, so the frame rat
 ## The session ends (2026-12-24)
 
 The owner asked for a fresh session. The state of everything in flight, the spec's build and what lies outside it, is in the handoff section of [spec #28](2026-12-23-spec-28-symbol-icons.md).
+
+## The owner on Q105 to Q108 and the animation's speed (2026-12-24)
+
+- **Q105 to Q108** (Doofess/better-tui#43, the session time at the bar's top right), "recommended on the open ones": everything but the context meter gives way before it; flush at the right margin without its `│`; the cost does not go with it; release 1.2.6 with Doofess/better-tui#42. Recorded on #43.
+- **The animation's speed**: he likes 9 frames a second, on the condition that the plugin redraws only the animated letters, as Claude Code does. The lead answered that this holds for what reaches the terminal (only the changed cells) but not for the work behind it (a mod's whole status line is redrawn each frame), with the measured cost of both ([the engine facts](../shared/claude-code-engine-facts.md), "What a mod can animate, and where"), and asked him to confirm 9 on that.
+- **Fable's gold**: the sheen, Q79's recommended style, by the same "recommended".
