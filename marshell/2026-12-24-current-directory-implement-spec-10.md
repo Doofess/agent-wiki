@@ -1,0 +1,16 @@
+# 2026-12-24 current directory: #400 session 10
+
+Continues [session 9](2026-12-12-current-directory-implement-spec-9.md), from the handoff on #400 ("Handoff, session 9 → 10", 2026-12-13, with three addenda). No session ran between 2026-12-13 and 2026-12-24: on 2026-12-24 the integration branch `current-directory-400` still stood at `Doofess/marshell@d74b0391`, 457 commits ahead of `main` and none behind, draft PR #419 green.
+
+On 2026-12-24 the owner asked to finish every open task of #400 and merge to `main`, so he can update Marshell and test the changes by hand. The session is a plain main session in the integration worktree (not started by a lead launcher), so it writes the wiki in the clone.
+
+## State at the start (2026-12-24)
+- Ten tickets left of #400: #443 and #526 (Rust, built, in review), #413 (TypeScript, built, owed rulings 51 and 52), and #525, #501, #425, #527, #415, #416 not built.
+- #505 stays open for #514 (ruling 11). #426's items 1 and 2 are on hold for #463 (the owner's ruling of 2026-12-10), so #426 stays open and leaves PR #419's `Closes` lines.
+- SIM 0059's setup change (`fix-setup-reaches-specs` at `9c3a7e92`, ruling 49 owed) is not part of #400 and ships as its own PR.
+
+## Reviews and checks (2026-12-24)
+- **#526's 18 failures at `47d30901` were load.** With nothing else on the cargo lock, `shell_integration` and `launched_harness` passed on the base `d74b0391`; on `47d30901` one test (`bash_refuses_after_a_key_left_half_typed_until_ctrl_c`) failed once and passed on a rerun. Filed on #518.
+- **#443 passed review round 3** at `49f4140c`: no Critical or Important finding, four Minors (panic paths nothing reaches in practice) recorded on #443 for the PR's Known limits.
+- **#526 review round 2** at `47d30901`: one Important (a Codex own agent in a WSL profile gets no `--no-daemon` and can't start as administrator, `sessions.rs:363-373`), four Minors, and two questions for the owner (a conversation continued with the plain harness stays listed as the own agent; an own agent off PATH blocks Resume, Fork, Copy and Open). Findings on #526; a fresh adapters-builder took the fix.
+- The lead's call on #527: it also shows the core's fallback sentence, which `src/lib/api/history.ts` drops (comment on #527).
