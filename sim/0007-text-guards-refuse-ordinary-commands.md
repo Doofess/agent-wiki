@@ -111,5 +111,5 @@ Attempt 1 observed (2026-11-30, #81 done at worktree head ad0e497): `git_guard.p
 - predicted: the first machine check after spec #512's install reports no guard refusal in the setup check's steps.
 - accepted: by the owner, 2026-12-23 ("For S1, I go with your recommendation").
 - provenance: claude-setup, lead session `claude-setup-lead-d83a`, at `Doofess/claude-setup@30fb3c5`.
-- observed: due at the first machine check after spec #512's install.
+- observed: 2026-12-24, held. The first machine check after spec #512's install (`install.ps1` from `Doofess/claude-setup@e3f76ce`, lead session `claude-setup-lead-d9ab`) followed the setup-check skill's steps for a PC under `install.ps1` and reported "no refusal": `git rev-parse`, `branch --show-current`, `fetch -q`, `status -sb` and `gh auth status` all ran, and the identity came from the check's two rows. The pull was not attempted (main was not behind), and every `install.py` command was skipped, as the PC had not moved (#544), so the skill's `install.py` steps are unobserved.
 - status: current
