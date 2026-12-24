@@ -52,3 +52,23 @@ Not tried: a write made long after the event, a rewind, a resume by the picker, 
 - `C:\dev\scout-scratch\better-tui-lead-d9b6-i45b\note.txt` (folder left for the lead to remove).
 - Scratchpad `i45b\`.
 - `settings.json`, `known_marketplaces.json`, both `themes/better-tui-*.json` hashes and `enabledPlugins` unchanged. All probe processes exited. The owner's user-level hooks ran in the probes.
+
+## 2026-12-24: the fix at 7212132 (observed)
+Plugin from `.claude\worktrees\agent-a49b619847fa146b8\plugin` (head `7212132`, worktree clean after). One run each of `/clear`, `/branch`, `/resume b7300acc` (`drive3.py`, `probe2\`, `screens3.py`, `ev3.py`, logs `out\f-*`), 100x60, `#0C0C0C`, non-git folder. Command typed about 82 s after `session.start`, so the minute tick was about 38 s off: **no tick repaired anything**.
+
+| | `/clear` | `/branch` | `/resume` |
+|---|---|---|---|
+| `bar` written again (from `command.run`) | 93 ms | 166 ms | 330 ms |
+| Status line shows it | 130 ms | 199 ms | 375 ms |
+| Status line blank meanwhile | 99-130 ms | 119-199 ms | 204-375 ms |
+| Context before / after | 16% 44k / 0% 0 | 16% 44k / 16% 44k | 16% 44k / 10% 27k |
+| Cost before / after | $0.01 / $0.00 | $0.00 (0.005) / $0.00 (0) | $0.00 (0.005) / $0.00 (0.003, the resumed session's) |
+| Session time before / after | 1m / 0m | 1m / 0m | 1m / 27m (the resumed session's) |
+
+- Bar pieces the same before and after: model, `↯ low`, context, 7D, cost, time. The figures are the new session's (`usage().startedAt` and cost match). Repo, branch and 5H pieces did not show in this folder: not checked.
+- `background`: `"#0C0C0C"` before and after (written again at 85 / 154 / 294 ms). That is also the plugin's default; another background was not tried.
+- Hint line unchanged: `⏵⏵ don't ask on · ⛊ (shift+tab to cycle)`; `footer` `{columns:96, aside:false}` again. No bar piece had moved to it at this width.
+- Second prompt after each command: prompt card with its time, `Read 1 file` group and the turn-end line are all the plugin's (the `ui.render` result is the plugin's tree, not `{type:"engine"}`).
+- **Off, after `/branch` and `/resume`:** the old conversation's prompt cards read `▲ You prompted` with no time, and its old turn-end lines are Claude Code's own (`ui.render` returns the engine's). The text looks the same (`✻ Crunched for 2s · done 11:05 AM`); colour was not compared. `promptTimes` and `turns` start over by design (`types/index.d.ts` comment).
+- Errors: none from the plugin's hooks after a command. Each run has one `hook failed: better-tui ... ui.render ... $.command.list is not available in this mode: no session is bound` at `/exit`; the 1.2.4 runs have it too. The other `hooks chain failed` lines are rejections of `fs.read`, `fs.list` and `command.list` passing up through the probe's `on('*')`.
+- Leftovers added: transcripts `d8b5337b-72d9-4a46-b08c-86aec1eaeb90`, `a428c462-2e50-4aaf-9a08-00eefb906b0d`, `ad8d301b-28ac-4f40-bbe7-2dd262abf4b5`, `ee08e84f-e079-4427-85c6-1ce66374bb29`, `35fd4899-df83-4930-8e35-16998a2e442f` (15 in the folder now; `b7300acc` grew); 37 `history.jsonl` lines; `big.txt` beside `note.txt`. Settings, marketplaces, theme hashes and `enabledPlugins` unchanged; processes exited.
