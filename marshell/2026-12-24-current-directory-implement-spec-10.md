@@ -19,6 +19,10 @@ On 2026-12-24 the owner asked to finish every open task of #400 and merge to `ma
 
 - #534 in three merges: `db834433` (round 1 pass at `d71f1e20`), `c82f1158` (fix rounds 1 and 2, rounds 2 and 3 pass at `c4998176` and `136316f9`) and `319a1fc3` (fix round 3, round 4 pass at `f94c933f` with no finding; the reviewer called the path done).
 
+- #532 `aae1ffde`. With it every ticket that needed no answer from the owner was merged.
+- CI's checks on `aae1ffde`, by the test-runner: fmt, clippy, `pnpm check:generated`, `pnpm test` (9248 passed), `pnpm test:claude` (3126 passed), `pnpm build`, `pnpm tauri build --no-bundle` and both S6 throughput tests passed. `cargo test --workspace` failed on one of #516's two Esc tests in `launched_harness`, in the full run and once alone; alone it then passed five of five and its binary three of three at 3 to 7% load; a `--no-fail-fast` run failed on the other Esc test and nothing else (80 of 81 result lines ok). Filed as #535, in #400.
+- The lead brought #400's live check forward instead of waiting for the Doctor's removal, which was blocked on the owner's answers. A Sonnet agent compiled the tickets' "needs a live check" lines into one list: 22 items for an agent, 39 for the owner (28 need a signed-in harness, 8 an `ssh` host, 3 a UAC prompt). Q16, unanswered: whether the check may use `live-check.ps1 -AgyAuth` against `SCOPE.md`'s rule on credential files.
+
 ## Filed and asked (2026-12-24)
 - #534 (Rust, adapters), in #400, from #530's review: Command Prompt's copied line breaks on `"` in a reported directory (`crates/core/src/outside.rs:37`, already so on `main`; the reviewer's probe printed `INJECTED`), a bare `wsl.exe` profile trusts any share's distro, and a directory like `-` isn't refused in a WSL tab's line.
 - #533's review found its Restart check inert for a real Restart from Resume: an administrator plan's mode is always Manual, so the request is the mode bar's shape. Ruling 45 on #410 lets the core tell the two apart by `shown` alone, so the lead kept the behaviour and had the comments corrected.
