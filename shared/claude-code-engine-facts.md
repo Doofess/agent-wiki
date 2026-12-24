@@ -329,3 +329,12 @@ For a mod's rewrite of `PromptHint`'s `hint` and `tail` props, passed on through
 - What it does to better-tui as at `Doofess/better-tui@e8fde2b` (1.2.4): the status bar and the hint line's pieces are gone until the next turn's first model step or the plugin's minute tick; the bar an idle refill brings back lacks the effort; the `background` value is never set again, so the colours are those for `#0C0C0C` for the rest of the process (inferred for a background other than that one). The cards of later turns draw as before.
 
 Note: [2026-12-24-clear-wipes-mod-state.md](notes/claude-code/2026-12-24-clear-wipes-mod-state.md).
+
+**`/resume` and `/branch` empty a mod's `$.state` as `/clear` does; `/compact` keeps it (2.1.358, Windows 11, probed 2026-12-24 by engine-scout under a ConPTY harness, for Doofess/better-tui#45).**
+
+- Both empty every value a plugin wrote and raise no `session.start`. Order for both: `session.load`, `classic.SessionEnd` and `session.end` (reason `resume`), then `classic.SessionStart`, with `source: "resume"` for `/resume` and `source: "fork"` for `/branch`. `/compact` (one run) keeps the state and raises `classic.SessionStart {source:"compact"}`.
+- In a `classic.SessionStart` hook, a state read made before `await next(e)` can still show the old values; writes made after `await next(e)` stuck, on both commands.
+- At that point `$.session.id()` and `usage()`'s start time and cost still belong to the session just left, even after `next(e)`. After `await next(e)` in a `session.load` hook they are the new session's.
+- An interactive session started in a folder that is not trusted stops at "Trust this folder?", and hooks modules do not load until trust is accepted (seen in a scratchpad folder under the temp directory); a folder under a trusted parent (`C:\dev`) inherits the trust.
+
+Note: [2026-12-24-resume-branch-mod-state.md](notes/claude-code/2026-12-24-resume-branch-mod-state.md).
