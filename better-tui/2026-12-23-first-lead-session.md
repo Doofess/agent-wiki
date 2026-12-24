@@ -527,3 +527,12 @@ The owner asked for a fresh session. The state of everything in flight, the spec
 - **Q105 to Q108** (Doofess/better-tui#43, the session time at the bar's top right), "recommended on the open ones": everything but the context meter gives way before it; flush at the right margin without its `│`; the cost does not go with it; release 1.2.6 with Doofess/better-tui#42. Recorded on #43.
 - **The animation's speed**: he likes 9 frames a second, on the condition that the plugin redraws only the animated letters, as Claude Code does. The lead answered that this holds for what reaches the terminal (only the changed cells) but not for the work behind it (a mod's whole status line is redrawn each frame), with the measured cost of both ([the engine facts](../shared/claude-code-engine-facts.md), "What a mod can animate, and where"), and asked him to confirm 9 on that.
 - **Fable's gold**: the sheen, Q79's recommended style, by the same "recommended".
+
+## The animation is dropped (2026-12-24)
+
+Told that a mod's whole status line is redrawn on every frame (only the changed cells reach the terminal), and that about 9 frames a second measured near 4.7% of one core against 0.4 to 0.6% still and 1.3 to 1.8% for Claude Code's own `/effort` picker, the owner answered: "this is too much cpu just for that so we will go with still."
+
+- The status bar's and the agent rows' effects stay as the designed still frames. Q78 to Q82, Q97 and Q98 and the speed pick are closed with it; no `BETTER_TUI_MOTION` switch is built.
+- `better-tui-animated-effects` in `devops-manifest.toml` goes from planned to removed, never built, in the manifest-only pull request Doofess/better-tui#44.
+- The order after the icons release (Q92) loses its last item: the VS Code live check (Doofess/better-tui#17 with #23), the font suggestion, the cache meter. Doofess/better-tui#42 and #43 ship before them as 1.2.6.
+- The prototype (branch `worktree-agent-a64092423ad1f44b8`, head `790a709`) is no longer needed. A session of the owner's own was running from its worktree when this was written (started 09:38), so the worktree stays until he closes it.
