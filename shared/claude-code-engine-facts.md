@@ -338,3 +338,10 @@ Note: [2026-12-24-clear-wipes-mod-state.md](notes/claude-code/2026-12-24-clear-w
 - An interactive session started in a folder that is not trusted stops at "Trust this folder?", and hooks modules do not load until trust is accepted (seen in a scratchpad folder under the temp directory); a folder under a trusted parent (`C:\dev`) inherits the trust.
 
 Note: [2026-12-24-resume-branch-mod-state.md](notes/claude-code/2026-12-24-resume-branch-mod-state.md).
+
+**A `statusLine` setting’s `padding` and a mod’s status line (2.1.358, Windows 11, probed 2026-12-24 and 25 by engine-scout under a ConPTY of its own; note `shared/notes/claude-code/2026-12-25-statusline-padding-and-a-mods-row-2.1.358.md`).**
+
+- A hook’s own `StatusLine` tree is not narrowed by the padding: its row is `columns` cells, the terminal’s width less 4 (two blank cells each side), at padding 0, 2 and 5 and at 80, 120 and 200 columns, and a line of exactly `columns` cells shows whole (observed).
+- The padding insets only the engine’s own drawing of the command’s printed text, the tree from `next(e)`: padding 5 took 5 cells from each side of that row (observed). With a command that prints nothing, `text` is null.
+- `(await $.settings.read({ key: 'statusLine' }))?.padding` gives the value inside the draw (observed).
+- Not tried: a managed command, a running turn, macOS and Linux, a terminal under 80 columns.
