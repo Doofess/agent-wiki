@@ -57,3 +57,9 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - A colour picked from a screenshot of his PC misleads: `#121212` read as `#232323` in one (HDR is on by #462's comments; the cause was not tested). Compare drawn pictures, not screenshots.
 - The third live check ended (note at `590a571b`): what stays in the alpha passed; #615 filed (narrowing cuts a wrapped prompt). Its scratch folders are deleted, with his yes.
 - #588 merged (`8b070e36`); it found #610 (one unreadable process spoils a tab's process tree). #563's review 2 found a few narrow cases, a fresh builder has them; #553's fix round is at `3a3631e8`, in review 2; #538 at `d1cdab3a` on GitHub; #604 has a likely cause (a test's `taskkill` by a reused pid) and a proof run on GitHub.
+- **2026-12-25, afternoon, second half.** Merged into `current-directory-400`: #604 (`55da308b`), #553 (`6bb720b3`), #606 (`27a1407e`), #538 (`f9716cc6`), #591 (`e0c7a0fb`, overlap off), #617 (`c299203a`), #563 (`cd084ef1`), #620 (`988118a5`), #603 (`bfda2822`). As of `Doofess/marshell@bfda2822`.
+  - #604's cause: on GitHub's machine Windows gave an ended hook's pid to another test's git within 3 s, and a test's guard ended processes by pid. #618 has the same gap in closing a tab, by reading.
+  - #603: a win32 key record typed into ConPTY makes it hold back every later lone Esc in that tab; a VT chord breaks at ConPTY's 4096-byte read. One noncharacter (U+FDD0) bound to PSReadLine's AddLine does neither.
+  - #591's review: the run stage can compile again when a source changed while it waited, so the overlap stays off until #625.
+  - #563's last review: known launchers that read their arguments again are a limit; the cases go in the private advisory GHSA-7w75-q269-g4hj before the release (review 3, answer 2, in the session's scratch `r563-3`).
+  - Filed for after the alpha: #618, #625, #627, #629, #630, #632.
