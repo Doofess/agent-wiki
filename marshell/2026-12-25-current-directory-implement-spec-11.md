@@ -42,3 +42,5 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - #577 merged at `071a34f2`, #584 at `1ed3dd47`; #538 restarted by a fresh builder on the owner's design.
 - #568 merged at `9af885c6`; the third live check started on it. #563's review round 1 (2026-12-25): changes needed, a fresh core-builder took the fix round; the findings are with the advisory's private files, not here. #593 filed (Git Bash rewrites a first prompt that starts with a slash).
 - #591's three decisions and its design are on the issue; the SIM attempt is [0031](../sim/0031-parallel-test-runs-starve-each-other.md), attempt 4.
+- The owner, 2026-12-25 ("yes and yes"): the security tickets' code may go on the public #400 branch before the alpha, in plain wording. This **supersedes** the ruling above that those branches stay off GitHub until the fix ships; their detail still stays in the advisory. And a harness found by Windows may start instead of the copy fnm or mise picks: accepted as a known limit of the alpha (for the PR's list).
+- #567 merged at `d2e474c8`; #553 and #566 started on it.
