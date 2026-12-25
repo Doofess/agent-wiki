@@ -14,3 +14,5 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 
 ## The owner's asks (2026-12-25)
 - He wants it validated that the font picker really changes the font. Added to the third live check's list as item 10, which compares what is drawn and not what is saved.
+- The Doctor's removal is specced as `Doofess/marshell#571` (2026-12-25), from the rulings Q1 to Q9 and Q20. Two answers more that day: it is tested at the core's local API and at what the window renders, with no new seam; and the per-project reference-note counter (`reference-notes.json`), which only the Doctor read, is no longer written and is deleted at the first start beside the `doctor` folder. A correction to Q4: `doctor_on_start` is a flag in the code and was never in a settings file.
+- The twelve Doctor issues were closed as not planned, #455 lost its Doctor half, and the hook-state gaps were filed as a follow-up (`needs-triage`).
