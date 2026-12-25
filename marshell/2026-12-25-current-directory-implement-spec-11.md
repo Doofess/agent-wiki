@@ -74,4 +74,4 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - **Measured then:** the builders' tests mostly took seconds, a compile one to two minutes, the rest was waiting. A Rust language server that the lead's session had started held 3.4 GB; stopped by its PID.
 - **The owner agreed** to the one line in `THIRD_PARTY_NOTICES.md` that still named the Doctor (`8d51536c`).
 - **New tickets, after the alpha:** #632, #636, #639, #642, #646, #648 (a Git Bash test that failed once in 17 runs), #650.
-- **The owner, about 18:30: "We should go into a fresh session sometime soon".** The lead's plan: at the point where the running builders have reported and `train-400` is merged, with a handoff file.
+- **The owner, 18:05: "We should go into a fresh session sometime soon".** The lead's plan: at the point where the running builders have reported and `train-400` is merged, with a handoff file.
