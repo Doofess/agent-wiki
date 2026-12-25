@@ -40,3 +40,5 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - Measured that day: the PC's limit is commit (40.5 GB), not RAM. One compile and link took up to 5.6 GB, running tests almost none; the lead session's own rust-analyzer and tsc held 6.8 GB and were stopped by PID.
 - The owner's cargo setting moved the tests' temp folder out of the profile from 12:19 to 12:59 and 14 core tests failed there; it is inside again. #589 keeps the leftover, set aside.
 - #577 merged at `071a34f2`, #584 at `1ed3dd47`; #538 restarted by a fresh builder on the owner's design.
+- #568 merged at `9af885c6`; the third live check started on it. #563's review round 1 (2026-12-25): changes needed, a fresh core-builder took the fix round; the findings are with the advisory's private files, not here. #593 filed (Git Bash rewrites a first prompt that starts with a slash).
+- #591's three decisions and its design are on the issue; the SIM attempt is [0031](../sim/0031-parallel-test-runs-starve-each-other.md), attempt 4.

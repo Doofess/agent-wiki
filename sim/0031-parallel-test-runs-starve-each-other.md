@@ -34,3 +34,12 @@ With four or five agents running claude-setup's suites at once (the retro batch,
 - provenance: claude-setup, lead session (Opus 5.5), 2026-12-16; the #342 merger's report.
 - observed: due at the next claude-setup batch with three or more builders, once #345 lands.
 - status: current
+
+## Attempt 4 (2026-12-25, marshell)
+- what: marshell's machine-wide lock (`cargo-lock.mjs`) becomes a queue in arrival order with two stages, compile and test run, at most one job in each; a stage starts beside the other only with 8.6 GB of commit free and the CPU under about 60%. It lands with the overlap off; a file in the lock folder turns it on. Doofess/marshell#591, setup-writer. Replaces attempt 1's single slot; also meets [0032](0032-cargo-killed-for-low-memory-under-the-lock.md) and [0038](0038-parallel-builders-language-servers-exhaust-memory.md).
+- why: on 2026-12-25 (spec #400, seven builders) a full `pnpm test` waited over 30 minutes while later core runs went first, since any waiter could take a freed slot. The owner: "We must somehow make it dynamic because of the fact that the resources head room is also dynamic". Measured that day: commit is the limit (free commit fell from 11.2 to 2.4 GB with one job), a compile and link took up to 5.6 GB, running tests almost none.
+- predicted: in the next marshell spec with three or more builders, no report shows a job passed in line by a later one of the same stage, no low-memory kill happens, and at most two tests fail under overlap and pass alone. Cost to watch: builders' waits, and failures under overlap.
+- accepted: by the owner, 2026-12-25 ("yes to all").
+- provenance: marshell, lead (Opus 5.6), session of 2026-12-25; the case pass and decisions on Doofess/marshell#591.
+- observed: due at the end of the next marshell spec with three or more builders, once #591 lands.
+- status: current
