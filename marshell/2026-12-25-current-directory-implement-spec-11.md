@@ -75,3 +75,13 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - **The owner agreed** to the one line in `THIRD_PARTY_NOTICES.md` that still named the Doctor (`8d51536c`).
 - **New tickets, after the alpha:** #632, #636, #639, #642, #646, #648 (a Git Bash test that failed once in 17 runs), #650.
 - **The owner, 18:05: "We should go into a fresh session sometime soon".** The lead's plan: at the point where the running builders have reported and `train-400` is merged, with a handoff file.
+
+## 2026-12-25, 18:05 to 18:50 (tip `Doofess/marshell@3b98db27`)
+
+- **Merged as one group after one green GitHub run (51811106355):** #580, #607, #608, #609 (`3b98db27`), with the owner's yes to one line of `THIRD_PARTY_NOTICES.md` (`8d51536c`).
+- **The whole-change review** (`origin/main...0c5fba87`, five reviewers): no data loss, security hole or crash. For the alpha: #647, #651, #652, #655. After it: #646, #648, #650, #653, #656, #657, #658. What each reviewer did not read is listed in their reports, for a second, smaller review.
+- **#582** was green in every test at `69432f1d`; Clippy 1.98 stopped it on one test line, fixed at `e696d3c0`.
+- **#564's review 2** closed round 1 and found one narrow case; its detail is in the private advisory's material, not here. **#647's review 1** found that a tab's own Resume told the registry nothing of the conversation it starts. Both went back for a fix.
+- **#652** built at `66ba3ed3`; the Sidebar Shell's half is #660. **#655** built at `5b5a49ae`: the contrast helper mixed washes in oklch where the browser lays them over in sRGB, so its tests had passed on wrong colours since before #617.
+- Filed for after the alpha: #659 (History's Delete), #660, #662 (a tab's Resume and a conversation that moved).
+- **The shell guard's question:** the owner asked whether it can be turned off (18:28). Replaying 45 minutes of the session's 724 commands through the guard gave 8 questions, all S10's "can't read the git this command runs", 7 of them for a script named through a variable (`bash "$S/x.sh"`) in a command that also names git. The same script by its full path passed without a question. Offered: keep the guard and write full paths, or take that one question out. No decision yet.
