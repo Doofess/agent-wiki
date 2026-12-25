@@ -41,5 +41,6 @@ With four or five agents running claude-setup's suites at once (the retro batch,
 - predicted: in the next marshell spec with three or more builders, no report shows a job passed in line by a later one of the same stage, no low-memory kill happens, and at most two tests fail under overlap and pass alone. Cost to watch: builders' waits, and failures under overlap.
 - accepted: by the owner, 2026-12-25 ("yes to all").
 - provenance: marshell, lead (Opus 5.6), session of 2026-12-25; the case pass and decisions on Doofess/marshell#591.
-- observed: due at the end of the next marshell spec with three or more builders, once #591 lands.
+- observed: 2026-12-25, partly, at the end of spec #400 (merged as `Doofess/marshell@b3e00e84`). The two stages never overlapped: the overlap stays off until #625, so that half is untested. In the last lead session (19:32 to 22:45) no builder's report named a job passed in line by a later one, a low-memory kill, or a local test that failed beside another and passed alone; the earlier sessions' reports were not read again for this. The cost showed: a live check's running app holds the queue, so two builders' red runs waited on it. See [the slice page](../marshell/2026-12-25-current-directory-implement-spec-11.md).
+- observed: due when the overlap is switched on, after #625.
 - status: current
