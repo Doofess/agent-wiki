@@ -1,0 +1,16 @@
+# 2026-12-25 current directory: #400 session 11
+
+Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from its handoff document. A plain main session in the integration worktree, so it writes the wiki in the clone.
+
+## State at the start (2026-12-25, 09:46)
+- Integration tip `Doofess/marshell@2f387dc8`, draft PR #419. Session 10's #559 builder had written nothing: its branch `worktree-agent-a8652d6a816d30403` stood at `253a650b` with a clean tree, and the process that held it had ended.
+- **PR #419's CI was red, and the handoff didn't say so.** `git_bash_and_cmd_reach_a_new_prompt_for_each_enter_and_ctrl_c` (`crates/core/tests/shell_integration.rs`, from #554's `2a8c9d60`) failed on every CI head from #554's merge `6e5e6019` to `2f387dc8`, six of six, and passed on the dev PC. The runner had Git for Windows 2.56.1.windows.2, the PC 2.55.0.windows.3. In the runner's output Ctrl+C on a half-typed line drew `$ abc` again with no new prompt. The cause was not known at the time of writing. `ci.yml` runs `cargo test --workspace` without `--no-fail-fast`, so what comes after `shell_integration` had not run on those heads.
+- Lesson: a test-runner's green run on the dev PC stood in for CI across six pushed heads; the lead looks at the PR's own checks after each push.
+
+## Filed (2026-12-25), from the owner's "yes to all open"
+- In #400: #563, #564 and #565 (Q25's three tickets; the design was added to advisory GHSA-7w75-q269-g4hj), #566 (Q27), #567 (Q28), #568 (Q31).
+- Outside #400, `needs-triage`: #569 (Q30's root fix, its own spec after the alpha), #570 (Q24's follow-up).
+- The lead's order for the Rust tickets, by the files they share: #547, #567, #553, #551, #564 (`server/outside.rs`), #552 after #553; the CI test's fix, #538, #542 (the shell scripts and the foreground read); #563, #565, #566 (`typing.rs`).
+
+## The owner's asks (2026-12-25)
+- He wants it validated that the font picker really changes the font. Added to the third live check's list as item 10, which compares what is drawn and not what is saved.
