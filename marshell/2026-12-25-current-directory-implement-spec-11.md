@@ -35,3 +35,8 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - #588: core tests that type into Git Bash sometimes meet the prompt's own `git` and get the refusal; on 2.55.0 and 2.56.1 alike. GitHub takes at most 100 sub-issues, so #588 names #400 in its text only.
 - The core tests had put 666 lines into the owner's real PowerShell history by 2026-12-25 (#474, which the owner put after #400). The owner was offered a clean-up after it, with a backup.
 - The owner shared a vision draft on 2026-12-25, for information only: `OneDrive\Projects\Marshell\What Is Marshell.md`.
+- **The owner's rulings on speed (2026-12-25):** no higher CI limits; CI runs side by side (#590, trial on draft PR #592); the build queue follows the PC's headroom instead of a fixed count (#591); the last full run of each remaining core ticket happens on GitHub, by a draft PR into the integration branch that the lead opens, **but not for the security tickets (#563 to #565), whose branches stay off GitHub until the fix ships.**
+- PR #419's CI passed `shell_integration` for the first time since #554 (run 51769522547), then hit its 30-minute test limit with no failed test.
+- Measured that day: the PC's limit is commit (40.5 GB), not RAM. One compile and link took up to 5.6 GB, running tests almost none; the lead session's own rust-analyzer and tsc held 6.8 GB and were stopped by PID.
+- The owner's cargo setting moved the tests' temp folder out of the profile from 12:19 to 12:59 and 14 core tests failed there; it is inside again. #589 keeps the leftover, set aside.
+- #577 merged at `071a34f2`, #584 at `1ed3dd47`; #538 restarted by a fresh builder on the owner's design.
