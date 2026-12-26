@@ -22,3 +22,15 @@ The scout's note: [links and paths, how they are drawn](../shared/notes/claude-c
 - **His report**: with Marshell's background changed to a dark grey, "it also made the text that the model redrew dimmer. I would like it to still pop like it did on the true black background."
 - **Measured** with `palette` as of `Doofess/better-tui@4996655`, on `#0c0c0c` against `#242424`: the coloured roles lose about 7 to 15% of their contrast, white 21% (19.6 to 15.5). Colour correction caps a colour's contrast at its reference one and does not hold it there.
 - Put to him with a picture as **Q131** (A, the same contrast as on black, recommended; B, 20% more; C, the exact colours from black) and **Q132** (a small release of its own right after 1.2.7, recommended).
+
+## His yes, and Marshell's side (2026-12-26, afternoon)
+
+- **Asked besides Q131 and Q132**: **Q133**, Marshell tells Claude Code that it supports links; **Q134**, one blue for links and files with a small icon (`↗` web, `▤` file), file paths kept whole; **Q135**, `BETTER_TUI_NERD_FONT=1` in his Claude settings; **Q136**, Marshell tells programs its font.
+- **His answer**: "yes to all and you can also talk to the marshell session that is now open". The lead read it as yes to Q131 (A) to Q136, each as recommended, and told him so.
+- **Filed**: Doofess/better-tui#59 (the colours, the release after 1.2.7), Doofess/marshell#703 (the font), Doofess/marshell#704 (links); he schedules the Marshell ones. The setting of Q135 went into `~/.claude/settings.json` that day.
+- **Why his icons were the plain ones in Marshell**: better-tui as of `Doofess/better-tui@1d87826` reads only Windows Terminal's and VS Code's font settings. Besides that, his Marshell font was saved as `JetBrains Mono Nerd`, which is not installed (`JetBrainsMono Nerd Font` is).
+- **Marshell's lead answered**, from its code at `Doofess/marshell@f5ee61db`, nothing run:
+  - The font: a CSS font-family list fits, to be read whole, as Windows Terminal's font comes last in it and the browser falls back glyph by glyph. The name `TERMINAL_FONT` is the owner's to decide.
+  - A Ctrl+click Claude Code and Marshell may both act on: not known, Doofess/marshell#369 undiagnosed. To be tried in the real app before `FORCE_HYPERLINK` is set.
+  - A file's link text must stay its visible path: Marshell opens no `file:` link, and its path matcher opens only an existing file **in the tab's project**. By Q128 a file outside it is not to be marked there.
+- **Not confirmed yet**: the whole links design. It goes back to him before anything is built.
