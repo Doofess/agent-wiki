@@ -125,3 +125,9 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - **Clean-up:** the live check's scratch folders and the merged `train-400*`, `ci-604-proof` and `worktree-agent-*` branches on GitHub are deleted. Of 242 worktrees whose head is in `main`, 240 were put up for removal; the main checkout and #400's own worktree stay. The 21 whose head is not in `main` stay. Kept on GitHub as not merged: `train-400-6` (two merge commits whose content is in `main`) and `worktree-agent-a9dfce688f307fedf`.
 - **How:** `git worktree remove` skips the junctions in pnpm's `node_modules` and leaves their folders (git 2.55.0.windows.3), so each needs `Remove-Item -Recurse -Force` on its literal path after it. PowerShell 7 removes a junction without touching its target (tested). The shell guard refuses `-Confirm:$false` on such a command, for its `$`.
 - **Left for the next session:** the local `worktree-*` branches of the removed worktrees (all in `main`), #400's own worktree and branch, and any worktree the batches didn't reach, since the owner closed the session to install the alpha.
+
+## 2026-12-26, the first session on alpha.3
+
+- **Installed:** `v0.1.0-alpha.3` runs on the owner's PC (seen 2026-12-26: the app started at 03:31, and this lead session runs in one of its tabs).
+- **Clean-up finished:** 110 worktree folders git no longer knew, which held only `node_modules` or nothing, 255 local `worktree-agent-*` branches that were all in `main`, and #400's own worktree and branch are gone. Left: the empty folder `.claude/worktrees/unread-284`, which some program holds open, and the worktrees and branches whose commits are not in `main`.
+- **#675 started:** a live checker records the hook events of Codex 0.174.0 and Antigravity 1.6.4 in scratch homes, on `main` at `Doofess/marshell@b3e00e84`. Whether an unrecorded newer version keeps full status is still the owner's to decide.
