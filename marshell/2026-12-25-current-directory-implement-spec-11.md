@@ -118,3 +118,10 @@ Continues [session 10](2026-12-24-current-directory-implement-spec-10.md) from i
 - **`main` was green** (CI 51844695453, release dry run 51844677850), so the lead pushed the tag `v0.1.0-alpha.3` on `b3e00e84`, with `WINGET_HOLD` on.
 - **`v0.1.0-alpha.3` is published** (run 51847178599: build, publish and `winget-check` green; nothing submitted to winget, by the hold). Install on the owner's PC: pending, theirs to run.
 - **Left after the alpha:** the owner's hand checks; the clean-up of worktrees, trial branches and the live check's scratch folders, which waits for their OK; #625, then the overlap; branch `fix-setup-reaches-specs`; #585; #675; the advisory's one untested case.
+
+## 2026-12-26: the owner's answers and the clean-up
+
+- **The owner said yes to all four questions:** the clean-up; #675 (full status for current Codex and Antigravity) first in the next alpha; Restart opens a conversation in the directory it last ran in, which replaces ruling 47 on #410 for such a Restart (#680, item 1); posting the lost Ctrl+C report, now git-for-windows/git#6640.
+- **Clean-up:** the live check's scratch folders and the merged `train-400*`, `ci-604-proof` and `worktree-agent-*` branches on GitHub are deleted. Of 242 worktrees whose head is in `main`, 240 were put up for removal; the main checkout and #400's own worktree stay. The 21 whose head is not in `main` stay. Kept on GitHub as not merged: `train-400-6` (two merge commits whose content is in `main`) and `worktree-agent-a9dfce688f307fedf`.
+- **How:** `git worktree remove` skips the junctions in pnpm's `node_modules` and leaves their folders (git 2.55.0.windows.3), so each needs `Remove-Item -Recurse -Force` on its literal path after it. PowerShell 7 removes a junction without touching its target (tested). The shell guard refuses `-Confirm:$false` on such a command, for its `$`.
+- **Left for the next session:** the local `worktree-*` branches of the removed worktrees (all in `main`), #400's own worktree and branch, and any worktree the batches didn't reach, since the owner closed the session to install the alpha.
